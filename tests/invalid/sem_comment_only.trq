@@ -1,0 +1,2 @@
+# Phase 4 adversarial: a file with only comments has no entry point:
+# one SEM error at 1:1, no crash.

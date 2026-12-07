@@ -1,0 +1,35 @@
+# Phase 7: run-time arithmetic semantics on the VM (LANGUAGE_SPEC §4.3,
+# §5.3, §7.9): 32-bit wrap-around, truncating division, the INT_MIN cases,
+# fuel print formats (incl. inf, -inf, nan), NaN comparisons, casts.
+rpm big = 2147483647;
+
+engine neutral ignite() {
+    rpm smallest = -2147483647 - 1;
+    rpm minus_one = -1;
+    honk(big + 1, " ", smallest - 1);
+    honk(smallest / minus_one, " ", smallest % minus_one);
+    honk(-7 / 2, " ", -7 % 2, " ", 7 % -2, " ", 7 / -2);
+    honk(big * 2, " ", 46341 * 46341);
+
+    fuel e10 = 10000000000.0;
+    honk(e10 * e10, " ", 0.00001, " ", 3.0, " ", 2.5 * 4, " ", 1.0 / 3.0, " ", 123456789.0);
+    fuel huge = 10.0;
+    laps (rpm i = 0; i < 400; i += 1) {
+        huge = huge * 10.0;
+    }
+    fuel not_a_number = huge - huge;
+    honk(huge, " ", -huge, " ", not_a_number);
+    honk(not_a_number == not_a_number, " ", not_a_number != not_a_number, " ",
+         not_a_number < 1.0, " ", not (not_a_number < 1.0));
+    steer (not_a_number < 1.0) {
+        honk("lt");
+    } detour {
+        honk("not lt");
+    }
+    steer (not (not_a_number >= 1.0)) {
+        honk("not ge");
+    }
+
+    honk(car(65), rpm('z'), car(0), "|");
+    honk(rpm(-2.7), " ", rpm(2147483647.5), " ", fuel(7), " ", rpm(fuel(-5)));
+}

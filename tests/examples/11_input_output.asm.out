@@ -1,0 +1,77 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function ignite$  (0 params, 8 frame slots: 6 for variables + 2 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  ANEW    [fp+5], 2 x rpm        3  1: array tanks[2]
+     1  LDC     R0, "Name?"            2  2: print "Name?"
+     2  PRINT   R0                     1  
+     3  PRINTLN                        1  3: println
+     4  READ    R1, convoy             2  4: name = read convoy
+     5  LDC     R2, "Tank?"            2  5: print "Tank?"
+     6  PRINT   R2                     1  
+     7  PRINTLN                        1  6: println
+     8  READ    R3, rpm                2  7: tank = read rpm
+     9  LDC     R4, "Engine size?"     2  8: print "Engine size?"
+    10  PRINT   R4                     1  
+    11  PRINTLN                        1  9: println
+    12  READ    R5, fuel               2  10: size = read fuel
+    13  LDC     R6, "Grade?"           2  11: print "Grade?"
+    14  PRINT   R6                     1  
+    15  PRINTLN                        1  12: println
+    16  READ    R7, car                2  13: grade = read car
+    17  LDC     R0, "Started (on/off)?"   2  14: print "Started (on/off)?"
+    18  PRINT   R0                     1  
+    19  PRINTLN                        1  15: println
+    20  READ    R0, ignition           2  16: started = read ignition
+    21  READ    R2, rpm                2  17: t1 = read rpm
+    22  LD      R4, [fp+5]             2  18: tanks[1] = t1
+    23  LDC     R6, 1                  2  
+    24  AST     R4[R6], R2             2  
+    25  PRINT   R1                     1  19: print name
+    26  LDC     R1, " has "            2  20: print " has "
+    27  PRINT   R1                     1  
+    28  PRINT   R3                     1  21: print tank
+    29  LDC     R1, " litres, engine "   2  22: print " litres, engine "
+    30  PRINT   R1                     1  
+    31  PRINT   R5                     1  23: print size
+    32  LDC     R1, ", grade "         2  24: print ", grade "
+    33  PRINT   R1                     1  
+    34  PRINT   R7                     1  25: print grade
+    35  LDC     R1, ", started: "      2  26: print ", started: "
+    36  PRINT   R1                     1  
+    37  PRINT   R0                     1  27: print started
+    38  PRINTLN                        1  28: println
+    39  ALD     R0, R4[R6]             2  29: t2 = tanks[1]
+    40  LDC     R1, "tanks[1] = "      2  30: print "tanks[1] = "
+    41  PRINT   R1                     1  
+    42  PRINT   R0                     1  31: print t2
+    43  PRINTLN                        1  32: println
+    44  RET                            1  33: return
+  register allocation (value -> registers it was given):
+    tanks -> R4
+    name -> R1
+    tank -> R3
+    size -> R5
+    grade -> R7
+    started -> R0
+    t1 -> R2
+    t2 -> R0
+  loads 12, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 67 before peephole, 67 after (45 -> 45 instructions)
+
+program cost: 70 before peephole, 70 after

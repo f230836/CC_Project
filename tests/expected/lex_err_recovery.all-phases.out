@@ -1,0 +1,53 @@
+TORQUE compiler: all 7 phases of tests/invalid/lex_err_recovery.trq
+
+========================================================================
+PHASE 1: language and grammar: the TORQUE source program
+========================================================================
+(language: docs/LANGUAGE_SPEC.md, grammar: docs/grammar.bnf)
+
+   1 | # several different errors in one program; scanning continues after each
+   2 | engine neutral ignite() {
+   3 |     rpm 9lives = 2147483648;
+   4 |     convoy s = "unterminated;
+   5 |     car c = 'xy';
+   6 |     honk(s @ c);
+   7 | }
+
+========================================================================
+PHASE 2: lexical analysis: the token stream
+(on its own: trqc <file> --tokens)
+========================================================================
+2:1       KW_ENGINE       engine
+2:8       KW_NEUTRAL      neutral
+2:16      KW_IGNITE       ignite
+2:22      LPAREN          (
+2:23      RPAREN          )
+2:25      LBRACE          {
+3:5       KW_RPM          rpm
+tests/invalid/lex_err_recovery.trq:3:9: error[LEX]: malformed number '9lives'
+3:9       INT_LIT         9lives  = 0
+3:16      ASSIGN          =
+tests/invalid/lex_err_recovery.trq:3:18: error[LEX]: integer literal out of range (maximum is 2147483647)
+3:18      INT_LIT         2147483648  = 0
+3:28      SEMICOLON       ;
+4:5       KW_CONVOY       convoy
+4:12      IDENT           s
+4:14      ASSIGN          =
+tests/invalid/lex_err_recovery.trq:4:16: error[LEX]: unterminated string literal
+4:16      STRING_LIT      "unterminated;  (length 13)
+5:5       KW_CAR          car
+5:9       IDENT           c
+5:11      ASSIGN          =
+tests/invalid/lex_err_recovery.trq:5:13: error[LEX]: multi-character character literal
+5:13      CHAR_LIT        'xy'  = 0
+5:17      SEMICOLON       ;
+6:5       KW_HONK         honk
+6:9       LPAREN          (
+6:10      IDENT           s
+tests/invalid/lex_err_recovery.trq:6:12: error[LEX]: illegal character '@'
+6:14      IDENT           c
+6:15      RPAREN          )
+6:16      SEMICOLON       ;
+7:1       RBRACE          }
+8:1       EOF
+trqc: 5 errors; stopped after lexical analysis

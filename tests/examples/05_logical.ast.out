@@ -1,0 +1,56 @@
+Program @1:1
+  FuncDef inspect -> ignition [inspect$v] @3:17
+    param: Param convoy who [param 0] @3:32
+    body: Block @3:37
+      Honk @4:5
+        arg: StringLit "  inspect(" : convoy @4:10
+        arg: VarRef who : convoy [param 0] @4:24
+        arg: StringLit ") called" : convoy @4:29
+      Return @5:5
+        value: BoolLit on : ignition = on @5:13
+  FuncDef ignite -> neutral [ignite$] @8:16
+    body: Block @8:25
+      VarDecl ignition @9:5
+        Declarator started [local 0] @9:14
+          init: BoolLit on : ignition = on @9:24
+      VarDecl ignition @10:5
+        Declarator stalled [local 1] @10:14
+          init: BoolLit off : ignition = off @10:24
+      Honk @12:5
+        arg: StringLit "started and stalled = " : convoy @12:10
+        arg: Binary and : ignition @12:44
+          left: VarRef started : ignition [local 0] @12:36
+          right: VarRef stalled : ignition [local 1] @12:48
+      Honk @13:5
+        arg: StringLit "started or stalled = " : convoy @13:10
+        arg: Binary or : ignition @13:43
+          left: VarRef started : ignition [local 0] @13:35
+          right: VarRef stalled : ignition [local 1] @13:46
+      Honk @14:5
+        arg: StringLit "not stalled = " : convoy @14:10
+        arg: Unary not : ignition @14:28
+          VarRef stalled : ignition [local 1] @14:32
+      Honk @15:5
+        arg: StringLit "not (started and stalled) = " : convoy @15:10
+        arg: Unary not : ignition @15:42
+          Binary and : ignition @15:55
+            left: VarRef started : ignition [local 0] @15:47
+            right: VarRef stalled : ignition [local 1] @15:59
+      Honk @17:5
+        arg: StringLit "off and inspect = " : convoy @17:10
+        arg: Binary and : ignition @17:36
+          left: BoolLit off : ignition = off @17:32
+          right: Call inspect : ignition [inspect$v] @17:40
+            arg: StringLit "A" : convoy @17:48
+      Honk @18:5
+        arg: StringLit "on or inspect = " : convoy @18:10
+        arg: Binary or : ignition @18:33
+          left: BoolLit on : ignition = on @18:30
+          right: Call inspect : ignition [inspect$v] @18:36
+            arg: StringLit "B" : convoy @18:44
+      Honk @19:5
+        arg: StringLit "on and inspect = " : convoy @19:10
+        arg: Binary and : ignition @19:34
+          left: BoolLit on : ignition = on @19:31
+          right: Call inspect : ignition [inspect$v] @19:38
+            arg: StringLit "C" : convoy @19:46

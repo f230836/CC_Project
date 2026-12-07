@@ -1,0 +1,8 @@
+tests/invalid/lex_err_bad_escape_bytes.trq:1:2: error[LEX]: invalid escape sequence (backslash followed by byte 0x01)
+1:1       CHAR_LIT        '\\x01'  = 0
+tests/invalid/lex_err_bad_escape_bytes.trq:1:8: error[LEX]: invalid escape sequence (backslash followed by byte 0xFF)
+1:6       STRING_LIT      "a\\xFFb"  (length 3)
+tests/invalid/lex_err_bad_escape_bytes.trq:1:14: error[LEX]: invalid escape sequence '\0'
+1:13      STRING_LIT      "\0"  (length 1)
+2:1       EOF
+trqc: 3 errors; stopped after lexical analysis

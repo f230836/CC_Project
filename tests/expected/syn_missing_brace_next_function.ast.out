@@ -1,0 +1,2 @@
+tests/invalid/syn_missing_brace_next_function.trq:8:1: error[SYN]: expected '}', found 'engine'
+trqc: 1 error; stopped after syntax analysis

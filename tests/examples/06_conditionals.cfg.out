@@ -1,0 +1,175 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function classify$f: 9 basic blocks
+  B1  (instructions 1-1)  entry
+       1  if size >= 7.62 goto L3
+    predecessors: -
+    successors:   B3, B2
+  B2  (instructions 2-2)
+       2  goto L2
+    predecessors: B1
+    successors:   B4
+  B3  (instructions 3-7)
+       3  L3:
+       4  print size
+       5  print ": truck"
+       6  println
+       7  goto L1
+    predecessors: B1
+    successors:   B9
+  B4  (instructions 8-9)
+       8  L2:
+       9  if size >= 5.56 goto L6
+    predecessors: B2
+    successors:   B6, B5
+  B5  (instructions 10-10)
+      10  goto L5
+    predecessors: B4
+    successors:   B7
+  B6  (instructions 11-15)
+      11  L6:
+      12  print size
+      13  print ": sedan"
+      14  println
+      15  goto L4
+    predecessors: B4
+    successors:   B8
+  B7  (instructions 16-19)
+      16  L5:
+      17  print size
+      18  print ": scooter"
+      19  println
+    predecessors: B5
+    successors:   B8
+  B8  (instructions 20-20)
+      20  L4:
+    predecessors: B6, B7
+    successors:   B9
+  B9  (instructions 21-22)
+      21  L1:
+      22  return
+    predecessors: B3, B8
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B3
+    B1 -->|fall| B2
+    B2 --> B4
+    B3 --> B9
+    B4 -->|jump| B6
+    B4 -->|fall| B5
+    B5 --> B7
+    B6 --> B8
+    B7 --> B8
+    B8 --> B9
+    B9 --> exit
+
+function ignite$: 14 basic blocks
+  B1  (instructions 1-2)  entry
+       1  tank = 4
+       2  if tank <= 0 goto L7
+    predecessors: -
+    successors:   B3, B2
+  B2  (instructions 3-4)
+       3  print "Ready to drive"
+       4  println
+    predecessors: B1
+    successors:   B3
+  B3  (instructions 5-6)
+       5  L7:
+       6  if tank <= 10 goto L9
+    predecessors: B1, B2
+    successors:   B5, B4
+  B4  (instructions 7-9)
+       7  print "Plenty of fuel"
+       8  println
+       9  goto L8
+    predecessors: B3
+    successors:   B6
+  B5  (instructions 10-12)
+      10  L9:
+      11  print "Low fuel"
+      12  println
+    predecessors: B3
+    successors:   B6
+  B6  (instructions 13-21)
+      13  L8:
+      14  param 7.62
+      15  call classify$f, 1
+      16  param 5.56
+      17  call classify$f, 1
+      18  param 4.6
+      19  call classify$f, 1
+      20  started = on
+      21  ifFalse started goto L11
+    predecessors: B4, B5
+    successors:   B13, B7
+  B7  (instructions 22-22)
+      22  if tank <= 0 goto L12
+    predecessors: B6
+    successors:   B12, B8
+  B8  (instructions 23-23)
+      23  if tank >= 5 goto L14
+    predecessors: B7
+    successors:   B10, B9
+  B9  (instructions 24-26)
+      24  print "Started, fuelled, refuel..."
+      25  println
+      26  goto L13
+    predecessors: B8
+    successors:   B11
+  B10  (instructions 27-29)
+      27  L14:
+      28  print "Started and fuelled"
+      29  println
+    predecessors: B8
+    successors:   B11
+  B11  (instructions 30-30)
+      30  L13:
+    predecessors: B9, B10
+    successors:   B12
+  B12  (instructions 31-32)
+      31  L12:
+      32  goto L10
+    predecessors: B7, B11
+    successors:   B14
+  B13  (instructions 33-35)
+      33  L11:
+      34  print "Ignition off"
+      35  println
+    predecessors: B6
+    successors:   B14
+  B14  (instructions 36-37)
+      36  L10:
+      37  return
+    predecessors: B12, B13
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B3
+    B1 -->|fall| B2
+    B2 --> B3
+    B3 -->|jump| B5
+    B3 -->|fall| B4
+    B4 --> B6
+    B5 --> B6
+    B6 -->|jump| B13
+    B6 -->|fall| B7
+    B7 -->|jump| B12
+    B7 -->|fall| B8
+    B8 -->|jump| B10
+    B8 -->|fall| B9
+    B9 --> B11
+    B10 --> B11
+    B11 --> B12
+    B12 --> B14
+    B13 --> B14
+    B14 --> exit

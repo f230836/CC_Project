@@ -1,0 +1,494 @@
+Grammar: tools/grammar_lab/steer_detour.bnf — 6 non-terminals, 9 terminals (+ $), start symbol <stmt_list>
+
+Productions (10, plus the augmented production 0):
+    0  <S'> ::= <stmt_list>
+    1  <stmt_list> ::= <stmt_list> <stmt>
+    2  <stmt_list> ::= ε
+    3  <stmt> ::= <if_stmt>
+    4  <stmt> ::= "honk" ";"
+    5  <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part>
+    6  <else_part> ::= "detour" <else_tail>
+    7  <else_part> ::= ε
+    8  <else_tail> ::= <block>
+    9  <else_tail> ::= <if_stmt>
+   10  <block> ::= "{" <stmt_list> "}"
+
+FIRST and FOLLOW sets
+  FIRST(<stmt_list>) = { honk, steer, ε }
+  FIRST(<stmt>) = { honk, steer }
+  FIRST(<if_stmt>) = { steer }
+  FIRST(<block>) = { { }
+  FIRST(<else_part>) = { detour, ε }
+  FIRST(<else_tail>) = { steer, { }
+
+  FOLLOW(<stmt_list>) = { honk, steer, }, $ }
+  FOLLOW(<stmt>) = { honk, steer, }, $ }
+  FOLLOW(<if_stmt>) = { honk, steer, }, $ }
+  FOLLOW(<block>) = { honk, steer, detour, }, $ }
+  FOLLOW(<else_part>) = { honk, steer, }, $ }
+  FOLLOW(<else_tail>) = { honk, steer, }, $ }
+
+LL(1) parsing table M[A, t]  (cell = production number; a cell with two numbers is a conflict)
+  CONFLICT M[<stmt_list>, honk]: productions 1 and 2
+  CONFLICT M[<stmt_list>, steer]: productions 1 and 2
+                honk    ;       steer   (       IDENT   )       detour  {       }       $       
+  <stmt_list>   1/2             1/2                                             2       2       
+  <stmt>        4               3                                                               
+  <if_stmt>                     5                                                               
+  <block>                                                               10                      
+  <else_part>   7               7                               6               7       7       
+  <else_tail>                   9                                       8                       
+  2 conflicts: the grammar is NOT LL(1)
+
+LR(0) item sets (canonical collection): 19 states
+  I0:
+      <S'> ::= . <stmt_list>
+      <stmt_list> ::= . <stmt_list> <stmt>
+      <stmt_list> ::= .
+      goto(I0, <stmt_list>) = I1
+  I1:
+      <S'> ::= <stmt_list> .
+      <stmt_list> ::= <stmt_list> . <stmt>
+      <stmt> ::= . <if_stmt>
+      <stmt> ::= . "honk" ";"
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>
+      goto(I1, <stmt>) = I2
+      goto(I1, <if_stmt>) = I3
+      goto(I1, honk) = I4
+      goto(I1, steer) = I5
+  I2:
+      <stmt_list> ::= <stmt_list> <stmt> .
+  I3:
+      <stmt> ::= <if_stmt> .
+  I4:
+      <stmt> ::= "honk" . ";"
+      goto(I4, ;) = I6
+  I5:
+      <if_stmt> ::= "steer" . "(" IDENT ")" <block> <else_part>
+      goto(I5, () = I7
+  I6:
+      <stmt> ::= "honk" ";" .
+  I7:
+      <if_stmt> ::= "steer" "(" . IDENT ")" <block> <else_part>
+      goto(I7, IDENT) = I8
+  I8:
+      <if_stmt> ::= "steer" "(" IDENT . ")" <block> <else_part>
+      goto(I8, )) = I9
+  I9:
+      <if_stmt> ::= "steer" "(" IDENT ")" . <block> <else_part>
+      <block> ::= . "{" <stmt_list> "}"
+      goto(I9, <block>) = I10
+      goto(I9, {) = I11
+  I10:
+      <if_stmt> ::= "steer" "(" IDENT ")" <block> . <else_part>
+      <else_part> ::= . "detour" <else_tail>
+      <else_part> ::= .
+      goto(I10, <else_part>) = I12
+      goto(I10, detour) = I13
+  I11:
+      <stmt_list> ::= . <stmt_list> <stmt>
+      <stmt_list> ::= .
+      <block> ::= "{" . <stmt_list> "}"
+      goto(I11, <stmt_list>) = I14
+  I12:
+      <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part> .
+  I13:
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>
+      <else_part> ::= "detour" . <else_tail>
+      <else_tail> ::= . <block>
+      <else_tail> ::= . <if_stmt>
+      <block> ::= . "{" <stmt_list> "}"
+      goto(I13, <if_stmt>) = I15
+      goto(I13, steer) = I5
+      goto(I13, <block>) = I16
+      goto(I13, <else_tail>) = I17
+      goto(I13, {) = I11
+  I14:
+      <stmt_list> ::= <stmt_list> . <stmt>
+      <stmt> ::= . <if_stmt>
+      <stmt> ::= . "honk" ";"
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>
+      <block> ::= "{" <stmt_list> . "}"
+      goto(I14, <stmt>) = I2
+      goto(I14, <if_stmt>) = I3
+      goto(I14, honk) = I4
+      goto(I14, steer) = I5
+      goto(I14, }) = I18
+  I15:
+      <else_tail> ::= <if_stmt> .
+  I16:
+      <else_tail> ::= <block> .
+  I17:
+      <else_part> ::= "detour" <else_tail> .
+  I18:
+      <block> ::= "{" <stmt_list> "}" .
+
+LR(0) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | honk    ;       steer   (       IDENT   )       detour  {       }       $      | <stmt_list> <stmt> <if_stmt> <block> <else_part> <else_tail>
+  0     | r2      r2      r2      r2      r2      r2      r2      r2      r2      r2     | 1                                                           
+  1     | s4              s5                                                      acc    |             2      3                                        
+  2     | r1      r1      r1      r1      r1      r1      r1      r1      r1      r1     |                                                             
+  3     | r3      r3      r3      r3      r3      r3      r3      r3      r3      r3     |                                                             
+  4     |         s6                                                                     |                                                             
+  5     |                         s7                                                     |                                                             
+  6     | r4      r4      r4      r4      r4      r4      r4      r4      r4      r4     |                                                             
+  7     |                                 s8                                             |                                                             
+  8     |                                         s9                                     |                                                             
+  9     |                                                         s11                    |                              10                             
+  10    | r7      r7      r7      r7      r7      r7      s13/r7  r7      r7      r7     |                                      12                     
+  11    | r2      r2      r2      r2      r2      r2      r2      r2      r2      r2     | 14                                                          
+  12    | r5      r5      r5      r5      r5      r5      r5      r5      r5      r5     |                                                             
+  13    |                 s5                                      s11                    |                    15        16                  17         
+  14    | s4              s5                                              s18            |             2      3                                        
+  15    | r9      r9      r9      r9      r9      r9      r9      r9      r9      r9     |                                                             
+  16    | r8      r8      r8      r8      r8      r8      r8      r8      r8      r8     |                                                             
+  17    | r6      r6      r6      r6      r6      r6      r6      r6      r6      r6     |                                                             
+  18    | r10     r10     r10     r10     r10     r10     r10     r10     r10     r10    |                                                             
+  CONFLICT in state 10 on 'detour': shift 13 / reduce 7 (<else_part> ::= ε)
+  1 conflict: the grammar is NOT LR(0)
+
+SLR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | honk    ;       steer   (       IDENT   )       detour  {       }       $      | <stmt_list> <stmt> <if_stmt> <block> <else_part> <else_tail>
+  0     | r2              r2                                              r2      r2     | 1                                                           
+  1     | s4              s5                                                      acc    |             2      3                                        
+  2     | r1              r1                                              r1      r1     |                                                             
+  3     | r3              r3                                              r3      r3     |                                                             
+  4     |         s6                                                                     |                                                             
+  5     |                         s7                                                     |                                                             
+  6     | r4              r4                                              r4      r4     |                                                             
+  7     |                                 s8                                             |                                                             
+  8     |                                         s9                                     |                                                             
+  9     |                                                         s11                    |                              10                             
+  10    | r7              r7                              s13             r7      r7     |                                      12                     
+  11    | r2              r2                                              r2      r2     | 14                                                          
+  12    | r5              r5                                              r5      r5     |                                                             
+  13    |                 s5                                      s11                    |                    15        16                  17         
+  14    | s4              s5                                              s18            |             2      3                                        
+  15    | r9              r9                                              r9      r9     |                                                             
+  16    | r8              r8                                              r8      r8     |                                                             
+  17    | r6              r6                                              r6      r6     |                                                             
+  18    | r10             r10                             r10             r10     r10    |                                                             
+  0 conflicts: the grammar is SLR(1)
+
+CLR(1) item sets (canonical LR(1) collection): 42 states
+  I0:
+      <S'> ::= . <stmt_list>    lookaheads [$]
+      <stmt_list> ::= . <stmt_list> <stmt>    lookaheads [honk steer $]
+      <stmt_list> ::= .    lookaheads [honk steer $]
+      goto(I0, <stmt_list>) = I1
+  I1:
+      <S'> ::= <stmt_list> .    lookaheads [$]
+      <stmt_list> ::= <stmt_list> . <stmt>    lookaheads [honk steer $]
+      <stmt> ::= . <if_stmt>    lookaheads [honk steer $]
+      <stmt> ::= . "honk" ";"    lookaheads [honk steer $]
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer $]
+      goto(I1, <stmt>) = I2
+      goto(I1, <if_stmt>) = I3
+      goto(I1, honk) = I4
+      goto(I1, steer) = I5
+  I2:
+      <stmt_list> ::= <stmt_list> <stmt> .    lookaheads [honk steer $]
+  I3:
+      <stmt> ::= <if_stmt> .    lookaheads [honk steer $]
+  I4:
+      <stmt> ::= "honk" . ";"    lookaheads [honk steer $]
+      goto(I4, ;) = I6
+  I5:
+      <if_stmt> ::= "steer" . "(" IDENT ")" <block> <else_part>    lookaheads [honk steer $]
+      goto(I5, () = I7
+  I6:
+      <stmt> ::= "honk" ";" .    lookaheads [honk steer $]
+  I7:
+      <if_stmt> ::= "steer" "(" . IDENT ")" <block> <else_part>    lookaheads [honk steer $]
+      goto(I7, IDENT) = I8
+  I8:
+      <if_stmt> ::= "steer" "(" IDENT . ")" <block> <else_part>    lookaheads [honk steer $]
+      goto(I8, )) = I9
+  I9:
+      <if_stmt> ::= "steer" "(" IDENT ")" . <block> <else_part>    lookaheads [honk steer $]
+      <block> ::= . "{" <stmt_list> "}"    lookaheads [honk steer detour $]
+      goto(I9, <block>) = I10
+      goto(I9, {) = I11
+  I10:
+      <if_stmt> ::= "steer" "(" IDENT ")" <block> . <else_part>    lookaheads [honk steer $]
+      <else_part> ::= . "detour" <else_tail>    lookaheads [honk steer $]
+      <else_part> ::= .    lookaheads [honk steer $]
+      goto(I10, <else_part>) = I12
+      goto(I10, detour) = I13
+  I11:
+      <stmt_list> ::= . <stmt_list> <stmt>    lookaheads [honk steer }]
+      <stmt_list> ::= .    lookaheads [honk steer }]
+      <block> ::= "{" . <stmt_list> "}"    lookaheads [honk steer detour $]
+      goto(I11, <stmt_list>) = I14
+  I12:
+      <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part> .    lookaheads [honk steer $]
+  I13:
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer $]
+      <else_part> ::= "detour" . <else_tail>    lookaheads [honk steer $]
+      <else_tail> ::= . <block>    lookaheads [honk steer $]
+      <else_tail> ::= . <if_stmt>    lookaheads [honk steer $]
+      <block> ::= . "{" <stmt_list> "}"    lookaheads [honk steer $]
+      goto(I13, <if_stmt>) = I15
+      goto(I13, steer) = I5
+      goto(I13, <block>) = I16
+      goto(I13, <else_tail>) = I17
+      goto(I13, {) = I18
+  I14:
+      <stmt_list> ::= <stmt_list> . <stmt>    lookaheads [honk steer }]
+      <stmt> ::= . <if_stmt>    lookaheads [honk steer }]
+      <stmt> ::= . "honk" ";"    lookaheads [honk steer }]
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      <block> ::= "{" <stmt_list> . "}"    lookaheads [honk steer detour $]
+      goto(I14, <stmt>) = I19
+      goto(I14, <if_stmt>) = I20
+      goto(I14, honk) = I21
+      goto(I14, steer) = I22
+      goto(I14, }) = I23
+  I15:
+      <else_tail> ::= <if_stmt> .    lookaheads [honk steer $]
+  I16:
+      <else_tail> ::= <block> .    lookaheads [honk steer $]
+  I17:
+      <else_part> ::= "detour" <else_tail> .    lookaheads [honk steer $]
+  I18:
+      <stmt_list> ::= . <stmt_list> <stmt>    lookaheads [honk steer }]
+      <stmt_list> ::= .    lookaheads [honk steer }]
+      <block> ::= "{" . <stmt_list> "}"    lookaheads [honk steer $]
+      goto(I18, <stmt_list>) = I24
+  I19:
+      <stmt_list> ::= <stmt_list> <stmt> .    lookaheads [honk steer }]
+  I20:
+      <stmt> ::= <if_stmt> .    lookaheads [honk steer }]
+  I21:
+      <stmt> ::= "honk" . ";"    lookaheads [honk steer }]
+      goto(I21, ;) = I25
+  I22:
+      <if_stmt> ::= "steer" . "(" IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      goto(I22, () = I26
+  I23:
+      <block> ::= "{" <stmt_list> "}" .    lookaheads [honk steer detour $]
+  I24:
+      <stmt_list> ::= <stmt_list> . <stmt>    lookaheads [honk steer }]
+      <stmt> ::= . <if_stmt>    lookaheads [honk steer }]
+      <stmt> ::= . "honk" ";"    lookaheads [honk steer }]
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      <block> ::= "{" <stmt_list> . "}"    lookaheads [honk steer $]
+      goto(I24, <stmt>) = I19
+      goto(I24, <if_stmt>) = I20
+      goto(I24, honk) = I21
+      goto(I24, steer) = I22
+      goto(I24, }) = I27
+  I25:
+      <stmt> ::= "honk" ";" .    lookaheads [honk steer }]
+  I26:
+      <if_stmt> ::= "steer" "(" . IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      goto(I26, IDENT) = I28
+  I27:
+      <block> ::= "{" <stmt_list> "}" .    lookaheads [honk steer $]
+  I28:
+      <if_stmt> ::= "steer" "(" IDENT . ")" <block> <else_part>    lookaheads [honk steer }]
+      goto(I28, )) = I29
+  I29:
+      <if_stmt> ::= "steer" "(" IDENT ")" . <block> <else_part>    lookaheads [honk steer }]
+      <block> ::= . "{" <stmt_list> "}"    lookaheads [honk steer detour }]
+      goto(I29, <block>) = I30
+      goto(I29, {) = I31
+  I30:
+      <if_stmt> ::= "steer" "(" IDENT ")" <block> . <else_part>    lookaheads [honk steer }]
+      <else_part> ::= . "detour" <else_tail>    lookaheads [honk steer }]
+      <else_part> ::= .    lookaheads [honk steer }]
+      goto(I30, <else_part>) = I32
+      goto(I30, detour) = I33
+  I31:
+      <stmt_list> ::= . <stmt_list> <stmt>    lookaheads [honk steer }]
+      <stmt_list> ::= .    lookaheads [honk steer }]
+      <block> ::= "{" . <stmt_list> "}"    lookaheads [honk steer detour }]
+      goto(I31, <stmt_list>) = I34
+  I32:
+      <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part> .    lookaheads [honk steer }]
+  I33:
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      <else_part> ::= "detour" . <else_tail>    lookaheads [honk steer }]
+      <else_tail> ::= . <block>    lookaheads [honk steer }]
+      <else_tail> ::= . <if_stmt>    lookaheads [honk steer }]
+      <block> ::= . "{" <stmt_list> "}"    lookaheads [honk steer }]
+      goto(I33, <if_stmt>) = I35
+      goto(I33, steer) = I22
+      goto(I33, <block>) = I36
+      goto(I33, <else_tail>) = I37
+      goto(I33, {) = I38
+  I34:
+      <stmt_list> ::= <stmt_list> . <stmt>    lookaheads [honk steer }]
+      <stmt> ::= . <if_stmt>    lookaheads [honk steer }]
+      <stmt> ::= . "honk" ";"    lookaheads [honk steer }]
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      <block> ::= "{" <stmt_list> . "}"    lookaheads [honk steer detour }]
+      goto(I34, <stmt>) = I19
+      goto(I34, <if_stmt>) = I20
+      goto(I34, honk) = I21
+      goto(I34, steer) = I22
+      goto(I34, }) = I39
+  I35:
+      <else_tail> ::= <if_stmt> .    lookaheads [honk steer }]
+  I36:
+      <else_tail> ::= <block> .    lookaheads [honk steer }]
+  I37:
+      <else_part> ::= "detour" <else_tail> .    lookaheads [honk steer }]
+  I38:
+      <stmt_list> ::= . <stmt_list> <stmt>    lookaheads [honk steer }]
+      <stmt_list> ::= .    lookaheads [honk steer }]
+      <block> ::= "{" . <stmt_list> "}"    lookaheads [honk steer }]
+      goto(I38, <stmt_list>) = I40
+  I39:
+      <block> ::= "{" <stmt_list> "}" .    lookaheads [honk steer detour }]
+  I40:
+      <stmt_list> ::= <stmt_list> . <stmt>    lookaheads [honk steer }]
+      <stmt> ::= . <if_stmt>    lookaheads [honk steer }]
+      <stmt> ::= . "honk" ";"    lookaheads [honk steer }]
+      <if_stmt> ::= . "steer" "(" IDENT ")" <block> <else_part>    lookaheads [honk steer }]
+      <block> ::= "{" <stmt_list> . "}"    lookaheads [honk steer }]
+      goto(I40, <stmt>) = I19
+      goto(I40, <if_stmt>) = I20
+      goto(I40, honk) = I21
+      goto(I40, steer) = I22
+      goto(I40, }) = I41
+  I41:
+      <block> ::= "{" <stmt_list> "}" .    lookaheads [honk steer }]
+
+CLR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | honk    ;       steer   (       IDENT   )       detour  {       }       $      | <stmt_list> <stmt> <if_stmt> <block> <else_part> <else_tail>
+  0     | r2              r2                                                      r2     | 1                                                           
+  1     | s4              s5                                                      acc    |             2      3                                        
+  2     | r1              r1                                                      r1     |                                                             
+  3     | r3              r3                                                      r3     |                                                             
+  4     |         s6                                                                     |                                                             
+  5     |                         s7                                                     |                                                             
+  6     | r4              r4                                                      r4     |                                                             
+  7     |                                 s8                                             |                                                             
+  8     |                                         s9                                     |                                                             
+  9     |                                                         s11                    |                              10                             
+  10    | r7              r7                              s13                     r7     |                                      12                     
+  11    | r2              r2                                              r2             | 14                                                          
+  12    | r5              r5                                                      r5     |                                                             
+  13    |                 s5                                      s18                    |                    15        16                  17         
+  14    | s21             s22                                             s23            |             19     20                                       
+  15    | r9              r9                                                      r9     |                                                             
+  16    | r8              r8                                                      r8     |                                                             
+  17    | r6              r6                                                      r6     |                                                             
+  18    | r2              r2                                              r2             | 24                                                          
+  19    | r1              r1                                              r1             |                                                             
+  20    | r3              r3                                              r3             |                                                             
+  21    |         s25                                                                    |                                                             
+  22    |                         s26                                                    |                                                             
+  23    | r10             r10                             r10                     r10    |                                                             
+  24    | s21             s22                                             s27            |             19     20                                       
+  25    | r4              r4                                              r4             |                                                             
+  26    |                                 s28                                            |                                                             
+  27    | r10             r10                                                     r10    |                                                             
+  28    |                                         s29                                    |                                                             
+  29    |                                                         s31                    |                              30                             
+  30    | r7              r7                              s33             r7             |                                      32                     
+  31    | r2              r2                                              r2             | 34                                                          
+  32    | r5              r5                                              r5             |                                                             
+  33    |                 s22                                     s38                    |                    35        36                  37         
+  34    | s21             s22                                             s39            |             19     20                                       
+  35    | r9              r9                                              r9             |                                                             
+  36    | r8              r8                                              r8             |                                                             
+  37    | r6              r6                                              r6             |                                                             
+  38    | r2              r2                                              r2             | 40                                                          
+  39    | r10             r10                             r10             r10            |                                                             
+  40    | s21             s22                                             s41            |             19     20                                       
+  41    | r10             r10                                             r10            |                                                             
+  0 conflicts: the grammar is CLR(1)
+
+LALR(1): the 42 CLR(1) states merge into 19 states with distinct cores:
+  L0 = I0
+  L1 = I1
+  L2 = I2 + I19
+  L3 = I3 + I20
+  L4 = I4 + I21
+  L5 = I5 + I22
+  L6 = I6 + I25
+  L7 = I7 + I26
+  L8 = I8 + I28
+  L9 = I9 + I29
+  L10 = I10 + I30
+  L11 = I11 + I18 + I31 + I38
+  L12 = I12 + I32
+  L13 = I13 + I33
+  L14 = I14 + I24 + I34 + I40
+  L15 = I15 + I35
+  L16 = I16 + I36
+  L17 = I17 + I37
+  L18 = I23 + I27 + I39 + I41
+
+LALR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | honk    ;       steer   (       IDENT   )       detour  {       }       $      | <stmt_list> <stmt> <if_stmt> <block> <else_part> <else_tail>
+  0     | r2              r2                                                      r2     | 1                                                           
+  1     | s4              s5                                                      acc    |             2      3                                        
+  2     | r1              r1                                              r1      r1     |                                                             
+  3     | r3              r3                                              r3      r3     |                                                             
+  4     |         s6                                                                     |                                                             
+  5     |                         s7                                                     |                                                             
+  6     | r4              r4                                              r4      r4     |                                                             
+  7     |                                 s8                                             |                                                             
+  8     |                                         s9                                     |                                                             
+  9     |                                                         s11                    |                              10                             
+  10    | r7              r7                              s13             r7      r7     |                                      12                     
+  11    | r2              r2                                              r2             | 14                                                          
+  12    | r5              r5                                              r5      r5     |                                                             
+  13    |                 s5                                      s11                    |                    15        16                  17         
+  14    | s4              s5                                              s18            |             2      3                                        
+  15    | r9              r9                                              r9      r9     |                                                             
+  16    | r8              r8                                              r8      r8     |                                                             
+  17    | r6              r6                                              r6      r6     |                                                             
+  18    | r10             r10                             r10             r10     r10    |                                                             
+  0 conflicts: the grammar is LALR(1)
+
+Shift-reduce parse of "steer ( IDENT ) { honk ; } detour steer ( IDENT ) { } detour { }" with the LALR(1) table
+  step  stack                                                        input                                    action
+  1     0                                                            steer ( IDENT ) { honk ; } detour steer ( IDENT ) { } detour { } $ reduce 2: <stmt_list> ::= ε
+  2     0 <stmt_list> 1                                              steer ( IDENT ) { honk ; } detour steer ( IDENT ) { } detour { } $ shift 5
+  3     0 <stmt_list> 1 steer 5                                      ( IDENT ) { honk ; } detour steer ( IDENT ) { } detour { } $ shift 7
+  4     0 <stmt_list> 1 steer 5 ( 7                                  IDENT ) { honk ; } detour steer ( IDENT ) { } detour { } $ shift 8
+  5     0 <stmt_list> 1 steer 5 ( 7 IDENT 8                          ) { honk ; } detour steer ( IDENT ) { } detour { } $ shift 9
+  6     0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9                      { honk ; } detour steer ( IDENT ) { } detour { } $ shift 11
+  7     0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11                 honk ; } detour steer ( IDENT ) { } detour { } $ reduce 2: <stmt_list> ::= ε
+  8     0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14  honk ; } detour steer ( IDENT ) { } detour { } $ shift 4
+  9     0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14 honk 4 ; } detour steer ( IDENT ) { } detour { } $ shift 6
+  10    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14 honk 4 ; 6 } detour steer ( IDENT ) { } detour { } $ reduce 4: <stmt> ::= "honk" ";"
+  11    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14 <stmt> 2 } detour steer ( IDENT ) { } detour { } $ reduce 1: <stmt_list> ::= <stmt_list> <stmt>
+  12    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14  } detour steer ( IDENT ) { } detour { } $ shift 18
+  13    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14 } 18 detour steer ( IDENT ) { } detour { } $  reduce 10: <block> ::= "{" <stmt_list> "}"
+  14    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10           detour steer ( IDENT ) { } detour { } $  shift 13
+  15    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer ( IDENT ) { } detour { } $         shift 5
+  16    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( IDENT ) { } detour { } $               shift 7
+  17    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT ) { } detour { } $                 shift 8
+  18    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) { } detour { } $                       shift 9
+  19    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 { } detour { } $                         shift 11
+  20    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 { 11 } detour { } $                           reduce 2: <stmt_list> ::= ε
+  21    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14 } detour { } $                           shift 18
+  22    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 { 11 <stmt_list> 14 } 18 detour { } $                             reduce 10: <block> ::= "{" <stmt_list> "}"
+  23    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour { } $                             shift 13
+  24    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 { } $                                    shift 11
+  25    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 { 11 } $                                      reduce 2: <stmt_list> ::= ε
+  26    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 { 11 <stmt_list> 14 } $                                      shift 18
+  27    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 { 11 <stmt_list> 14 } 18 $                                        reduce 10: <block> ::= "{" <stmt_list> "}"
+  28    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 <block> 16 $                                        reduce 8: <else_tail> ::= <block>
+  29    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 <else_tail> 17 $                                        reduce 6: <else_part> ::= "detour" <else_tail>
+  30    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 steer 5 ( 7 IDENT 8 ) 9 <block> 10 <else_part> 12 $                                        reduce 5: <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part>
+  31    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 <if_stmt> 15 $                                        reduce 9: <else_tail> ::= <if_stmt>
+  32    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 detour 13 <else_tail> 17 $                                        reduce 6: <else_part> ::= "detour" <else_tail>
+  33    0 <stmt_list> 1 steer 5 ( 7 IDENT 8 ) 9 <block> 10 <else_part> 12 $                                        reduce 5: <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part>
+  34    0 <stmt_list> 1 <if_stmt> 3                                  $                                        reduce 3: <stmt> ::= <if_stmt>
+  35    0 <stmt_list> 1 <stmt> 2                                     $                                        reduce 1: <stmt_list> ::= <stmt_list> <stmt>
+  36    0 <stmt_list> 1                                              $                                        accept
+  input ACCEPTED
+
+Operator-precedence relations (<. yields precedence, =. same handle, .> takes precedence)
+  not an operator grammar: production 1 has two adjacent non-terminals
+

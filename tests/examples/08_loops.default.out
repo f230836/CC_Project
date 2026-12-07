@@ -1,0 +1,12 @@
+lap 1
+lap 2
+lap 3
+cruise: tank 3
+cruise: tank 2
+cruise: tank 1
+rev: lap 1
+rev: lap 2
+rev runs once even though the condition is off
+odd 1
+odd 3
+odd 5

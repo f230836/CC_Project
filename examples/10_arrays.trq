@@ -1,0 +1,42 @@
+# Mandatory construct: ARRAYS — declaration, initialization, indexing
+# Also shows: partial initialization, arrays passed by reference.
+engine rpm sum(rpm values[], rpm count) {
+    rpm total = 0;
+    laps (rpm i = 0; i < count; i += 1) {
+        total += values[i];
+    }
+    exhaust total;
+}
+
+engine neutral refill(rpm values[], rpm count) {
+    laps (rpm i = 0; i < count; i += 1) {
+        values[i] = 30;                     # changes the caller's array
+    }
+}
+
+engine neutral ignite() {
+    rpm tyres[5] = {30, 15, 8};             # tyres[3] and tyres[4] default to 0
+    convoy names[2];                          # declaration only
+    names[0] = "Ace";
+    names[1] = "Viper";
+
+    tyres[3] = tyres[0] - tyres[2];               # indexing on both sides
+    tyres[4] += 5;
+    laps (rpm i = 0; i < 5; i += 1) {
+        honk("tyres[", i, "] = ", tyres[i]);
+    }
+    honk("sum = ", sum(tyres, 5));
+    refill(tyres, 5);
+    honk("after refill, sum = ", sum(tyres, 5));
+    honk(names[0], " and ", names[1]);
+}
+
+# Expected output:
+# tyres[0] = 30
+# tyres[1] = 15
+# tyres[2] = 8
+# tyres[3] = 22
+# tyres[4] = 5
+# sum = 80
+# after refill, sum = 150
+# Ace and Viper

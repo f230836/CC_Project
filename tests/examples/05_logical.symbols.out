@@ -1,0 +1,15 @@
+Symbol table (3 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  inspect          function      (convoy) -> ignition             inspect$v      3:17  (frame size 1)
+  ignite           function      () -> neutral                    ignite$        8:16  (frame size 2)
+
+scope 1: function inspect(convoy)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  who              param         convoy                           frame 0        3:32
+
+scope 2: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  started          local var     ignition                         frame 0        9:14
+  stalled          local var     ignition                         frame 1        10:14

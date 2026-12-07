@@ -1,0 +1,5 @@
+tests/invalid/syn_braces_required.trq:6:15: error[SYN]: expected '{', found 'steer'
+tests/invalid/syn_braces_required.trq:7:15: error[SYN]: expected '{', found 'honk'
+tests/invalid/syn_braces_required.trq:8:5: error[SYN]: expected a statement, found 'detour'
+tests/invalid/syn_braces_required.trq:9:16: error[SYN]: expected '{', found 'honk'
+trqc: 4 errors; stopped after syntax analysis

@@ -1,0 +1,31 @@
+# Phase 4 adversarial: many overloads of one name. Resolution must pick the
+# unique cheapest candidate, report ties as ambiguous, and handle arrays,
+# argument counts and nested calls inside arguments.
+engine rpm pick(rpm a, rpm b) { exhaust 1; }
+engine rpm pick(rpm a, fuel b) { exhaust 2; }
+engine rpm pick(fuel a, rpm b) { exhaust 3; }
+engine rpm pick(fuel a, fuel b) { exhaust 4; }
+engine rpm pick(rpm a) { exhaust 5; }
+engine rpm pick(fuel a[]) { exhaust 6; }
+engine rpm pick(rpm a[]) { exhaust 7; }
+engine rpm pick(car a, convoy b, ignition c) { exhaust 8; }
+engine rpm pick(rpm a, rpm b) { exhaust 9; }        # error: same parameter types as line 4 (line 12)
+
+engine neutral ignite() {
+    rpm r[2];
+    fuel c[2];
+    honk(pick(1, 2), pick(1, 2.0), pick(1.0, 2), pick(1.0, 2.0));   # exact matches: no error
+    honk(pick(pick(1), pick(r)), pick(c), pick('x', "y", on));        # nested calls: no error
+    honk(pick(1.5));                       # error: no matching function, fuel does not narrow (line 19)
+    honk(pick(r, c));                      # error: no matching function (line 20)
+    honk(pick());                          # error: no matching function (line 21)
+    honk(pick(1, 2, 3, 4));                # error: no matching function (line 22)
+}
+
+engine neutral tie(rpm a, fuel b) { }
+engine neutral tie(fuel a, rpm b) { }
+
+engine neutral tie_user() {
+    tie(1, 2);                             # error: ambiguous, both cost 1 (line 29)
+    tie(1, 2.0);                           # ok: exact
+}

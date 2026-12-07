@@ -1,0 +1,227 @@
+TORQUE compiler: all 7 phases of tests/invalid/sem_names.trq
+
+========================================================================
+PHASE 1: language and grammar: the TORQUE source program
+========================================================================
+(language: docs/LANGUAGE_SPEC.md, grammar: docs/grammar.bnf)
+
+   1 | # Phase 4: undeclared and redeclared names, names shared with functions.
+   2 | rpm g = 1;
+   3 | rpm g = 2;                       # error: redeclared global (line 3)
+   4 | 
+   5 | engine rpm twice(rpm v) {
+   6 |     rpm v = 3;                   # error: body declaration redeclares a parameter (line 6)
+   7 |     exhaust v * 2;
+   8 | }
+   9 | 
+  10 | engine neutral clash(rpm twice) { # error: a parameter named like a function (line 10)
+  11 |     exhaust;
+  12 | }
+  13 | 
+  14 | engine neutral ignite() {
+  15 |     rpm a = 1;
+  16 |     rpm a = 2;                   # error: redeclared in the same scope (line 16)
+  17 |     steer (on) {
+  18 |         rpm a = 3;               # ok: an inner scope may shadow
+  19 |         honk(a);
+  20 |     }
+  21 |     honk(missing);                 # error: undeclared variable (line 21)
+  22 |     rpm x = x + 1;               # error: 'x' is not visible in its own initializer (line 22)
+  23 |     rpm twice = 5;               # error: a variable named like a function (line 23)
+  24 |     honk(twice);                   # error: a function used as a variable (line 24)
+  25 |     honk(a(1));                    # error: a variable called as a function (line 25)
+  26 |     honk(nothing(1));              # error: undeclared function (line 26)
+  27 | }
+
+========================================================================
+PHASE 2: lexical analysis: the token stream
+(on its own: trqc <file> --tokens)
+========================================================================
+2:1       KW_RPM          rpm
+2:5       IDENT           g
+2:7       ASSIGN          =
+2:9       INT_LIT         1  = 1
+2:10      SEMICOLON       ;
+3:1       KW_RPM          rpm
+3:5       IDENT           g
+3:7       ASSIGN          =
+3:9       INT_LIT         2  = 2
+3:10      SEMICOLON       ;
+5:1       KW_ENGINE       engine
+5:8       KW_RPM          rpm
+5:12      IDENT           twice
+5:17      LPAREN          (
+5:18      KW_RPM          rpm
+5:22      IDENT           v
+5:23      RPAREN          )
+5:25      LBRACE          {
+6:5       KW_RPM          rpm
+6:9       IDENT           v
+6:11      ASSIGN          =
+6:13      INT_LIT         3  = 3
+6:14      SEMICOLON       ;
+7:5       KW_EXHAUST      exhaust
+7:13      IDENT           v
+7:15      STAR            *
+7:17      INT_LIT         2  = 2
+7:18      SEMICOLON       ;
+8:1       RBRACE          }
+10:1      KW_ENGINE       engine
+10:8      KW_NEUTRAL      neutral
+10:16     IDENT           clash
+10:21     LPAREN          (
+10:22     KW_RPM          rpm
+10:26     IDENT           twice
+10:31     RPAREN          )
+10:33     LBRACE          {
+11:5      KW_EXHAUST      exhaust
+11:12     SEMICOLON       ;
+12:1      RBRACE          }
+14:1      KW_ENGINE       engine
+14:8      KW_NEUTRAL      neutral
+14:16     KW_IGNITE       ignite
+14:22     LPAREN          (
+14:23     RPAREN          )
+14:25     LBRACE          {
+15:5      KW_RPM          rpm
+15:9      IDENT           a
+15:11     ASSIGN          =
+15:13     INT_LIT         1  = 1
+15:14     SEMICOLON       ;
+16:5      KW_RPM          rpm
+16:9      IDENT           a
+16:11     ASSIGN          =
+16:13     INT_LIT         2  = 2
+16:14     SEMICOLON       ;
+17:5      KW_STEER        steer
+17:11     LPAREN          (
+17:12     KW_ON           on
+17:14     RPAREN          )
+17:16     LBRACE          {
+18:9      KW_RPM          rpm
+18:13     IDENT           a
+18:15     ASSIGN          =
+18:17     INT_LIT         3  = 3
+18:18     SEMICOLON       ;
+19:9      KW_HONK         honk
+19:13     LPAREN          (
+19:14     IDENT           a
+19:15     RPAREN          )
+19:16     SEMICOLON       ;
+20:5      RBRACE          }
+21:5      KW_HONK         honk
+21:9      LPAREN          (
+21:10     IDENT           missing
+21:17     RPAREN          )
+21:18     SEMICOLON       ;
+22:5      KW_RPM          rpm
+22:9      IDENT           x
+22:11     ASSIGN          =
+22:13     IDENT           x
+22:15     PLUS            +
+22:17     INT_LIT         1  = 1
+22:18     SEMICOLON       ;
+23:5      KW_RPM          rpm
+23:9      IDENT           twice
+23:15     ASSIGN          =
+23:17     INT_LIT         5  = 5
+23:18     SEMICOLON       ;
+24:5      KW_HONK         honk
+24:9      LPAREN          (
+24:10     IDENT           twice
+24:15     RPAREN          )
+24:16     SEMICOLON       ;
+25:5      KW_HONK         honk
+25:9      LPAREN          (
+25:10     IDENT           a
+25:11     LPAREN          (
+25:12     INT_LIT         1  = 1
+25:13     RPAREN          )
+25:14     RPAREN          )
+25:15     SEMICOLON       ;
+26:5      KW_HONK         honk
+26:9      LPAREN          (
+26:10     IDENT           nothing
+26:17     LPAREN          (
+26:18     INT_LIT         1  = 1
+26:19     RPAREN          )
+26:20     RPAREN          )
+26:21     SEMICOLON       ;
+27:1      RBRACE          }
+28:1      EOF
+
+========================================================================
+PHASE 3: syntax analysis: the syntax tree built by the parser
+(on its own: trqc <file> --parse-trace, --ast)
+========================================================================
+Program @1:1
+  VarDecl rpm @2:1
+    Declarator g @2:5
+      init: IntLit 1 @2:9
+  VarDecl rpm @3:1
+    Declarator g @3:5
+      init: IntLit 2 @3:9
+  FuncDef twice -> rpm @5:12
+    param: Param rpm v @5:22
+    body: Block @5:25
+      VarDecl rpm @6:5
+        Declarator v @6:9
+          init: IntLit 3 @6:13
+      Return @7:5
+        value: Binary * @7:15
+          left: VarRef v @7:13
+          right: IntLit 2 @7:17
+  FuncDef clash -> neutral @10:16
+    param: Param rpm twice @10:26
+    body: Block @10:33
+      Return @11:5
+  FuncDef ignite -> neutral @14:16
+    body: Block @14:25
+      VarDecl rpm @15:5
+        Declarator a @15:9
+          init: IntLit 1 @15:13
+      VarDecl rpm @16:5
+        Declarator a @16:9
+          init: IntLit 2 @16:13
+      If @17:5
+        condition: BoolLit on @17:12
+        then: Block @17:16
+          VarDecl rpm @18:9
+            Declarator a @18:13
+              init: IntLit 3 @18:17
+          Honk @19:9
+            arg: VarRef a @19:14
+      Honk @21:5
+        arg: VarRef missing @21:10
+      VarDecl rpm @22:5
+        Declarator x @22:9
+          init: Binary + @22:15
+            left: VarRef x @22:13
+            right: IntLit 1 @22:17
+      VarDecl rpm @23:5
+        Declarator twice @23:9
+          init: IntLit 5 @23:17
+      Honk @24:5
+        arg: VarRef twice @24:10
+      Honk @25:5
+        arg: Call a @25:10
+          arg: IntLit 1 @25:12
+      Honk @26:5
+        arg: Call nothing @26:10
+          arg: IntLit 1 @26:18
+
+========================================================================
+PHASE 4: semantic analysis: symbol table and expression DAGs
+(on its own: trqc <file> --symbols, --dag, --ast)
+========================================================================
+tests/invalid/sem_names.trq:3:5: error[SEM]: 'g' is already declared in this scope (at 2:5)
+tests/invalid/sem_names.trq:6:9: error[SEM]: 'v' is already declared in this scope (at 5:22)
+tests/invalid/sem_names.trq:10:26: error[SEM]: 'twice' is already the name of a function
+tests/invalid/sem_names.trq:16:9: error[SEM]: 'a' is already declared in this scope (at 15:9)
+tests/invalid/sem_names.trq:21:10: error[SEM]: 'missing' is not declared
+tests/invalid/sem_names.trq:22:13: error[SEM]: 'x' is not declared
+tests/invalid/sem_names.trq:23:9: error[SEM]: 'twice' is already the name of a function
+tests/invalid/sem_names.trq:24:10: error[SEM]: 'twice' is a function, not a variable
+tests/invalid/sem_names.trq:25:10: error[SEM]: 'a' is a variable, not a function
+tests/invalid/sem_names.trq:26:10: error[SEM]: function 'nothing' is not declared
+trqc: 10 errors; stopped after semantic analysis

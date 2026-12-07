@@ -1,0 +1,14 @@
+# Gearbox errors: clause without a statement (no label grouping), a
+# label that is not a literal, idle not last, two idle clauses.
+engine neutral ignite() {
+    rpm code = 2;
+    gearbox (code) {
+        gear 1: gear 2: honk("one or two");
+        gear code: honk("not a literal");
+        gear 3: honk("three");
+        idle: honk("default");
+        gear 4: honk("after idle");
+        idle: honk("second default");
+    }
+    honk("still parsing");
+}

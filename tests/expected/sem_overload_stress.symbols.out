@@ -1,0 +1,7 @@
+tests/invalid/sem_overload_stress.trq:12:12: error[SEM]: function 'pick' is already defined with the same parameter types (at 4:12)
+tests/invalid/sem_overload_stress.trq:19:10: error[SEM]: no matching function for call pick(fuel)
+tests/invalid/sem_overload_stress.trq:20:10: error[SEM]: no matching function for call pick(rpm[], fuel[])
+tests/invalid/sem_overload_stress.trq:21:10: error[SEM]: no matching function for call pick()
+tests/invalid/sem_overload_stress.trq:22:10: error[SEM]: no matching function for call pick(rpm, rpm, rpm, rpm)
+tests/invalid/sem_overload_stress.trq:29:5: error[SEM]: ambiguous call tie(rpm, rpm): 2 functions match equally well
+trqc: 6 errors; stopped after semantic analysis

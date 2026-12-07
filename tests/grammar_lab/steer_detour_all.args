@@ -1,0 +1,4 @@
+tools/grammar_lab/steer_detour.bnf
+--all
+--parse
+steer ( IDENT ) { honk ; } detour steer ( IDENT ) { } detour { }

@@ -1,0 +1,5 @@
+tests/invalid/syn_for_errors.trq:5:11: error[SYN]: expected a declaration or an assignment, found 'bolted'
+tests/invalid/syn_for_errors.trq:6:20: error[SYN]: expected ';', found ','
+tests/invalid/syn_for_errors.trq:7:29: error[SYN]: expected an assignment (the loop step), found '5'
+tests/invalid/syn_for_errors.trq:8:27: error[SYN]: expected ';', found ')'
+trqc: 4 errors; stopped after syntax analysis

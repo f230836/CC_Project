@@ -1,0 +1,27 @@
+Symbol table (7 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  ignite           function      () -> neutral                    ignite$        2:16  (frame size 4)
+
+scope 1: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  tyres            local var     rpm[5]                           frame 0        3:9
+  total            local var     rpm                              frame 1        4:9
+  left             local var     rpm                              frame 3        14:9
+
+scope 2: laps header @6:5  (level 2, inside scope 1)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 2        6:15
+
+scope 3: laps body @6:37  (level 3, inside scope 2)
+  (no symbols)
+
+scope 4: steer block @7:31  (level 4, inside scope 3)
+  (no symbols)
+
+scope 5: cruise body @15:23  (level 2, inside scope 1)
+  (no symbols)
+
+scope 6: rev body @20:9  (level 2, inside scope 1)
+  (no symbols)

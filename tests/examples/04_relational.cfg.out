@@ -1,0 +1,58 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-41)  entry
+       1  a = 7
+       2  b = 9
+       3  c = 7.0
+       4  t1 = a > b
+       5  print "a > b:  "
+       6  print t1
+       7  println
+       8  t2 = a < b
+       9  print "a < b:  "
+      10  print t2
+      11  println
+      12  t3 = a >= 7
+      13  print "a >= 7: "
+      14  print t3
+      15  println
+      16  t4 = a <= 6
+      17  print "a <= 6: "
+      18  print t4
+      19  println
+      20  t5 = i2f a
+      21  t6 = t5 == c
+      22  print "a == c: "
+      23  print t6
+      24  println
+      25  t7 = a != b
+      26  print "a != b: "
+      27  print t7
+      28  println
+      29  t8 = 'A' < 'B'
+      30  print "'A' < 'B': "
+      31  print t8
+      32  println
+      33  t9 = "gt" == "gt"
+      34  print "convoys equal: "
+      35  print t9
+      36  println
+      37  t10 = on != off
+      38  print "on != off: "
+      39  print t10
+      40  println
+      41  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit

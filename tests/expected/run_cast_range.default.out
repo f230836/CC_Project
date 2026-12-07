@@ -1,0 +1,2 @@
+2147483647
+tests/invalid/run_cast_range.trq:5:10: error[RUN]: rpm(2147483648.0) is out of range

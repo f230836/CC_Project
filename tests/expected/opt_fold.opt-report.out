@@ -1,0 +1,64 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 19 -> 12 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = 60 * 60                             |    1  n = read rpm
+     2  seconds = t1 * 24                        |    2  print 86400
+     3  wrapped = 2147483647 + 1                 |    3  print " "
+     4  ratio = 7.0 / 2.0                        |    4  print -2147483648
+     5  n = 5                                    |    5  print " "
+     6  n = read rpm                             |    6  print 3.5
+     7  same = n + 0                             |    7  print " "
+     8  again = n * 1                            |    8  print n
+     9  print seconds                            |    9  print " "
+    10  print " "                                |   10  print n
+    11  print wrapped                            |   11  println
+    12  print " "                                |   12  return
+    13  print ratio
+    14  print " "
+    15  print same
+    16  print " "
+    17  print again
+    18  println
+    19  return
+  changes:
+    [fold] line 6: t1 = 60 * 60  =>  t1 = 3600
+    [fold] line 7: wrapped = 2147483647 + 1  =>  wrapped = -2147483648
+    [fold] line 8: ratio = 7.0 / 2.0  =>  ratio = 3.5
+    [fold] line 11: same = n + 0  =>  same = n (algebraic identity)
+    [fold] line 12: again = n * 1  =>  again = n (algebraic identity)
+    [constprop] line 6: t1 is always 3600 here  =>  seconds = 3600 * 24
+    [constprop] line 13: wrapped is always -2147483648 here  =>  print -2147483648
+    [constprop] line 13: ratio is always 3.5 here  =>  print 3.5
+    [copyprop] line 13: same holds a copy of n  =>  print n
+    [copyprop] line 13: again holds a copy of n  =>  print n
+    [dce] line 12: again = n  =>  removed (again is never used afterwards)
+    [dce] line 11: same = n  =>  removed (same is never used afterwards)
+    [dce] line 9: n = 5  =>  removed (n is never used afterwards)
+    [dce] line 8: ratio = 3.5  =>  removed (ratio is never used afterwards)
+    [dce] line 7: wrapped = -2147483648  =>  removed (wrapped is never used afterwards)
+    [dce] line 6: t1 = 3600  =>  removed (t1 is never used afterwards)
+    [fold] line 6: seconds = 3600 * 24  =>  seconds = 86400
+    [constprop] line 13: seconds is always 86400 here  =>  print 86400
+    [dce] line 6: seconds = 86400  =>  removed (seconds is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      6                      0
+  constant propagation                  4                      0
+  copy propagation                      2                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 7                      7
+  loop-invariant code motion            0                      0
+  jump optimization                     0                      0
+  total                                19                      7
+instructions: 21 -> 14 (33% fewer)

@@ -1,0 +1,25 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-8)  entry
+       1  name = ""
+       2  print "Enter your name:"
+       3  println
+       4  name = read convoy
+       5  print "Welcome to the track, "
+       6  print name
+       7  println
+       8  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit

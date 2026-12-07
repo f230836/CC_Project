@@ -1,0 +1,1 @@
+tests/invalid/run_float_div_zero.trq:8:14: error[RUN]: division by zero

@@ -1,0 +1,33 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @4:16
+    body: Block @4:25
+      VarDecl rpm @5:5
+        Declarator tank [local 0] @5:11
+          init: IntLit 30 : rpm = 30 @5:19
+      VarDecl fuel @6:5
+        Declarator size [local 1] @6:10
+          init: FloatLit 5.56 : fuel = 5.56 @6:18
+      VarDecl car @7:5
+        Declarator grade [local 2] @7:11
+          init: CharLit 'A' (65) : car = 'A' @7:19
+      VarDecl convoy @8:5
+        Declarator model [local 3] @8:15
+          init: StringLit "Viper" : convoy @8:23
+      VarDecl ignition @9:5
+        Declarator started [local 4] @9:15
+          init: BoolLit on : ignition = on @9:25
+      Honk @11:5
+        arg: StringLit "rpm:      " : convoy @11:10
+        arg: VarRef tank : rpm [local 0] @11:24
+      Honk @12:5
+        arg: StringLit "fuel:     " : convoy @12:10
+        arg: VarRef size : fuel [local 1] @12:24
+      Honk @13:5
+        arg: StringLit "car:      " : convoy @13:10
+        arg: VarRef grade : car [local 2] @13:24
+      Honk @14:5
+        arg: StringLit "convoy:   " : convoy @14:10
+        arg: VarRef model : convoy [local 3] @14:24
+      Honk @15:5
+        arg: StringLit "ignition: " : convoy @15:10
+        arg: VarRef started : ignition [local 4] @15:24

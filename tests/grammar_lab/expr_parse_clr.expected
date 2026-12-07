@@ -1,0 +1,36 @@
+Grammar: tools/grammar_lab/expr.bnf — 3 non-terminals, 7 terminals (+ $), start symbol <expr>
+
+Productions (8, plus the augmented production 0):
+    0  <S'> ::= <expr>
+    1  <expr> ::= <expr> "+" <term>
+    2  <expr> ::= <expr> "-" <term>
+    3  <expr> ::= <term>
+    4  <term> ::= <term> "*" <factor>
+    5  <term> ::= <term> "/" <factor>
+    6  <term> ::= <factor>
+    7  <factor> ::= "(" <expr> ")"
+    8  <factor> ::= IDENT
+
+Shift-reduce parse of "( IDENT - IDENT ) / IDENT" with the CLR(1) table
+  step  stack                                                        input                                    action
+  1     0                                                            ( IDENT - IDENT ) / IDENT $              shift 4
+  2     0 ( 4                                                        IDENT - IDENT ) / IDENT $                shift 14
+  3     0 ( 4 IDENT 14                                               - IDENT ) / IDENT $                      reduce 8: <factor> ::= IDENT
+  4     0 ( 4 <factor> 12                                            - IDENT ) / IDENT $                      reduce 6: <term> ::= <factor>
+  5     0 ( 4 <term> 11                                              - IDENT ) / IDENT $                      reduce 3: <expr> ::= <term>
+  6     0 ( 4 <expr> 10                                              - IDENT ) / IDENT $                      shift 20
+  7     0 ( 4 <expr> 10 - 20                                         IDENT ) / IDENT $                        shift 14
+  8     0 ( 4 <expr> 10 - 20 IDENT 14                                ) / IDENT $                              reduce 8: <factor> ::= IDENT
+  9     0 ( 4 <expr> 10 - 20 <factor> 12                             ) / IDENT $                              reduce 6: <term> ::= <factor>
+  10    0 ( 4 <expr> 10 - 20 <term> 26                               ) / IDENT $                              reduce 2: <expr> ::= <expr> "-" <term>
+  11    0 ( 4 <expr> 10                                              ) / IDENT $                              shift 21
+  12    0 ( 4 <expr> 10 ) 21                                         / IDENT $                                reduce 7: <factor> ::= "(" <expr> ")"
+  13    0 <factor> 3                                                 / IDENT $                                reduce 6: <term> ::= <factor>
+  14    0 <term> 2                                                   / IDENT $                                shift 9
+  15    0 <term> 2 / 9                                               IDENT $                                  shift 5
+  16    0 <term> 2 / 9 IDENT 5                                       $                                        reduce 8: <factor> ::= IDENT
+  17    0 <term> 2 / 9 <factor> 18                                   $                                        reduce 5: <term> ::= <term> "/" <factor>
+  18    0 <term> 2                                                   $                                        reduce 3: <expr> ::= <term>
+  19    0 <expr> 1                                                   $                                        accept
+  input ACCEPTED
+

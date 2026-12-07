@@ -1,0 +1,29 @@
+# Phase 5: TAC for IF, IF-ELSE, else-if chains and nested conditions.
+# Conditions become jumping code with short-circuit and/or/not: only the
+# jumps that decide the result are executed. A fuel comparison is never
+# inverted (with NaN, not (x < y) is not x >= y): it jumps on true instead.
+engine neutral ignite() {
+    rpm a = 4, b = 9;
+    fuel x = 0.5;
+    ignition started = on;
+    steer (a < b) {
+        honk("if");
+    }
+    steer (a == b) {
+        honk("then");
+    } detour {
+        honk("else");
+    }
+    steer (a > 10) {
+        honk("big");
+    } detour steer (a > 5) {
+        honk("medium");
+    } detour {
+        honk("small");
+    }
+    steer (started and (a < b or not (b == 9))) {
+        steer (x < 1.0) {
+            honk("nested");
+        }
+    }
+}

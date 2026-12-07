@@ -1,0 +1,113 @@
+3:1       KW_ENGINE       engine
+3:8       KW_IGNITION     ignition
+3:17      IDENT           inspect
+3:24      LPAREN          (
+3:25      KW_CONVOY       convoy
+3:32      IDENT           who
+3:35      RPAREN          )
+3:37      LBRACE          {
+4:5       KW_HONK         honk
+4:9       LPAREN          (
+4:10      STRING_LIT      "  inspect("  (length 10)
+4:22      COMMA           ,
+4:24      IDENT           who
+4:27      COMMA           ,
+4:29      STRING_LIT      ") called"  (length 8)
+4:39      RPAREN          )
+4:40      SEMICOLON       ;
+5:5       KW_EXHAUST      exhaust
+5:13      KW_ON           on
+5:15      SEMICOLON       ;
+6:1       RBRACE          }
+8:1       KW_ENGINE       engine
+8:8       KW_NEUTRAL      neutral
+8:16      KW_IGNITE       ignite
+8:22      LPAREN          (
+8:23      RPAREN          )
+8:25      LBRACE          {
+9:5       KW_IGNITION     ignition
+9:14      IDENT           started
+9:22      ASSIGN          =
+9:24      KW_ON           on
+9:26      SEMICOLON       ;
+10:5      KW_IGNITION     ignition
+10:14     IDENT           stalled
+10:22     ASSIGN          =
+10:24     KW_OFF          off
+10:27     SEMICOLON       ;
+12:5      KW_HONK         honk
+12:9      LPAREN          (
+12:10     STRING_LIT      "started and stalled = "  (length 22)
+12:34     COMMA           ,
+12:36     IDENT           started
+12:44     KW_AND          and
+12:48     IDENT           stalled
+12:55     RPAREN          )
+12:56     SEMICOLON       ;
+13:5      KW_HONK         honk
+13:9      LPAREN          (
+13:10     STRING_LIT      "started or stalled = "  (length 21)
+13:33     COMMA           ,
+13:35     IDENT           started
+13:43     KW_OR           or
+13:46     IDENT           stalled
+13:53     RPAREN          )
+13:54     SEMICOLON       ;
+14:5      KW_HONK         honk
+14:9      LPAREN          (
+14:10     STRING_LIT      "not stalled = "  (length 14)
+14:26     COMMA           ,
+14:28     KW_NOT          not
+14:32     IDENT           stalled
+14:39     RPAREN          )
+14:40     SEMICOLON       ;
+15:5      KW_HONK         honk
+15:9      LPAREN          (
+15:10     STRING_LIT      "not (started and stalled) = "  (length 28)
+15:40     COMMA           ,
+15:42     KW_NOT          not
+15:46     LPAREN          (
+15:47     IDENT           started
+15:55     KW_AND          and
+15:59     IDENT           stalled
+15:66     RPAREN          )
+15:67     RPAREN          )
+15:68     SEMICOLON       ;
+17:5      KW_HONK         honk
+17:9      LPAREN          (
+17:10     STRING_LIT      "off and inspect = "  (length 18)
+17:30     COMMA           ,
+17:32     KW_OFF          off
+17:36     KW_AND          and
+17:40     IDENT           inspect
+17:47     LPAREN          (
+17:48     STRING_LIT      "A"  (length 1)
+17:51     RPAREN          )
+17:52     RPAREN          )
+17:53     SEMICOLON       ;
+18:5      KW_HONK         honk
+18:9      LPAREN          (
+18:10     STRING_LIT      "on or inspect = "  (length 16)
+18:28     COMMA           ,
+18:30     KW_ON           on
+18:33     KW_OR           or
+18:36     IDENT           inspect
+18:43     LPAREN          (
+18:44     STRING_LIT      "B"  (length 1)
+18:47     RPAREN          )
+18:48     RPAREN          )
+18:49     SEMICOLON       ;
+19:5      KW_HONK         honk
+19:9      LPAREN          (
+19:10     STRING_LIT      "on and inspect = "  (length 17)
+19:29     COMMA           ,
+19:31     KW_ON           on
+19:34     KW_AND          and
+19:38     IDENT           inspect
+19:45     LPAREN          (
+19:46     STRING_LIT      "C"  (length 1)
+19:49     RPAREN          )
+19:50     RPAREN          )
+19:51     SEMICOLON       ;
+20:1      RBRACE          }
+31:1      EOF

@@ -1,0 +1,29 @@
+# Precedence and associativity (LANGUAGE_SPEC.md §4.1). The AST shows the
+# grouping of each line:
+#   a - b - c - d        ((a - b) - c) - d            left-associative
+#   a + b * c - d / 2    (a + (b * c)) - (d / 2)      * / before + -
+#   ((((1))))            1                            parentheses only group
+#   - - a * b            (-(-a)) * b                  unary binds tighter
+#   not t == f           (not t) == f                 not before ==
+#   a < b == c < d       (a < b) == (c < d)           different levels mix
+#   t or f and t         t or (f and t)               and before or
+engine rpm id(rpm v) {
+    exhaust v;
+}
+
+engine neutral ignite() {
+    rpm a = 1, b = 2, c = 3, d = 4;
+    rpm nums[2] = {5, 6};
+    ignition t = on, f = off;
+    honk(a - b - c - d);
+    honk(a + b * c - d / 2);
+    honk(((((1)))));
+    honk(- - a * b);
+    honk(not t == f);
+    honk(a < b == c < d);
+    honk(t or f and t);
+    honk(a % b * c);
+    honk(fuel(a) / 2.5, rpm(7.9), car(65));
+    honk(id(nums[id(0)]) + nums[1]);
+    honk('x', "tab\there", -3.25, on);
+}

@@ -1,0 +1,68 @@
+Program @1:1
+  VarDecl bolted rpm @4:1
+    Declarator TANK_SIZE [global 0] @4:12
+      init: IntLit 30 : rpm = 30 @4:24
+  VarDecl rpm @5:1
+    Declarator km_driven [global 1] @5:5
+  FuncDef ignite -> neutral [ignite$] @7:16
+    body: Block @7:25
+      VarDecl rpm @8:5
+        Declarator tank [local 0] @8:9
+      VarDecl rpm @9:5
+        Declarator burned [local 1] @9:9
+          init: IntLit 12 : rpm = 12 @9:18
+      VarDecl rpm @10:5
+        Declarator a [local 2] @10:9
+          init: IntLit 1 : rpm = 1 @10:13
+        Declarator b [local 3] @10:16
+          init: IntLit 2 : rpm = 2 @10:20
+        Declarator c [local 4] @10:23
+      VarDecl fuel @11:5
+        Declarator spread [local 5] @11:10
+          init: Widen rpm -> fuel : fuel = 2.0 @11:19
+            IntLit 2 : rpm = 2 @11:19
+      VarDecl convoy @12:5
+        Declarator tag [local 6] @12:12
+      Honk @14:5
+        arg: StringLit "defaults: " : convoy @14:10
+        arg: VarRef tank : rpm [local 0] @14:24
+        arg: StringLit " " : convoy @14:30
+        arg: VarRef c : rpm [local 4] @14:35
+        arg: StringLit " [" : convoy @14:38
+        arg: VarRef tag : convoy [local 6] @14:44
+        arg: StringLit "]" : convoy @14:49
+      Assign = @15:10
+        target: VarRef tank : rpm [local 0] @15:5
+        value: VarRef TANK_SIZE : rpm [global 0] @15:12
+      Assign -= @16:10
+        target: VarRef tank : rpm [local 0] @16:5
+        value: VarRef burned : rpm [local 1] @16:13
+      Assign += @17:15
+        target: VarRef km_driven : rpm [global 1] @17:5
+        value: VarRef burned : rpm [local 1] @17:18
+      Honk @18:5
+        arg: StringLit "tank = " : convoy @18:10
+        arg: VarRef tank : rpm [local 0] @18:21
+        arg: StringLit ", driven = " : convoy @18:27
+        arg: VarRef km_driven : rpm [global 1] @18:42
+      Honk @19:5
+        arg: StringLit "a+b+c = " : convoy @19:10
+        arg: Binary + : rpm @19:28
+          left: Binary + : rpm @19:24
+            left: VarRef a : rpm [local 2] @19:22
+            right: VarRef b : rpm [local 3] @19:26
+          right: VarRef c : rpm [local 4] @19:30
+        arg: StringLit ", spread = " : convoy @19:33
+        arg: VarRef spread : fuel [local 5] @19:48
+      If @21:5
+        condition: BoolLit on : ignition = on @21:12
+        then: Block @21:16
+          VarDecl rpm @22:9
+            Declarator tank [local 7] @22:13
+              init: IntLit 5 : rpm = 5 @22:20
+          Honk @23:9
+            arg: StringLit "inner tank = " : convoy @23:14
+            arg: VarRef tank : rpm [local 7] @23:31
+      Honk @25:5
+        arg: StringLit "outer tank = " : convoy @25:10
+        arg: VarRef tank : rpm [local 0] @25:27

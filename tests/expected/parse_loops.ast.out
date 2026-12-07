@@ -1,0 +1,65 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @3:16
+    body: Block @3:25
+      VarDecl rpm @4:5
+        Declarator i [local 0] @4:9
+      VarDecl rpm @5:5
+        Declarator total [local 1] @5:9
+          init: IntLit 0 : rpm = 0 @5:17
+      For @6:5
+        init: VarDecl rpm @6:11
+          Declarator k [local 2] @6:15
+            init: IntLit 0 : rpm = 0 @6:19
+        condition: Binary < : ignition @6:24
+          left: VarRef k : rpm [local 2] @6:22
+          right: IntLit 3 : rpm = 3 @6:26
+        step: Assign += @6:31
+          target: VarRef k : rpm [local 2] @6:29
+          value: IntLit 1 : rpm = 1 @6:34
+        body: Block @6:37
+          Honk @7:9
+            arg: VarRef k : rpm [local 2] @7:14
+      For @9:5
+        init: Assign = @9:13
+          target: VarRef i : rpm [local 0] @9:11
+          value: IntLit 10 : rpm = 10 @9:15
+        condition: Binary > : ignition @9:21
+          left: VarRef i : rpm [local 0] @9:19
+          right: IntLit 0 : rpm = 0 @9:23
+        step: Assign -= @9:28
+          target: VarRef i : rpm [local 0] @9:26
+          value: IntLit 2 : rpm = 2 @9:31
+        body: Block @9:34
+          While @10:9
+            condition: Binary < : ignition @10:23
+              left: VarRef total : rpm [local 1] @10:17
+              right: IntLit 100 : rpm = 100 @10:25
+            body: Block @10:30
+              DoWhile @11:13
+                body: Block @11:17
+                  Assign += @12:23
+                    target: VarRef total : rpm [local 1] @12:17
+                    value: VarRef i : rpm [local 0] @12:26
+                condition: Binary != : ignition @13:33
+                  left: Binary % : rpm @13:29
+                    left: VarRef total : rpm [local 1] @13:23
+                    right: IntLit 7 : rpm = 7 @13:31
+                  right: IntLit 0 : rpm = 0 @13:36
+      For @16:5
+        init: VarDecl rpm @16:11
+          Declarator j [local 3] @16:15
+        condition: Binary < : ignition @16:20
+          left: VarRef j : rpm [local 3] @16:18
+          right: IntLit 1 : rpm = 1 @16:22
+        step: Assign = @16:27
+          target: VarRef j : rpm [local 3] @16:25
+          value: Binary + : rpm @16:31
+            left: VarRef j : rpm [local 3] @16:29
+            right: IntLit 1 : rpm = 1 @16:33
+        body: Block (empty) @16:36
+      While @17:5
+        condition: BoolLit off : ignition = off @17:13
+        body: Block (empty) @17:18
+      DoWhile @18:5
+        body: Block (empty) @18:9
+        condition: BoolLit off : ignition = off @18:21

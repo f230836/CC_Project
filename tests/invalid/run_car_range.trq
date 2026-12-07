@@ -1,0 +1,7 @@
+# Phase 7 run-time error: car(rpm) outside 0..255 (§5.3).
+engine neutral ignite() {
+    rpm code = 255;
+    honk(rpm(car(code)));
+    code += 1;
+    honk(car(code));
+}

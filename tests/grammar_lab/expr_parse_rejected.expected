@@ -1,0 +1,23 @@
+Grammar: tools/grammar_lab/expr.bnf — 3 non-terminals, 7 terminals (+ $), start symbol <expr>
+
+Productions (8, plus the augmented production 0):
+    0  <S'> ::= <expr>
+    1  <expr> ::= <expr> "+" <term>
+    2  <expr> ::= <expr> "-" <term>
+    3  <expr> ::= <term>
+    4  <term> ::= <term> "*" <factor>
+    5  <term> ::= <term> "/" <factor>
+    6  <term> ::= <factor>
+    7  <factor> ::= "(" <expr> ")"
+    8  <factor> ::= IDENT
+
+Shift-reduce parse of "IDENT + * IDENT" with the LALR(1) table
+  step  stack                                                        input                                    action
+  1     0                                                            IDENT + * IDENT $                        shift 5
+  2     0 IDENT 5                                                    + * IDENT $                              reduce 8: <factor> ::= IDENT
+  3     0 <factor> 3                                                 + * IDENT $                              reduce 6: <term> ::= <factor>
+  4     0 <term> 2                                                   + * IDENT $                              reduce 3: <expr> ::= <term>
+  5     0 <expr> 1                                                   + * IDENT $                              shift 6
+  6     0 <expr> 1 + 6                                               * IDENT $                                error: no action for state 6 on '*'
+  input REJECTED
+

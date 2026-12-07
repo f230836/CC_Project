@@ -1,0 +1,2 @@
+tests/invalid/syn_retired_words_are_identifiers.trq:8:11: error[SYN]: expected '(' or an assignment operator, found 'x'
+trqc: 1 error; stopped after syntax analysis

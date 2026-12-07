@@ -1,0 +1,17 @@
+# Phase 6: dead-code elimination: values never used afterwards (liveness)
+# and code that can never run (after exhaust, or behind a condition that is
+# always off) are removed. A division that may fail is kept.
+engine rpm pick(rpm value) {
+    rpm unused = value * 7;
+    steer (off) {
+        honk("never");
+    }
+    exhaust value + 1;
+    honk("after exhaust");
+}
+
+engine neutral ignite() {
+    rpm wasted = 41;
+    wasted = 42;
+    honk(pick(1));
+}

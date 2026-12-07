@@ -1,0 +1,27 @@
+# Phase 4: undeclared and redeclared names, names shared with functions.
+rpm g = 1;
+rpm g = 2;                       # error: redeclared global (line 3)
+
+engine rpm twice(rpm v) {
+    rpm v = 3;                   # error: body declaration redeclares a parameter (line 6)
+    exhaust v * 2;
+}
+
+engine neutral clash(rpm twice) { # error: a parameter named like a function (line 10)
+    exhaust;
+}
+
+engine neutral ignite() {
+    rpm a = 1;
+    rpm a = 2;                   # error: redeclared in the same scope (line 16)
+    steer (on) {
+        rpm a = 3;               # ok: an inner scope may shadow
+        honk(a);
+    }
+    honk(missing);                 # error: undeclared variable (line 21)
+    rpm x = x + 1;               # error: 'x' is not visible in its own initializer (line 22)
+    rpm twice = 5;               # error: a variable named like a function (line 23)
+    honk(twice);                   # error: a function used as a variable (line 24)
+    honk(a(1));                    # error: a variable called as a function (line 25)
+    honk(nothing(1));              # error: undeclared function (line 26)
+}

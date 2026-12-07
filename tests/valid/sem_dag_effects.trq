@@ -1,0 +1,24 @@
+# Phase 4 gate fix: DAG nodes are shared only when they surely have the
+# same value.
+#  - constants are compared by value, not by their (rounded) printed text;
+#  - a call may change globals and arrays (arrays are passed by reference),
+#    so a read of a global or an array element made before the call is not
+#    reused after it; locals and parameters are still shared.
+rpm g = 0;
+
+engine rpm bump(rpm values[]) {
+    g = g + 10;
+    values[0] = values[0] + 1;
+    exhaust 1;
+}
+
+engine neutral ignite() {
+    rpm a[2];
+    rpm local = 5;
+    honk(1.0000001 + 0.5, " ", 1.0000002 + 0.5);
+    honk("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2");
+    honk(g + 1, bump(a), g + 1);                  # g + 1: two different nodes
+    honk(a[0] * local, bump(a), a[0] * local);    # a[0] * local: two different nodes
+    honk(local * 2, bump(a), local * 2);          # local * 2: one shared node
+}

@@ -1,0 +1,4 @@
+# every operator and separator, then maximal-munch cases
++ - * / % = += -= *= /= %= == != < <= > >=
+( ) [ ] { } , ; :
+>== <=< === +=+ a--b !==

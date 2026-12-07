@@ -1,0 +1,9 @@
+# Phase 4 demo of attribute evaluation (docs/phase4_semantics.md §3-§4):
+#  - L-attributed: the declared type fuel is inherited by every
+#    declarator of the list, so 2 is widened and rate is a fuel;
+#  - S-attributed: type and val are synthesized bottom-up, so
+#    (2 + 3) * 4.0 has type fuel and val 20.0.
+engine neutral ignite() {
+    fuel total = 2, rate = total * 1.5;
+    honk((2 + 3) * 4.0, rate);
+}

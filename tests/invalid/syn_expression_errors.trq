@@ -1,0 +1,19 @@
+# Malformed expressions: empty honk, missing operand, unbalanced
+# parenthesis, postfix on a call or an element (only a plain name can be
+# called or indexed), a cast to convoy, an empty initializer list.
+engine rpm f(rpm v) {
+    exhaust v;
+}
+
+engine neutral ignite() {
+    rpm tyres[2];
+    rpm x;
+    honk();
+    x = 1 + ;
+    x = (1 + 2;
+    x = f(1)[0];
+    x = tyres[0][1];
+    honk(convoy(x));
+    rpm z[2] = {};
+    honk("end");
+}

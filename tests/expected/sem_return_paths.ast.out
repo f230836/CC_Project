@@ -1,0 +1,74 @@
+Program @1:1
+  FuncDef sign -> rpm [sign$r] @3:12
+    param: Param rpm v [param 0] @3:21
+    body: Block @3:24
+      If @4:5
+        condition: Binary > : ignition @4:14
+          left: VarRef v : rpm [param 0] @4:12
+          right: IntLit 0 : rpm = 0 @4:16
+        then: Block @4:19
+          Return @5:9
+            value: IntLit 1 : rpm = 1 @5:17
+        else: If @6:14
+          condition: Binary < : ignition @6:23
+            left: VarRef v : rpm [param 0] @6:21
+            right: IntLit 0 : rpm = 0 @6:25
+          then: Block @6:28
+            Return @7:9
+              value: Unary - : rpm = -1 @7:17
+                IntLit 1 : rpm = 1 @7:18
+          else: Block @8:14
+            Return @9:9
+              value: IntLit 0 : rpm = 0 @9:17
+  FuncDef grade -> car [grade$r] @13:12
+    param: Param rpm points [param 0] @13:22
+    body: Block @13:30
+      Gearbox @14:5
+        subject: VarRef points : rpm [param 0] @14:14
+        Gear 3 @15:9
+          Return @15:17
+            value: CharLit 'A' (65) : car = 'A' @15:25
+        Gear 2 @16:9
+          Return @16:17
+            value: CharLit 'B' (66) : car = 'B' @16:25
+        Idle @17:9
+          Return @17:17
+            value: CharLit 'C' (67) : car = 'C' @17:25
+  FuncDef loop_then_return -> rpm [loop_then_return$r] @21:12
+    param: Param rpm n [param 0] @21:33
+    body: Block @21:36
+      While @22:5
+        condition: Binary > : ignition @22:15
+          left: VarRef n : rpm [param 0] @22:13
+          right: IntLit 0 : rpm = 0 @22:17
+        body: Block @22:20
+          Return @23:9
+            value: VarRef n : rpm [param 0] @23:17
+      Return @25:5
+        value: IntLit 0 : rpm = 0 @25:13
+  FuncDef nothing -> neutral [nothing$] @28:16
+    body: Block @28:26
+      Honk @29:5
+        arg: StringLit "neutral functions return at their closing brace" : convoy @29:10
+  FuncDef ignite -> neutral [ignite$] @32:16
+    body: Block @32:25
+      Honk @33:5
+        arg: Call sign : rpm [sign$r] @33:10
+          arg: IntLit 5 : rpm = 5 @33:15
+        arg: Call sign : rpm [sign$r] @33:19
+          arg: Unary - : rpm = -5 @33:24
+            IntLit 5 : rpm = 5 @33:25
+        arg: Call sign : rpm [sign$r] @33:29
+          arg: IntLit 0 : rpm = 0 @33:34
+      Honk @34:5
+        arg: Call grade : car [grade$r] @34:10
+          arg: IntLit 3 : rpm = 3 @34:16
+        arg: Call grade : car [grade$r] @34:20
+          arg: IntLit 2 : rpm = 2 @34:26
+        arg: Call grade : car [grade$r] @34:30
+          arg: IntLit 9 : rpm = 9 @34:36
+      Honk @35:5
+        arg: Call loop_then_return : rpm [loop_then_return$r] @35:10
+          arg: IntLit 4 : rpm = 4 @35:27
+      CallStmt @36:5
+        Call nothing : neutral [nothing$] @36:5

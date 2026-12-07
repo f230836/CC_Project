@@ -1,0 +1,13 @@
+// steer_detour.bnf — the TORQUE steer/detour (IF / IF-ELSE / else-if) sub-grammar
+// with mandatory braces, as in grammar.bnf PART C (<if_stmt>, <else_part>,
+// <else_tail>, <block>). The condition is reduced to one IDENT and the only
+// other statement is "honk ;" to keep the LR tables readable.
+// Because a block must follow steer and detour, every 'detour' belongs to the steer
+// whose '}' it follows: all LR tables are conflict-free (compare
+// dangling_else.bnf).
+<stmt_list> ::= <stmt_list> <stmt> | ε
+<stmt>      ::= <if_stmt> | "honk" ";"
+<if_stmt>   ::= "steer" "(" IDENT ")" <block> <else_part>
+<else_part> ::= "detour" <else_tail> | ε
+<else_tail> ::= <block> | <if_stmt>
+<block>     ::= "{" <stmt_list> "}"

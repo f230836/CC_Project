@@ -1,0 +1,139 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-26)  entry
+       1  param 5
+       2  t1 = call factorial$r, 1
+       3  print "5! = "
+       4  print t1
+       5  println
+       6  param 2
+       7  param 10
+       8  t2 = call power$rr, 2
+       9  print "power(2, 10) = "
+      10  print t2
+      11  println
+      12  param 7
+      13  param 8
+      14  t3 = call average$rr, 2
+      15  print "average(7, 8) = "
+      16  print t3
+      17  println
+      18  param 5.56
+      19  param 7.62
+      20  t4 = call average$ff, 2
+      21  print "average(5.56, 7.62) = "
+      22  print t4
+      23  println
+      24  param "Viper"
+      25  call greet$v, 1
+      26  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function factorial$r: 3 basic blocks
+  B1  (instructions 1-1)  entry
+       1  if n > 1 goto L1
+    predecessors: -
+    successors:   B3, B2
+  B2  (instructions 2-2)
+       2  return 1
+    predecessors: B1
+    successors:   - exit
+  B3  (instructions 3-8)
+       3  L1:
+       4  t1 = n - 1
+       5  param t1
+       6  t2 = call factorial$r, 1
+       7  t3 = n * t2
+       8  return t3
+    predecessors: B1
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B3
+    B1 -->|fall| B2
+    B2 --> exit
+    B3 --> exit
+
+function power$rr: 4 basic blocks
+  B1  (instructions 1-2)  entry
+       1  result = 1
+       2  i = 0
+    predecessors: -
+    successors:   B2
+  B2  (instructions 3-4)
+       3  L2:
+       4  if i >= times goto L4
+    predecessors: B1, B3
+    successors:   B4, B3
+  B3  (instructions 5-8)
+       5  result = result * base
+       6  L3:
+       7  i = i + 1
+       8  goto L2
+    predecessors: B2
+    successors:   B2
+  B4  (instructions 9-10)
+       9  L4:
+      10  return result
+    predecessors: B2
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B4
+    B2 -->|fall| B3
+    B3 --> B2
+    B4 --> exit
+
+function average$rr: 1 basic block
+  B1  (instructions 1-4)  entry
+       1  t1 = a + b
+       2  t2 = i2f t1
+       3  t3 = t2 / 2.0
+       4  return t3
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function average$ff: 1 basic block
+  B1  (instructions 1-3)  entry
+       1  t1 = a + b
+       2  t2 = t1 / 2.0
+       3  return t2
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function greet$v: 2 basic blocks
+  B1  (instructions 1-4)  entry
+       1  print "Welcome, "
+       2  print name
+       3  println
+       4  return
+    predecessors: -
+    successors:   - exit
+  B2  (instructions 5-5)  UNREACHABLE
+       5  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+    B2 --> exit

@@ -1,0 +1,19 @@
+# FOR (declaration or assignment init), WHILE, DO-WHILE, nested three
+# levels deep, and empty bodies.
+engine neutral ignite() {
+    rpm i;
+    rpm total = 0;
+    laps (rpm k = 0; k < 3; k += 1) {
+        honk(k);
+    }
+    laps (i = 10; i > 0; i -= 2) {
+        cruise (total < 100) {
+            rev {
+                total += i;
+            } cruise (total % 7 != 0);
+        }
+    }
+    laps (rpm j; j < 1; j = j + 1) { }
+    cruise (off) { }
+    rev { } cruise (off);
+}

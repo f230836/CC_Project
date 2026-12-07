@@ -1,0 +1,2 @@
+before
+tests/invalid/run_div_zero.trq:4:15: error[RUN]: division by zero

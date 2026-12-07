@@ -1,0 +1,12 @@
+# Phase 6: copy propagation. After "b = a", uses of b read a directly, so
+# the copy becomes dead and is removed. The copy stops being used once a
+# changes.
+engine neutral ignite() {
+    rpm a;
+    refuel(a);
+    rpm b = a;
+    rpm c = b + 1;
+    rpm d = b * c;
+    a = 100;
+    honk(c, " ", d, " ", b, " ", a);
+}

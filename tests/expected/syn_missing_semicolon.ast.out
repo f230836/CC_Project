@@ -1,0 +1,5 @@
+tests/invalid/syn_missing_semicolon.trq:5:14: error[SYN]: expected ';' after '5'
+tests/invalid/syn_missing_semicolon.trq:7:11: error[SYN]: expected ';' after 'y'
+tests/invalid/syn_missing_semicolon.trq:8:12: error[SYN]: expected ';' after ')'
+tests/invalid/syn_missing_semicolon.trq:10:15: error[SYN]: expected ';', found 'honk'
+trqc: 4 errors; stopped after syntax analysis

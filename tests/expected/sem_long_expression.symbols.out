@@ -1,0 +1,10 @@
+Symbol table (2 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  ignite           function      () -> neutral                    ignite$        3:16  (frame size 2)
+
+scope 1: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 0        4:9
+  total            local var     rpm                              frame 1        5:9

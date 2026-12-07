@@ -1,0 +1,44 @@
+# Mandatory construct: FUNCTIONS — declaration, parameters, return
+# Also shows: forward calls, recursion, overloading, neutral (void) functions.
+engine neutral ignite() {
+    honk("5! = ", factorial(5));                    # called before its definition
+    honk("power(2, 10) = ", power(2, 10));
+    honk("average(7, 8) = ", average(7, 8));        # picks (rpm, rpm)
+    honk("average(5.56, 7.62) = ", average(5.56, 7.62));   # picks (fuel, fuel)
+    greet("Viper");
+}
+
+engine rpm factorial(rpm n) {                  # recursion
+    steer (n <= 1) {
+        exhaust 1;
+    }
+    exhaust n * factorial(n - 1);
+}
+
+engine rpm power(rpm base, rpm times) {
+    rpm result = 1;
+    laps (rpm i = 0; i < times; i += 1) {
+        result *= base;
+    }
+    exhaust result;
+}
+
+engine fuel average(rpm a, rpm b) {
+    exhaust (a + b) / 2.0;
+}
+
+engine fuel average(fuel a, fuel b) {     # overload
+    exhaust (a + b) / 2.0;
+}
+
+engine neutral greet(convoy name) {
+    honk("Welcome, ", name);
+    exhaust;
+}
+
+# Expected output:
+# 5! = 120
+# power(2, 10) = 1024
+# average(7, 8) = 7.5
+# average(5.56, 7.62) = 6.59
+# Welcome, Viper

@@ -1,0 +1,44 @@
+# Phase 6 adversarial: control flow decided by constants everywhere. Folding
+# turns branches into gotos, DCE deletes whole regions, jump optimization
+# chains the rest; the one live path must survive intact.
+engine rpm pick(rpm code) {
+    gearbox (code) {
+        gear 1: exhaust 10;
+        gear 2: exhaust 20;
+        idle:   exhaust 30;
+    }
+}
+
+engine neutral ignite() {
+    rpm x = 5;
+    steer (off) {
+        x = 1;
+    } detour steer (x > 100) {
+        x = 2;
+    } detour steer (on and not off) {
+        x = x + 1;
+    } detour {
+        x = 3;
+    }
+    honk(x);                          # 6
+    cruise (off) {
+        honk("never");
+    }
+    rev {
+        x = x * 2;
+    } cruise (off);
+    honk(x);                          # 12
+    cruise (on) {
+        x -= 5;
+        steer (x < 0) {
+            brake;
+        }
+    }
+    honk(x);                          # -3
+    honk(pick(2), " ", pick(7));      # 20 30
+    gearbox (4) {
+        gear 4: honk("four");         # four
+        idle:   honk("other");
+    }
+    honk(x == x, " ", x - x, " ", x * 0, " ", 0 / (x + 4)); # on 0 0 0
+}

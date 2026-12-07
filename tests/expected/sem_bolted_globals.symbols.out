@@ -1,0 +1,8 @@
+tests/invalid/sem_bolted_globals.trq:4:18: error[SEM]: the initializer of global 'computed' must be a literal
+tests/invalid/sem_bolted_globals.trq:5:12: error[SEM]: the initializer of global 'copy' must be a literal
+tests/invalid/sem_bolted_globals.trq:6:13: error[SEM]: bolted 'NONE' must be initialized
+tests/invalid/sem_bolted_globals.trq:7:12: error[SEM]: 'bolted' applies to scalars only; 'TABLE' is an array
+tests/invalid/sem_bolted_globals.trq:10:5: error[SEM]: cannot assign to bolted 'LIMIT'
+tests/invalid/sem_bolted_globals.trq:11:5: error[SEM]: cannot assign to bolted 'LIMIT'
+tests/invalid/sem_bolted_globals.trq:12:12: error[SEM]: cannot refuel into bolted 'LIMIT'
+trqc: 7 errors; stopped after semantic analysis

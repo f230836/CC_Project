@@ -1,0 +1,16 @@
+# Phase 4: a wrongly declared and a duplicated entry point.
+engine rpm ignite() {           # error: ignite must return neutral (line 2)
+    exhaust 0;
+}
+
+engine neutral ignite(rpm x) {    # error: ignite takes no parameters (line 6)
+    honk(x);
+}
+
+engine neutral ignite() {
+    honk("one");
+}
+
+engine neutral ignite() {           # error: defined twice (line 14)
+    honk("two");
+}

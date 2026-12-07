@@ -1,0 +1,4 @@
+# Phase 4: a program without 'engine neutral ignite()' (error at 1:1).
+engine neutral helper() {
+    honk("never runs");
+}

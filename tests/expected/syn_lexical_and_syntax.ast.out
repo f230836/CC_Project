@@ -1,0 +1,5 @@
+tests/invalid/syn_lexical_and_syntax.trq:5:13: error[LEX]: malformed number '9mm'
+tests/invalid/syn_lexical_and_syntax.trq:6:15: error[LEX]: illegal character '@'
+tests/invalid/syn_lexical_and_syntax.trq:6:17: error[SYN]: expected ';', found '3'
+tests/invalid/syn_lexical_and_syntax.trq:7:12: error[SYN]: expected ')', found 'y'
+trqc: 4 errors; stopped after syntax analysis

@@ -1,0 +1,8 @@
+started and stalled = off
+started or stalled = on
+not stalled = on
+not (started and stalled) = on
+off and inspect = off
+on or inspect = on
+  inspect(C) called
+on and inspect = on

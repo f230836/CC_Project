@@ -1,0 +1,30 @@
+# Mandatory construct: LOGICAL operators — and, or, not
+# Also shows short-circuit evaluation: the right operand runs only if needed.
+engine ignition inspect(convoy who) {
+    honk("  inspect(", who, ") called");
+    exhaust on;
+}
+
+engine neutral ignite() {
+    ignition started = on;
+    ignition stalled = off;
+
+    honk("started and stalled = ", started and stalled);
+    honk("started or stalled = ", started or stalled);
+    honk("not stalled = ", not stalled);
+    honk("not (started and stalled) = ", not (started and stalled));
+
+    honk("off and inspect = ", off and inspect("A"));   # inspect not called
+    honk("on or inspect = ", on or inspect("B"));       # inspect not called
+    honk("on and inspect = ", on and inspect("C"));     # inspect called
+}
+
+# Expected output:
+# started and stalled = off
+# started or stalled = on
+# not stalled = on
+# not (started and stalled) = on
+# off and inspect = off
+# on or inspect = on
+#   inspect(C) called
+# on and inspect = on

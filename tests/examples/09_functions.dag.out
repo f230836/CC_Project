@@ -1,0 +1,258 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function ignite @3:16
+  honk @4:5
+    n1   "5! = "
+    n2   5
+    n3   call factorial n2
+    root: honk n1, n3
+    3 tree nodes -> 3 DAG nodes
+  honk @5:5
+    n1   "power(2, 10) = "
+    n2   2
+    n3   10
+    n4   call power   n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @6:5
+    n1   "average(7, 8) = "
+    n2   7
+    n3   8
+    n4   call average n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @7:5
+    n1   "average(5.56, 7.62) = "
+    n2   5.56
+    n3   7.62
+    n4   call average n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  call statement @8:5
+    n1   "Viper"
+    n2   call greet   n1
+    root: n2 (result discarded)
+    2 tree nodes -> 2 DAG nodes
+
+function factorial @11:12
+  steer @12:5
+    n1   n
+    n2   1
+    n3   <=           n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  exhaust @13:9
+    n1   1
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+  exhaust @15:5
+    n1   n   (shared: used 2 times)
+    n2   1
+    n3   -            n1, n2
+    n4   call factorial n3
+    n5   *            n1, n4
+    root: exhaust n5
+    6 tree nodes -> 5 DAG nodes
+
+function power @18:12
+  declaration @19:5
+    n1   1
+    root: result = n1
+    1 tree node -> 1 DAG node
+  declaration @20:11
+    n1   0
+    root: i = n1
+    1 tree node -> 1 DAG node
+  laps condition @20:5
+    n1   i
+    n2   times
+    n3   <            n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @21:16
+    n1   base
+    root: result *= n1
+    1 tree node -> 1 DAG node
+  assignment @20:35
+    n1   1
+    root: i += n1
+    1 tree node -> 1 DAG node
+  exhaust @23:5
+    n1   result
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+
+function average @26:13
+  exhaust @27:5
+    n1   a
+    n2   b
+    n3   +            n1, n2
+    n4   widen        n3
+    n5   2.0
+    n6   /            n4, n5
+    root: exhaust n6
+    6 tree nodes -> 6 DAG nodes
+
+function average @30:13
+  exhaust @31:5
+    n1   a
+    n2   b
+    n3   +            n1, n2
+    n4   2.0
+    n5   /            n3, n4
+    root: exhaust n5
+    5 tree nodes -> 5 DAG nodes
+
+function greet @34:16
+  honk @35:5
+    n1   "Welcome, "
+    n2   name
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-26)
+    n1   5
+    n2   call factorial$r         <- t1
+    n3   "5! = "
+    n4   2
+    n5   10
+    n6   call power$rr            <- t2
+    n7   "power(2, 10) = "
+    n8   7
+    n9   8
+    n10  call average$rr          <- t3
+    n11  "average(7, 8) = "
+    n12  5.56
+    n13  7.62
+    n14  call average$ff          <- t4
+    n15  "average(5.56, 7.62) = "
+    n16  "Viper"
+    effects, in order:
+      param n1
+      n2 = call factorial$r
+      print n3
+      print n2
+      println
+      param n4
+      param n5
+      n6 = call power$rr
+      print n7
+      print n6
+      println
+      param n8
+      param n9
+      n10 = call average$rr
+      print n11
+      print n10
+      println
+      param n12
+      param n13
+      n14 = call average$ff
+      print n15
+      print n14
+      println
+      param n16
+      call greet$v
+      return
+    26 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function factorial$r
+  B1 (TAC 1-1)
+    n1   n0
+    n2   1
+    effects, in order:
+      if> n1, n2 goto L1
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 2-2)
+    n1   1
+    effects, in order:
+      return n1
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 3-8)
+    n1   n0
+    n2   1
+    n3   - n1 n2                  <- t1
+    n4   call factorial$r         <- t2
+    n5   * n1 n4                  <- t3
+    effects, in order:
+      param n3
+      n4 = call factorial$r
+      return n5
+    6 instructions -> 2 operator nodes (0 common subexpressions reused)
+
+function power$rr
+  B1 (TAC 1-2)
+    n1   1                        <- result
+    n2   0                        <- i
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 3-4)
+    n1   i0
+    n2   times0
+    effects, in order:
+      if>= n1, n2 goto L4
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 5-8)
+    n1   result0
+    n2   base0
+    n3   * n1 n2                  <- result
+    n4   i0
+    n5   1
+    n6   + n4 n5                  <- i
+    effects, in order:
+      goto L2
+    4 instructions -> 2 operator nodes (0 common subexpressions reused)
+  B4 (TAC 9-10)
+    n1   result0
+    effects, in order:
+      return n1
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function average$rr
+  B1 (TAC 1-4)
+    n1   a0
+    n2   b0
+    n3   + n1 n2                  <- t1
+    n4   i2f n3                   <- t2
+    n5   2.0
+    n6   / n4 n5                  <- t3
+    effects, in order:
+      return n6
+    4 instructions -> 3 operator nodes (0 common subexpressions reused)
+
+function average$ff
+  B1 (TAC 1-3)
+    n1   a0
+    n2   b0
+    n3   + n1 n2                  <- t1
+    n4   2.0
+    n5   / n3 n4                  <- t2
+    effects, in order:
+      return n5
+    3 instructions -> 2 operator nodes (0 common subexpressions reused)
+
+function greet$v
+  B1 (TAC 1-4)
+    n1   "Welcome, "
+    n2   name0
+    effects, in order:
+      print n1
+      print n2
+      println
+      return
+    4 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 5-5)
+    effects, in order:
+      return
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)

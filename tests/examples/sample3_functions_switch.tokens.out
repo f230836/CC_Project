@@ -1,0 +1,171 @@
+2:1       KW_ENGINE       engine
+2:8       KW_RPM          rpm
+2:12      IDENT           factorial
+2:21      LPAREN          (
+2:22      KW_RPM          rpm
+2:26      IDENT           n
+2:27      RPAREN          )
+2:29      LBRACE          {
+3:5       KW_STEER        steer
+3:11      LPAREN          (
+3:12      IDENT           n
+3:14      LE              <=
+3:17      INT_LIT         1  = 1
+3:18      RPAREN          )
+3:20      LBRACE          {
+4:9       KW_EXHAUST      exhaust
+4:17      INT_LIT         1  = 1
+4:18      SEMICOLON       ;
+5:5       RBRACE          }
+6:5       KW_EXHAUST      exhaust
+6:13      IDENT           n
+6:15      STAR            *
+6:17      IDENT           factorial
+6:26      LPAREN          (
+6:27      IDENT           n
+6:29      MINUS           -
+6:31      INT_LIT         1  = 1
+6:32      RPAREN          )
+6:33      SEMICOLON       ;
+7:1       RBRACE          }
+9:1       KW_ENGINE       engine
+9:8       KW_FUEL         fuel
+9:13      IDENT           average
+9:20      LPAREN          (
+9:21      KW_RPM          rpm
+9:25      IDENT           a
+9:26      COMMA           ,
+9:28      KW_RPM          rpm
+9:32      IDENT           b
+9:33      RPAREN          )
+9:35      LBRACE          {
+10:5      KW_EXHAUST      exhaust
+10:13     LPAREN          (
+10:14     IDENT           a
+10:16     PLUS            +
+10:18     IDENT           b
+10:19     RPAREN          )
+10:21     SLASH           /
+10:23     FLOAT_LIT       2.0  = 2
+10:26     SEMICOLON       ;
+11:1      RBRACE          }
+13:1      KW_ENGINE       engine
+13:8      KW_FUEL         fuel
+13:13     IDENT           average
+13:20     LPAREN          (
+13:21     KW_FUEL         fuel
+13:26     IDENT           a
+13:27     COMMA           ,
+13:29     KW_FUEL         fuel
+13:34     IDENT           b
+13:35     RPAREN          )
+13:37     LBRACE          {
+14:5      KW_EXHAUST      exhaust
+14:13     LPAREN          (
+14:14     IDENT           a
+14:16     PLUS            +
+14:18     IDENT           b
+14:19     RPAREN          )
+14:21     SLASH           /
+14:23     FLOAT_LIT       2.0  = 2
+14:26     SEMICOLON       ;
+15:1      RBRACE          }
+17:1      KW_ENGINE       engine
+17:8      KW_NEUTRAL      neutral
+17:16     KW_IGNITE       ignite
+17:22     LPAREN          (
+17:23     RPAREN          )
+17:25     LBRACE          {
+18:5      KW_BOLTED       bolted
+18:12     KW_RPM          rpm
+18:16     IDENT           SIZE
+18:21     ASSIGN          =
+18:23     INT_LIT         3  = 3
+18:24     SEMICOLON       ;
+19:5      KW_CAR          car
+19:9      IDENT           grade
+19:15     ASSIGN          =
+19:17     CHAR_LIT        'A'  = 65
+19:20     SEMICOLON       ;
+20:5      KW_IGNITION     ignition
+20:14     IDENT           started
+20:22     ASSIGN          =
+20:24     KW_ON           on
+20:26     SEMICOLON       ;
+22:5      KW_HONK         honk
+22:9      LPAREN          (
+22:10     IDENT           factorial
+22:19     LPAREN          (
+22:20     INT_LIT         5  = 5
+22:21     RPAREN          )
+22:22     RPAREN          )
+22:23     SEMICOLON       ;
+23:5      KW_HONK         honk
+23:9      LPAREN          (
+23:10     IDENT           average
+23:17     LPAREN          (
+23:18     INT_LIT         7  = 7
+23:19     COMMA           ,
+23:21     INT_LIT         8  = 8
+23:22     RPAREN          )
+23:23     RPAREN          )
+23:24     SEMICOLON       ;
+24:5      KW_HONK         honk
+24:9      LPAREN          (
+24:10     IDENT           average
+24:17     LPAREN          (
+24:18     FLOAT_LIT       5.56  = 5.56
+24:22     COMMA           ,
+24:24     FLOAT_LIT       7.62  = 7.62
+24:28     RPAREN          )
+24:29     RPAREN          )
+24:30     SEMICOLON       ;
+26:5      KW_GEARBOX      gearbox
+26:13     LPAREN          (
+26:14     IDENT           grade
+26:19     RPAREN          )
+26:21     LBRACE          {
+27:9      KW_GEAR         gear
+27:14     CHAR_LIT        'A'  = 65
+27:17     COLON           :
+27:19     KW_HONK         honk
+27:23     LPAREN          (
+27:24     STRING_LIT      "Expert"  (length 6)
+27:32     RPAREN          )
+27:33     SEMICOLON       ;
+28:9      KW_GEAR         gear
+28:14     CHAR_LIT        'B'  = 66
+28:17     COLON           :
+28:19     KW_HONK         honk
+28:23     LPAREN          (
+28:24     STRING_LIT      "Racer"  (length 5)
+28:31     RPAREN          )
+28:32     SEMICOLON       ;
+29:9      KW_IDLE         idle
+29:13     COLON           :
+29:19     KW_HONK         honk
+29:23     LPAREN          (
+29:24     STRING_LIT      "Rookie"  (length 6)
+29:32     RPAREN          )
+29:33     SEMICOLON       ;
+30:5      RBRACE          }
+32:5      KW_STEER        steer
+32:11     LPAREN          (
+32:12     IDENT           started
+32:20     KW_AND          and
+32:24     KW_NOT          not
+32:28     LPAREN          (
+32:29     IDENT           SIZE
+32:34     GT              >
+32:36     INT_LIT         5  = 5
+32:37     RPAREN          )
+32:38     RPAREN          )
+32:40     LBRACE          {
+33:9      KW_HONK         honk
+33:13     LPAREN          (
+33:14     STRING_LIT      "Ready"  (length 5)
+33:21     RPAREN          )
+33:22     SEMICOLON       ;
+34:5      RBRACE          }
+35:1      RBRACE          }
+43:1      EOF

@@ -1,0 +1,2 @@
+// a terminal name longer than grammar_lab allows (63 characters)
+<S> ::= AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

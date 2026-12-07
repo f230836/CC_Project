@@ -1,0 +1,264 @@
+Grammar: tools/grammar_lab/dangling_else.bnf — 1 non-terminals, 7 terminals (+ $), start symbol <stmt>
+
+Productions (3, plus the augmented production 0):
+    0  <S'> ::= <stmt>
+    1  <stmt> ::= "steer" "(" IDENT ")" <stmt>
+    2  <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" <stmt>
+    3  <stmt> ::= "honk" ";"
+
+LR(0) item sets (canonical collection): 11 states
+  I0:
+      <S'> ::= . <stmt>
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>
+      <stmt> ::= . "honk" ";"
+      goto(I0, <stmt>) = I1
+      goto(I0, steer) = I2
+      goto(I0, honk) = I3
+  I1:
+      <S'> ::= <stmt> .
+  I2:
+      <stmt> ::= "steer" . "(" IDENT ")" <stmt>
+      <stmt> ::= "steer" . "(" IDENT ")" <stmt> "detour" <stmt>
+      goto(I2, () = I4
+  I3:
+      <stmt> ::= "honk" . ";"
+      goto(I3, ;) = I5
+  I4:
+      <stmt> ::= "steer" "(" . IDENT ")" <stmt>
+      <stmt> ::= "steer" "(" . IDENT ")" <stmt> "detour" <stmt>
+      goto(I4, IDENT) = I6
+  I5:
+      <stmt> ::= "honk" ";" .
+  I6:
+      <stmt> ::= "steer" "(" IDENT . ")" <stmt>
+      <stmt> ::= "steer" "(" IDENT . ")" <stmt> "detour" <stmt>
+      goto(I6, )) = I7
+  I7:
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>
+      <stmt> ::= "steer" "(" IDENT ")" . <stmt>
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>
+      <stmt> ::= "steer" "(" IDENT ")" . <stmt> "detour" <stmt>
+      <stmt> ::= . "honk" ";"
+      goto(I7, <stmt>) = I8
+      goto(I7, steer) = I2
+      goto(I7, honk) = I3
+  I8:
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> .
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> . "detour" <stmt>
+      goto(I8, detour) = I9
+  I9:
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" . <stmt>
+      <stmt> ::= . "honk" ";"
+      goto(I9, <stmt>) = I10
+      goto(I9, steer) = I2
+      goto(I9, honk) = I3
+  I10:
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" <stmt> .
+
+LR(0) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | steer   (       IDENT   )       detour  honk    ;       $      | <stmt>
+  0     | s2                                      s3                     | 1     
+  1     |                                                         acc    |       
+  2     |         s4                                                     |       
+  3     |                                                 s5             |       
+  4     |                 s6                                             |       
+  5     | r3      r3      r3      r3      r3      r3      r3      r3     |       
+  6     |                         s7                                     |       
+  7     | s2                                      s3                     | 8     
+  8     | r1      r1      r1      r1      s9/r1   r1      r1      r1     |       
+  9     | s2                                      s3                     | 10    
+  10    | r2      r2      r2      r2      r2      r2      r2      r2     |       
+  CONFLICT in state 8 on 'detour': shift 9 / reduce 1 (<stmt> ::= "steer" "(" IDENT ")" <stmt>)
+  1 conflict: the grammar is NOT LR(0)
+
+SLR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | steer   (       IDENT   )       detour  honk    ;       $      | <stmt>
+  0     | s2                                      s3                     | 1     
+  1     |                                                         acc    |       
+  2     |         s4                                                     |       
+  3     |                                                 s5             |       
+  4     |                 s6                                             |       
+  5     |                                 r3                      r3     |       
+  6     |                         s7                                     |       
+  7     | s2                                      s3                     | 8     
+  8     |                                 s9/r1                   r1     |       
+  9     | s2                                      s3                     | 10    
+  10    |                                 r2                      r2     |       
+  CONFLICT in state 8 on 'detour': shift 9 / reduce 1 (<stmt> ::= "steer" "(" IDENT ")" <stmt>)
+  1 conflict: the grammar is NOT SLR(1)
+
+CLR(1) item sets (canonical LR(1) collection): 20 states
+  I0:
+      <S'> ::= . <stmt>    lookaheads [$]
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>    lookaheads [$]
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [$]
+      <stmt> ::= . "honk" ";"    lookaheads [$]
+      goto(I0, <stmt>) = I1
+      goto(I0, steer) = I2
+      goto(I0, honk) = I3
+  I1:
+      <S'> ::= <stmt> .    lookaheads [$]
+  I2:
+      <stmt> ::= "steer" . "(" IDENT ")" <stmt>    lookaheads [$]
+      <stmt> ::= "steer" . "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [$]
+      goto(I2, () = I4
+  I3:
+      <stmt> ::= "honk" . ";"    lookaheads [$]
+      goto(I3, ;) = I5
+  I4:
+      <stmt> ::= "steer" "(" . IDENT ")" <stmt>    lookaheads [$]
+      <stmt> ::= "steer" "(" . IDENT ")" <stmt> "detour" <stmt>    lookaheads [$]
+      goto(I4, IDENT) = I6
+  I5:
+      <stmt> ::= "honk" ";" .    lookaheads [$]
+  I6:
+      <stmt> ::= "steer" "(" IDENT . ")" <stmt>    lookaheads [$]
+      <stmt> ::= "steer" "(" IDENT . ")" <stmt> "detour" <stmt>    lookaheads [$]
+      goto(I6, )) = I7
+  I7:
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT ")" . <stmt>    lookaheads [$]
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT ")" . <stmt> "detour" <stmt>    lookaheads [$]
+      <stmt> ::= . "honk" ";"    lookaheads [detour $]
+      goto(I7, <stmt>) = I8
+      goto(I7, steer) = I9
+      goto(I7, honk) = I10
+  I8:
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> .    lookaheads [$]
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> . "detour" <stmt>    lookaheads [$]
+      goto(I8, detour) = I11
+  I9:
+      <stmt> ::= "steer" . "(" IDENT ")" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" . "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [detour $]
+      goto(I9, () = I12
+  I10:
+      <stmt> ::= "honk" . ";"    lookaheads [detour $]
+      goto(I10, ;) = I13
+  I11:
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>    lookaheads [$]
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [$]
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" . <stmt>    lookaheads [$]
+      <stmt> ::= . "honk" ";"    lookaheads [$]
+      goto(I11, <stmt>) = I14
+      goto(I11, steer) = I2
+      goto(I11, honk) = I3
+  I12:
+      <stmt> ::= "steer" "(" . IDENT ")" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" . IDENT ")" <stmt> "detour" <stmt>    lookaheads [detour $]
+      goto(I12, IDENT) = I15
+  I13:
+      <stmt> ::= "honk" ";" .    lookaheads [detour $]
+  I14:
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" <stmt> .    lookaheads [$]
+  I15:
+      <stmt> ::= "steer" "(" IDENT . ")" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT . ")" <stmt> "detour" <stmt>    lookaheads [detour $]
+      goto(I15, )) = I16
+  I16:
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT ")" . <stmt>    lookaheads [detour $]
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT ")" . <stmt> "detour" <stmt>    lookaheads [detour $]
+      <stmt> ::= . "honk" ";"    lookaheads [detour $]
+      goto(I16, <stmt>) = I17
+      goto(I16, steer) = I9
+      goto(I16, honk) = I10
+  I17:
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> .    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> . "detour" <stmt>    lookaheads [detour $]
+      goto(I17, detour) = I18
+  I18:
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt>    lookaheads [detour $]
+      <stmt> ::= . "steer" "(" IDENT ")" <stmt> "detour" <stmt>    lookaheads [detour $]
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" . <stmt>    lookaheads [detour $]
+      <stmt> ::= . "honk" ";"    lookaheads [detour $]
+      goto(I18, <stmt>) = I19
+      goto(I18, steer) = I9
+      goto(I18, honk) = I10
+  I19:
+      <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" <stmt> .    lookaheads [detour $]
+
+CLR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | steer   (       IDENT   )       detour  honk    ;       $      | <stmt>
+  0     | s2                                      s3                     | 1     
+  1     |                                                         acc    |       
+  2     |         s4                                                     |       
+  3     |                                                 s5             |       
+  4     |                 s6                                             |       
+  5     |                                                         r3     |       
+  6     |                         s7                                     |       
+  7     | s9                                      s10                    | 8     
+  8     |                                 s11                     r1     |       
+  9     |         s12                                                    |       
+  10    |                                                 s13            |       
+  11    | s2                                      s3                     | 14    
+  12    |                 s15                                            |       
+  13    |                                 r3                      r3     |       
+  14    |                                                         r2     |       
+  15    |                         s16                                    |       
+  16    | s9                                      s10                    | 17    
+  17    |                                 s18/r1                  r1     |       
+  18    | s9                                      s10                    | 19    
+  19    |                                 r2                      r2     |       
+  CONFLICT in state 17 on 'detour': shift 18 / reduce 1 (<stmt> ::= "steer" "(" IDENT ")" <stmt>)
+  1 conflict: the grammar is NOT CLR(1)
+
+LALR(1): the 20 CLR(1) states merge into 11 states with distinct cores:
+  L0 = I0
+  L1 = I1
+  L2 = I2 + I9
+  L3 = I3 + I10
+  L4 = I4 + I12
+  L5 = I5 + I13
+  L6 = I6 + I15
+  L7 = I7 + I16
+  L8 = I8 + I17
+  L9 = I11 + I18
+  L10 = I14 + I19
+
+LALR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | steer   (       IDENT   )       detour  honk    ;       $      | <stmt>
+  0     | s2                                      s3                     | 1     
+  1     |                                                         acc    |       
+  2     |         s4                                                     |       
+  3     |                                                 s5             |       
+  4     |                 s6                                             |       
+  5     |                                 r3                      r3     |       
+  6     |                         s7                                     |       
+  7     | s2                                      s3                     | 8     
+  8     |                                 s9/r1                   r1     |       
+  9     | s2                                      s3                     | 10    
+  10    |                                 r2                      r2     |       
+  CONFLICT in state 8 on 'detour': shift 9 / reduce 1 (<stmt> ::= "steer" "(" IDENT ")" <stmt>)
+  1 conflict: the grammar is NOT LALR(1)
+
+Shift-reduce parse of "steer ( IDENT ) steer ( IDENT ) honk ; detour honk ;" with the LALR(1) table
+  step  stack                                                        input                                    action
+  1     0                                                            steer ( IDENT ) steer ( IDENT ) honk ; detour honk ; $ shift 2
+  2     0 steer 2                                                    ( IDENT ) steer ( IDENT ) honk ; detour honk ; $ shift 4
+  3     0 steer 2 ( 4                                                IDENT ) steer ( IDENT ) honk ; detour honk ; $ shift 6
+  4     0 steer 2 ( 4 IDENT 6                                        ) steer ( IDENT ) honk ; detour honk ; $ shift 7
+  5     0 steer 2 ( 4 IDENT 6 ) 7                                    steer ( IDENT ) honk ; detour honk ; $   shift 2
+  6     0 steer 2 ( 4 IDENT 6 ) 7 steer 2                            ( IDENT ) honk ; detour honk ; $         shift 4
+  7     0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4                        IDENT ) honk ; detour honk ; $           shift 6
+  8     0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6                ) honk ; detour honk ; $                 shift 7
+  9     0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7            honk ; detour honk ; $                   shift 3
+  10    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 honk 3     ; detour honk ; $                        shift 5
+  11    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 honk 3 ; 5 detour honk ; $                          reduce 3: <stmt> ::= "honk" ";"
+  12    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 <stmt> 8   detour honk ; $                          shift 9  (conflict: shift chosen)
+  13    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 <stmt> 8 detour 9 honk ; $                                 shift 3
+  14    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 <stmt> 8 detour 9 honk 3 ; $                                      shift 5
+  15    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 <stmt> 8 detour 9 honk 3 ; 5 $                                        reduce 3: <stmt> ::= "honk" ";"
+  16    0 steer 2 ( 4 IDENT 6 ) 7 steer 2 ( 4 IDENT 6 ) 7 <stmt> 8 detour 9 <stmt> 10 $                                        reduce 2: <stmt> ::= "steer" "(" IDENT ")" <stmt> "detour" <stmt>
+  17    0 steer 2 ( 4 IDENT 6 ) 7 <stmt> 8                           $                                        reduce 1: <stmt> ::= "steer" "(" IDENT ")" <stmt>
+  18    0 <stmt> 1                                                   $                                        accept
+  input ACCEPTED
+

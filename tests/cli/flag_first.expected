@@ -1,0 +1,68 @@
+4:1       KW_ENGINE       engine
+4:8       KW_NEUTRAL      neutral
+4:16      KW_IGNITE       ignite
+4:22      LPAREN          (
+4:23      RPAREN          )
+4:25      LBRACE          {
+5:5       KW_RPM          rpm
+5:11      IDENT           tank
+5:17      ASSIGN          =
+5:19      INT_LIT         30  = 30
+5:21      SEMICOLON       ;
+6:5       KW_FUEL         fuel
+6:10      IDENT           size
+6:16      ASSIGN          =
+6:18      FLOAT_LIT       5.56  = 5.56
+6:22      SEMICOLON       ;
+7:5       KW_CAR          car
+7:11      IDENT           grade
+7:17      ASSIGN          =
+7:19      CHAR_LIT        'A'  = 65
+7:22      SEMICOLON       ;
+8:5       KW_CONVOY       convoy
+8:15      IDENT           model
+8:21      ASSIGN          =
+8:23      STRING_LIT      "Viper"  (length 5)
+8:30      SEMICOLON       ;
+9:5       KW_IGNITION     ignition
+9:15      IDENT           started
+9:23      ASSIGN          =
+9:25      KW_ON           on
+9:27      SEMICOLON       ;
+11:5      KW_HONK         honk
+11:9      LPAREN          (
+11:10     STRING_LIT      "rpm:      "  (length 10)
+11:22     COMMA           ,
+11:24     IDENT           tank
+11:28     RPAREN          )
+11:29     SEMICOLON       ;
+12:5      KW_HONK         honk
+12:9      LPAREN          (
+12:10     STRING_LIT      "fuel:     "  (length 10)
+12:22     COMMA           ,
+12:24     IDENT           size
+12:28     RPAREN          )
+12:29     SEMICOLON       ;
+13:5      KW_HONK         honk
+13:9      LPAREN          (
+13:10     STRING_LIT      "car:      "  (length 10)
+13:22     COMMA           ,
+13:24     IDENT           grade
+13:29     RPAREN          )
+13:30     SEMICOLON       ;
+14:5      KW_HONK         honk
+14:9      LPAREN          (
+14:10     STRING_LIT      "convoy:   "  (length 10)
+14:22     COMMA           ,
+14:24     IDENT           model
+14:29     RPAREN          )
+14:30     SEMICOLON       ;
+15:5      KW_HONK         honk
+15:9      LPAREN          (
+15:10     STRING_LIT      "ignition: "  (length 10)
+15:22     COMMA           ,
+15:24     IDENT           started
+15:31     RPAREN          )
+15:32     SEMICOLON       ;
+16:1      RBRACE          }
+24:1      EOF

@@ -1,0 +1,11 @@
+# Phase 4 gate fixes: one error per mistake, and every message on one line.
+rpm early = late + 1;      # 1 error: must be a literal (not also "not declared") (line 2)
+rpm late = 2;
+
+engine neutral ignite() {
+    bolted rpm table[3];   # 1 error: bolted array (line 6)
+    table[0] = 2;            # no error: the array is not treated as bolted
+    gearbox (3) {
+        gear '\n': honk("x");    # 1 error, printed as '\n' on one line (line 9)
+    }
+}

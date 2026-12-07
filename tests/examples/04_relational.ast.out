@@ -1,0 +1,58 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @3:16
+    body: Block @3:25
+      VarDecl rpm @4:5
+        Declarator a [local 0] @4:9
+          init: IntLit 7 : rpm = 7 @4:13
+      VarDecl rpm @5:5
+        Declarator b [local 1] @5:9
+          init: IntLit 9 : rpm = 9 @5:13
+      VarDecl fuel @6:5
+        Declarator c [local 2] @6:10
+          init: FloatLit 7.0 : fuel = 7.0 @6:14
+      Honk @8:5
+        arg: StringLit "a > b:  " : convoy @8:10
+        arg: Binary > : ignition @8:24
+          left: VarRef a : rpm [local 0] @8:22
+          right: VarRef b : rpm [local 1] @8:26
+      Honk @9:5
+        arg: StringLit "a < b:  " : convoy @9:10
+        arg: Binary < : ignition @9:24
+          left: VarRef a : rpm [local 0] @9:22
+          right: VarRef b : rpm [local 1] @9:26
+      Honk @10:5
+        arg: StringLit "a >= 7: " : convoy @10:10
+        arg: Binary >= : ignition @10:24
+          left: VarRef a : rpm [local 0] @10:22
+          right: IntLit 7 : rpm = 7 @10:27
+      Honk @11:5
+        arg: StringLit "a <= 6: " : convoy @11:10
+        arg: Binary <= : ignition @11:24
+          left: VarRef a : rpm [local 0] @11:22
+          right: IntLit 6 : rpm = 6 @11:27
+      Honk @12:5
+        arg: StringLit "a == c: " : convoy @12:10
+        arg: Binary == : ignition @12:24
+          left: Widen rpm -> fuel : fuel @12:22
+            VarRef a : rpm [local 0] @12:22
+          right: VarRef c : fuel [local 2] @12:27
+      Honk @13:5
+        arg: StringLit "a != b: " : convoy @13:10
+        arg: Binary != : ignition @13:24
+          left: VarRef a : rpm [local 0] @13:22
+          right: VarRef b : rpm [local 1] @13:27
+      Honk @14:5
+        arg: StringLit "'A' < 'B': " : convoy @14:10
+        arg: Binary < : ignition = on @14:29
+          left: CharLit 'A' (65) : car = 'A' @14:25
+          right: CharLit 'B' (66) : car = 'B' @14:31
+      Honk @15:5
+        arg: StringLit "convoys equal: " : convoy @15:10
+        arg: Binary == : ignition @15:34
+          left: StringLit "gt" : convoy @15:29
+          right: StringLit "gt" : convoy @15:37
+      Honk @16:5
+        arg: StringLit "on != off: " : convoy @16:10
+        arg: Binary != : ignition = on @16:28
+          left: BoolLit on : ignition = on @16:25
+          right: BoolLit off : ignition = off @16:31

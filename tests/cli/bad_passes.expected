@@ -1,0 +1,2 @@
+trqc: error: unknown optimization pass list 'fold,bogus'
+Try 'trqc --help' for usage.

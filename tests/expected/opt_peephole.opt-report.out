@@ -1,0 +1,39 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 3 -> 3 instructions
+  original TAC                                   | optimized TAC
+     1  doubled = 0                              |    1  doubled = 0
+     2  call ignite$, 0                          |    2  call ignite$, 0
+     3  return                                   |    3  return
+  changes:
+    (none)
+
+function ignite$: 8 -> 6 instructions
+  original TAC                                   | optimized TAC
+     1  x = 0                                    |    1  x = read rpm
+     2  x = read rpm                             |    2  doubled = x * 2
+     3  doubled = x * 2                          |    3  t1 = doubled + x
+     4  same = x * 1                             |    4  print t1
+     5  t1 = doubled + same                      |    5  println
+     6  print t1                                 |    6  return
+     7  println
+     8  return
+  changes:
+    [fold] line 10: same = x * 1  =>  same = x (algebraic identity)
+    [copyprop] line 11: same holds a copy of x  =>  t1 = doubled + x
+    [dce] line 10: same = x  =>  removed (same is never used afterwards)
+    [dce] line 7: x = 0  =>  removed (x is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      1                      0
+  constant propagation                  0                      0
+  copy propagation                      1                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 2                      2
+  loop-invariant code motion            0                      0
+  jump optimization                     0                      0
+  total                                 4                      2
+instructions: 11 -> 9 (18% fewer)

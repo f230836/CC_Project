@@ -1,0 +1,33 @@
+# Phase 7 adversarial: values live across calls (every register is
+# caller-saved), calls nested inside expressions, 12 parameters, and mixed
+# types (fuel, car, ignition, convoy) in registers across calls.
+rpm calls = 0;
+
+engine rpm f(rpm x) {
+    calls += 1;
+    exhaust x * 2;
+}
+
+engine rpm sum12(rpm a, rpm b, rpm c, rpm d, rpm e, rpm f1,
+                    rpm g, rpm h, rpm i, rpm j, rpm k, rpm l) {
+    exhaust a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * f1 + 7 * g + 8 * h + 9 * i + 10 * j + 11 * k + 12 * l;
+}
+
+engine fuel half(fuel v) {
+    exhaust v / 2.0;
+}
+
+engine neutral ignite() {
+    rpm a = 1, b = 2, c = 3, d = 4;
+    honk(f(a) + f(b) * (c + f(d)));                             # 2 + 4 * 11 = 46
+    honk(calls);                                                # 3
+    honk(sum12(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1));            # 78
+    honk(sum12(a, b, c, d, f(a), f(b), f(c), f(d), a, b, c, d)); # 1+4+9+16+10+24+42+64+9+20+33+48 = 280
+    fuel m = 3.0;
+    car letter = 'Q';
+    ignition flag = on;
+    convoy word = "ok";
+    fuel r = half(m) + half(half(m));                        # 1.5 + 0.75 = 2.25
+    honk(r, " ", letter, " ", flag, " ", word, " ", m);         # 2.25 Q on ok 3.0
+    honk(f(f(f(f(1)))), " ", calls);                            # 16 11
+}

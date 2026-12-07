@@ -1,0 +1,14 @@
+# Phase 6: constant folding (and algebraic identities). Operations on
+# constants are computed at compile time with the run-time rules (wrap-
+# around, truncating division); x + 0, x * 1 become copies. A division by
+# zero is never folded (it must fail at run time).
+engine neutral ignite() {
+    rpm seconds = 60 * 60 * 24;
+    rpm wrapped = 2147483647 + 1;
+    fuel ratio = 7.0 / 2.0;
+    rpm n = 5;
+    refuel(n);
+    rpm same = n + 0;
+    rpm again = n * 1;
+    honk(seconds, " ", wrapped, " ", ratio, " ", same, " ", again);
+}

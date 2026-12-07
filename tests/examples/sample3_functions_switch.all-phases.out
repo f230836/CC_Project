@@ -1,0 +1,1068 @@
+TORQUE compiler: all 7 phases of examples/sample3_functions_switch.trq
+
+========================================================================
+PHASE 1: language and grammar: the TORQUE source program
+========================================================================
+(language: docs/LANGUAGE_SPEC.md, grammar: docs/grammar.bnf)
+
+   1 | # Sample 3 (LANGUAGE_SPEC.md \xC2\xA711): functions, recursion, overloading, switch, types
+   2 | engine rpm factorial(rpm n) {
+   3 |     steer (n <= 1) {
+   4 |         exhaust 1;
+   5 |     }
+   6 |     exhaust n * factorial(n - 1);
+   7 | }
+   8 | 
+   9 | engine fuel average(rpm a, rpm b) {
+  10 |     exhaust (a + b) / 2.0;              # rpm widened to fuel
+  11 | }
+  12 | 
+  13 | engine fuel average(fuel a, fuel b) {    # overload
+  14 |     exhaust (a + b) / 2.0;
+  15 | }
+  16 | 
+  17 | engine neutral ignite() {
+  18 |     bolted rpm SIZE = 3;
+  19 |     car grade = 'A';
+  20 |     ignition started = on;
+  21 | 
+  22 |     honk(factorial(5));                # 120
+  23 |     honk(average(7, 8));               # 7.5
+  24 |     honk(average(5.56, 7.62));         # 6.59
+  25 | 
+  26 |     gearbox (grade) {
+  27 |         gear 'A': honk("Expert");
+  28 |         gear 'B': honk("Racer");
+  29 |         idle:     honk("Rookie");
+  30 |     }
+  31 | 
+  32 |     steer (started and not (SIZE > 5)) {
+  33 |         honk("Ready");
+  34 |     }
+  35 | }
+  36 | 
+  37 | # Expected output:
+  38 | # 120
+  39 | # 7.5
+  40 | # 6.59
+  41 | # Expert
+  42 | # Ready
+
+========================================================================
+PHASE 2: lexical analysis: the token stream
+(on its own: trqc <file> --tokens)
+========================================================================
+2:1       KW_ENGINE       engine
+2:8       KW_RPM          rpm
+2:12      IDENT           factorial
+2:21      LPAREN          (
+2:22      KW_RPM          rpm
+2:26      IDENT           n
+2:27      RPAREN          )
+2:29      LBRACE          {
+3:5       KW_STEER        steer
+3:11      LPAREN          (
+3:12      IDENT           n
+3:14      LE              <=
+3:17      INT_LIT         1  = 1
+3:18      RPAREN          )
+3:20      LBRACE          {
+4:9       KW_EXHAUST      exhaust
+4:17      INT_LIT         1  = 1
+4:18      SEMICOLON       ;
+5:5       RBRACE          }
+6:5       KW_EXHAUST      exhaust
+6:13      IDENT           n
+6:15      STAR            *
+6:17      IDENT           factorial
+6:26      LPAREN          (
+6:27      IDENT           n
+6:29      MINUS           -
+6:31      INT_LIT         1  = 1
+6:32      RPAREN          )
+6:33      SEMICOLON       ;
+7:1       RBRACE          }
+9:1       KW_ENGINE       engine
+9:8       KW_FUEL         fuel
+9:13      IDENT           average
+9:20      LPAREN          (
+9:21      KW_RPM          rpm
+9:25      IDENT           a
+9:26      COMMA           ,
+9:28      KW_RPM          rpm
+9:32      IDENT           b
+9:33      RPAREN          )
+9:35      LBRACE          {
+10:5      KW_EXHAUST      exhaust
+10:13     LPAREN          (
+10:14     IDENT           a
+10:16     PLUS            +
+10:18     IDENT           b
+10:19     RPAREN          )
+10:21     SLASH           /
+10:23     FLOAT_LIT       2.0  = 2
+10:26     SEMICOLON       ;
+11:1      RBRACE          }
+13:1      KW_ENGINE       engine
+13:8      KW_FUEL         fuel
+13:13     IDENT           average
+13:20     LPAREN          (
+13:21     KW_FUEL         fuel
+13:26     IDENT           a
+13:27     COMMA           ,
+13:29     KW_FUEL         fuel
+13:34     IDENT           b
+13:35     RPAREN          )
+13:37     LBRACE          {
+14:5      KW_EXHAUST      exhaust
+14:13     LPAREN          (
+14:14     IDENT           a
+14:16     PLUS            +
+14:18     IDENT           b
+14:19     RPAREN          )
+14:21     SLASH           /
+14:23     FLOAT_LIT       2.0  = 2
+14:26     SEMICOLON       ;
+15:1      RBRACE          }
+17:1      KW_ENGINE       engine
+17:8      KW_NEUTRAL      neutral
+17:16     KW_IGNITE       ignite
+17:22     LPAREN          (
+17:23     RPAREN          )
+17:25     LBRACE          {
+18:5      KW_BOLTED       bolted
+18:12     KW_RPM          rpm
+18:16     IDENT           SIZE
+18:21     ASSIGN          =
+18:23     INT_LIT         3  = 3
+18:24     SEMICOLON       ;
+19:5      KW_CAR          car
+19:9      IDENT           grade
+19:15     ASSIGN          =
+19:17     CHAR_LIT        'A'  = 65
+19:20     SEMICOLON       ;
+20:5      KW_IGNITION     ignition
+20:14     IDENT           started
+20:22     ASSIGN          =
+20:24     KW_ON           on
+20:26     SEMICOLON       ;
+22:5      KW_HONK         honk
+22:9      LPAREN          (
+22:10     IDENT           factorial
+22:19     LPAREN          (
+22:20     INT_LIT         5  = 5
+22:21     RPAREN          )
+22:22     RPAREN          )
+22:23     SEMICOLON       ;
+23:5      KW_HONK         honk
+23:9      LPAREN          (
+23:10     IDENT           average
+23:17     LPAREN          (
+23:18     INT_LIT         7  = 7
+23:19     COMMA           ,
+23:21     INT_LIT         8  = 8
+23:22     RPAREN          )
+23:23     RPAREN          )
+23:24     SEMICOLON       ;
+24:5      KW_HONK         honk
+24:9      LPAREN          (
+24:10     IDENT           average
+24:17     LPAREN          (
+24:18     FLOAT_LIT       5.56  = 5.56
+24:22     COMMA           ,
+24:24     FLOAT_LIT       7.62  = 7.62
+24:28     RPAREN          )
+24:29     RPAREN          )
+24:30     SEMICOLON       ;
+26:5      KW_GEARBOX      gearbox
+26:13     LPAREN          (
+26:14     IDENT           grade
+26:19     RPAREN          )
+26:21     LBRACE          {
+27:9      KW_GEAR         gear
+27:14     CHAR_LIT        'A'  = 65
+27:17     COLON           :
+27:19     KW_HONK         honk
+27:23     LPAREN          (
+27:24     STRING_LIT      "Expert"  (length 6)
+27:32     RPAREN          )
+27:33     SEMICOLON       ;
+28:9      KW_GEAR         gear
+28:14     CHAR_LIT        'B'  = 66
+28:17     COLON           :
+28:19     KW_HONK         honk
+28:23     LPAREN          (
+28:24     STRING_LIT      "Racer"  (length 5)
+28:31     RPAREN          )
+28:32     SEMICOLON       ;
+29:9      KW_IDLE         idle
+29:13     COLON           :
+29:19     KW_HONK         honk
+29:23     LPAREN          (
+29:24     STRING_LIT      "Rookie"  (length 6)
+29:32     RPAREN          )
+29:33     SEMICOLON       ;
+30:5      RBRACE          }
+32:5      KW_STEER        steer
+32:11     LPAREN          (
+32:12     IDENT           started
+32:20     KW_AND          and
+32:24     KW_NOT          not
+32:28     LPAREN          (
+32:29     IDENT           SIZE
+32:34     GT              >
+32:36     INT_LIT         5  = 5
+32:37     RPAREN          )
+32:38     RPAREN          )
+32:40     LBRACE          {
+33:9      KW_HONK         honk
+33:13     LPAREN          (
+33:14     STRING_LIT      "Ready"  (length 5)
+33:21     RPAREN          )
+33:22     SEMICOLON       ;
+34:5      RBRACE          }
+35:1      RBRACE          }
+43:1      EOF
+
+========================================================================
+PHASE 3: syntax analysis: the syntax tree built by the parser
+(on its own: trqc <file> --parse-trace, --ast)
+========================================================================
+Program @1:1
+  FuncDef factorial -> rpm @2:12
+    param: Param rpm n @2:26
+    body: Block @2:29
+      If @3:5
+        condition: Binary <= @3:14
+          left: VarRef n @3:12
+          right: IntLit 1 @3:17
+        then: Block @3:20
+          Return @4:9
+            value: IntLit 1 @4:17
+      Return @6:5
+        value: Binary * @6:15
+          left: VarRef n @6:13
+          right: Call factorial @6:17
+            arg: Binary - @6:29
+              left: VarRef n @6:27
+              right: IntLit 1 @6:31
+  FuncDef average -> fuel @9:13
+    param: Param rpm a @9:25
+    param: Param rpm b @9:32
+    body: Block @9:35
+      Return @10:5
+        value: Binary / @10:21
+          left: Binary + @10:16
+            left: VarRef a @10:14
+            right: VarRef b @10:18
+          right: FloatLit 2.0 @10:23
+  FuncDef average -> fuel @13:13
+    param: Param fuel a @13:26
+    param: Param fuel b @13:34
+    body: Block @13:37
+      Return @14:5
+        value: Binary / @14:21
+          left: Binary + @14:16
+            left: VarRef a @14:14
+            right: VarRef b @14:18
+          right: FloatLit 2.0 @14:23
+  FuncDef ignite -> neutral @17:16
+    body: Block @17:25
+      VarDecl bolted rpm @18:5
+        Declarator SIZE @18:16
+          init: IntLit 3 @18:23
+      VarDecl car @19:5
+        Declarator grade @19:9
+          init: CharLit 'A' (65) @19:17
+      VarDecl ignition @20:5
+        Declarator started @20:14
+          init: BoolLit on @20:24
+      Honk @22:5
+        arg: Call factorial @22:10
+          arg: IntLit 5 @22:20
+      Honk @23:5
+        arg: Call average @23:10
+          arg: IntLit 7 @23:18
+          arg: IntLit 8 @23:21
+      Honk @24:5
+        arg: Call average @24:10
+          arg: FloatLit 5.56 @24:18
+          arg: FloatLit 7.62 @24:24
+      Gearbox @26:5
+        subject: VarRef grade @26:14
+        Gear 'A' (65) @27:9
+          Honk @27:19
+            arg: StringLit "Expert" @27:24
+        Gear 'B' (66) @28:9
+          Honk @28:19
+            arg: StringLit "Racer" @28:24
+        Idle @29:9
+          Honk @29:19
+            arg: StringLit "Rookie" @29:24
+      If @32:5
+        condition: Binary and @32:20
+          left: VarRef started @32:12
+          right: Unary not @32:24
+            Binary > @32:34
+              left: VarRef SIZE @32:29
+              right: IntLit 5 @32:36
+        then: Block @32:40
+          Honk @33:9
+            arg: StringLit "Ready" @33:14
+
+========================================================================
+PHASE 4: semantic analysis: symbol table and expression DAGs
+(on its own: trqc <file> --symbols, --dag, --ast)
+========================================================================
+Symbol table (10 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  factorial        function      (rpm) -> rpm                     factorial$r    2:12  (frame size 1)
+  average          function      (rpm, rpm) -> fuel               average$rr     9:13  (frame size 2)
+  average          function      (fuel, fuel) -> fuel             average$ff     13:13  (frame size 2)
+  ignite           function      () -> neutral                    ignite$        17:16  (frame size 3)
+
+scope 1: function factorial(rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  n                param         rpm                              frame 0        2:26
+
+scope 2: steer block @3:20  (level 2, inside scope 1)
+  (no symbols)
+
+scope 3: function average(rpm, rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         rpm                              frame 0        9:25
+  b                param         rpm                              frame 1        9:32
+
+scope 4: function average(fuel, fuel)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         fuel                             frame 0        13:26
+  b                param         fuel                             frame 1        13:34
+
+scope 5: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  SIZE             local const   rpm                              frame 0        18:16
+  grade            local var     car                              frame 1        19:9
+  started          local var     ignition                         frame 2        20:14
+
+scope 6: gear clause @27:9  (level 2, inside scope 5)
+  (no symbols)
+
+scope 7: gear clause @28:9  (level 2, inside scope 5)
+  (no symbols)
+
+scope 8: idle clause @29:9  (level 2, inside scope 5)
+  (no symbols)
+
+scope 9: steer block @32:40  (level 2, inside scope 5)
+  (no symbols)
+
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function factorial @2:12
+  steer @3:5
+    n1   n
+    n2   1
+    n3   <=           n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  exhaust @4:9
+    n1   1
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+  exhaust @6:5
+    n1   n   (shared: used 2 times)
+    n2   1
+    n3   -            n1, n2
+    n4   call factorial n3
+    n5   *            n1, n4
+    root: exhaust n5
+    6 tree nodes -> 5 DAG nodes
+
+function average @9:13
+  exhaust @10:5
+    n1   a
+    n2   b
+    n3   +            n1, n2
+    n4   widen        n3
+    n5   2.0
+    n6   /            n4, n5
+    root: exhaust n6
+    6 tree nodes -> 6 DAG nodes
+
+function average @13:13
+  exhaust @14:5
+    n1   a
+    n2   b
+    n3   +            n1, n2
+    n4   2.0
+    n5   /            n3, n4
+    root: exhaust n5
+    5 tree nodes -> 5 DAG nodes
+
+function ignite @17:16
+  declaration @18:5
+    n1   3
+    root: SIZE = n1
+    1 tree node -> 1 DAG node
+  declaration @19:5
+    n1   'A'
+    root: grade = n1
+    1 tree node -> 1 DAG node
+  declaration @20:5
+    n1   on
+    root: started = n1
+    1 tree node -> 1 DAG node
+  honk @22:5
+    n1   5
+    n2   call factorial n1
+    root: honk n2
+    2 tree nodes -> 2 DAG nodes
+  honk @23:5
+    n1   7
+    n2   8
+    n3   call average n1, n2
+    root: honk n3
+    3 tree nodes -> 3 DAG nodes
+  honk @24:5
+    n1   5.56
+    n2   7.62
+    n3   call average n1, n2
+    root: honk n3
+    3 tree nodes -> 3 DAG nodes
+  gearbox @26:5
+    n1   grade
+    root: gearbox value n1
+    1 tree node -> 1 DAG node
+  honk @27:19
+    n1   "Expert"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @28:19
+    n1   "Racer"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @29:19
+    n1   "Rookie"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  steer @32:5
+    n1   started
+    n2   SIZE
+    n3   5
+    n4   >            n2, n3
+    n5   not          n4
+    n6   and          n1, n5
+    root: steer condition n6
+    6 tree nodes -> 6 DAG nodes
+  honk @33:9
+    n1   "Ready"
+    root: honk n1
+    1 tree node -> 1 DAG node
+
+========================================================================
+PHASE 5: intermediate code: three-address code (quadruples)
+(on its own: trqc <file> --tac)
+========================================================================
+Three-address code (quadruples: op, arg1, arg2, result)
+
+function $start  (sets the globals, then calls ignite)
+     1  call ignite$, 0                    (call, ignite$, 0, -)
+     2  return                             (return, -, -, -)
+
+function factorial$r  (1 param, 1 frame slot, 3 temporaries)
+     1  if n > 1 goto L1                   (if>, n, 1, L1)
+     2  return 1                           (return, 1, -, -)
+     3  L1:                                (label, -, -, L1)
+     4  t1 = n - 1                         (-, n, 1, t1)
+     5  param t1                           (param, t1, -, -)
+     6  t2 = call factorial$r, 1           (call, factorial$r, 1, t2)
+     7  t3 = n * t2                        (*, n, t2, t3)
+     8  return t3                          (return, t3, -, -)
+
+function average$rr  (2 params, 2 frame slots, 3 temporaries)
+     1  t1 = a + b                         (+, a, b, t1)
+     2  t2 = i2f t1                        (i2f, t1, -, t2)
+     3  t3 = t2 / 2.0                      (/, t2, 2.0, t3)
+     4  return t3                          (return, t3, -, -)
+
+function average$ff  (2 params, 2 frame slots, 2 temporaries)
+     1  t1 = a + b                         (+, a, b, t1)
+     2  t2 = t1 / 2.0                      (/, t1, 2.0, t2)
+     3  return t2                          (return, t2, -, -)
+
+function ignite$  (0 params, 3 frame slots, 3 temporaries)
+     1  SIZE = 3                           (=, 3, -, SIZE)
+     2  grade = 'A'                        (=, 'A', -, grade)
+     3  started = on                       (=, on, -, started)
+     4  param 5                            (param, 5, -, -)
+     5  t1 = call factorial$r, 1           (call, factorial$r, 1, t1)
+     6  print t1                           (print, t1, -, -)
+     7  println                            (println, -, -, -)
+     8  param 7                            (param, 7, -, -)
+     9  param 8                            (param, 8, -, -)
+    10  t2 = call average$rr, 2            (call, average$rr, 2, t2)
+    11  print t2                           (print, t2, -, -)
+    12  println                            (println, -, -, -)
+    13  param 5.56                         (param, 5.56, -, -)
+    14  param 7.62                         (param, 7.62, -, -)
+    15  t3 = call average$ff, 2            (call, average$ff, 2, t3)
+    16  print t3                           (print, t3, -, -)
+    17  println                            (println, -, -, -)
+    18  if grade == 'A' goto L4            (if==, grade, 'A', L4)
+    19  if grade == 'B' goto L5            (if==, grade, 'B', L5)
+    20  goto L3                            (goto, -, -, L3)
+    21  L4:                                (label, -, -, L4)
+    22  print "Expert"                     (print, "Expert", -, -)
+    23  println                            (println, -, -, -)
+    24  goto L2                            (goto, -, -, L2)
+    25  L5:                                (label, -, -, L5)
+    26  print "Racer"                      (print, "Racer", -, -)
+    27  println                            (println, -, -, -)
+    28  goto L2                            (goto, -, -, L2)
+    29  L3:                                (label, -, -, L3)
+    30  print "Rookie"                     (print, "Rookie", -, -)
+    31  println                            (println, -, -, -)
+    32  L2:                                (label, -, -, L2)
+    33  ifFalse started goto L6            (ifFalse, started, -, L6)
+    34  if SIZE > 5 goto L6                (if>, SIZE, 5, L6)
+    35  print "Ready"                      (print, "Ready", -, -)
+    36  println                            (println, -, -, -)
+    37  L6:                                (label, -, -, L6)
+    38  return                             (return, -, -, -)
+
+========================================================================
+PHASE 6: optimization: basic blocks, CFG, original vs optimized TAC
+(on its own: trqc <file> --cfg, --opt-tac, --opt-report)
+========================================================================
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function factorial$r: 3 basic blocks
+  B1  (instructions 1-1)  entry
+       1  if n > 1 goto L1
+    predecessors: -
+    successors:   B3, B2
+  B2  (instructions 2-2)
+       2  return 1
+    predecessors: B1
+    successors:   - exit
+  B3  (instructions 3-8)
+       3  L1:
+       4  t1 = n - 1
+       5  param t1
+       6  t2 = call factorial$r, 1
+       7  t3 = n * t2
+       8  return t3
+    predecessors: B1
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B3
+    B1 -->|fall| B2
+    B2 --> exit
+    B3 --> exit
+
+function average$rr: 1 basic block
+  B1  (instructions 1-4)  entry
+       1  t1 = a + b
+       2  t2 = i2f t1
+       3  t3 = t2 / 2.0
+       4  return t3
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function average$ff: 1 basic block
+  B1  (instructions 1-3)  entry
+       1  t1 = a + b
+       2  t2 = t1 / 2.0
+       3  return t2
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 10 basic blocks
+  B1  (instructions 1-18)  entry
+       1  SIZE = 3
+       2  grade = 'A'
+       3  started = on
+       4  param 5
+       5  t1 = call factorial$r, 1
+       6  print t1
+       7  println
+       8  param 7
+       9  param 8
+      10  t2 = call average$rr, 2
+      11  print t2
+      12  println
+      13  param 5.56
+      14  param 7.62
+      15  t3 = call average$ff, 2
+      16  print t3
+      17  println
+      18  if grade == 'A' goto L4
+    predecessors: -
+    successors:   B4, B2
+  B2  (instructions 19-19)
+      19  if grade == 'B' goto L5
+    predecessors: B1
+    successors:   B5, B3
+  B3  (instructions 20-20)
+      20  goto L3
+    predecessors: B2
+    successors:   B6
+  B4  (instructions 21-24)
+      21  L4:
+      22  print "Expert"
+      23  println
+      24  goto L2
+    predecessors: B1
+    successors:   B7
+  B5  (instructions 25-28)
+      25  L5:
+      26  print "Racer"
+      27  println
+      28  goto L2
+    predecessors: B2
+    successors:   B7
+  B6  (instructions 29-31)
+      29  L3:
+      30  print "Rookie"
+      31  println
+    predecessors: B3
+    successors:   B7
+  B7  (instructions 32-33)
+      32  L2:
+      33  ifFalse started goto L6
+    predecessors: B4, B5, B6
+    successors:   B10, B8
+  B8  (instructions 34-34)
+      34  if SIZE > 5 goto L6
+    predecessors: B7
+    successors:   B10, B9
+  B9  (instructions 35-36)
+      35  print "Ready"
+      36  println
+    predecessors: B8
+    successors:   B10
+  B10  (instructions 37-38)
+      37  L6:
+      38  return
+    predecessors: B7, B8, B9
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B4
+    B1 -->|fall| B2
+    B2 -->|jump| B5
+    B2 -->|fall| B3
+    B3 --> B6
+    B4 --> B7
+    B5 --> B7
+    B6 --> B7
+    B7 -->|jump| B10
+    B7 -->|fall| B8
+    B8 -->|jump| B10
+    B8 -->|fall| B9
+    B9 --> B10
+    B10 --> exit
+
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function factorial$r
+  B1 (TAC 1-1)
+    n1   n0
+    n2   1
+    effects, in order:
+      if> n1, n2 goto L1
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 2-2)
+    n1   1
+    effects, in order:
+      return n1
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 3-8)
+    n1   n0
+    n2   1
+    n3   - n1 n2                  <- t1
+    n4   call factorial$r         <- t2
+    n5   * n1 n4                  <- t3
+    effects, in order:
+      param n3
+      n4 = call factorial$r
+      return n5
+    6 instructions -> 2 operator nodes (0 common subexpressions reused)
+
+function average$rr
+  B1 (TAC 1-4)
+    n1   a0
+    n2   b0
+    n3   + n1 n2                  <- t1
+    n4   i2f n3                   <- t2
+    n5   2.0
+    n6   / n4 n5                  <- t3
+    effects, in order:
+      return n6
+    4 instructions -> 3 operator nodes (0 common subexpressions reused)
+
+function average$ff
+  B1 (TAC 1-3)
+    n1   a0
+    n2   b0
+    n3   + n1 n2                  <- t1
+    n4   2.0
+    n5   / n3 n4                  <- t2
+    effects, in order:
+      return n5
+    3 instructions -> 2 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-18)
+    n1   3                        <- SIZE
+    n2   'A'                      <- grade
+    n3   on                       <- started
+    n4   5
+    n5   call factorial$r         <- t1
+    n6   7
+    n7   8
+    n8   call average$rr          <- t2
+    n9   5.56
+    n10  7.62
+    n11  call average$ff          <- t3
+    effects, in order:
+      param n4
+      n5 = call factorial$r
+      print n5
+      println
+      param n6
+      param n7
+      n8 = call average$rr
+      print n8
+      println
+      param n9
+      param n10
+      n11 = call average$ff
+      print n11
+      println
+      if== n2, n2 goto L4
+    18 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 19-19)
+    n1   grade0
+    n2   'B'
+    effects, in order:
+      if== n1, n2 goto L5
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 20-20)
+    effects, in order:
+      goto L3
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B4 (TAC 21-24)
+    n1   "Expert"
+    effects, in order:
+      print n1
+      println
+      goto L2
+    4 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B5 (TAC 25-28)
+    n1   "Racer"
+    effects, in order:
+      print n1
+      println
+      goto L2
+    4 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B6 (TAC 29-31)
+    n1   "Rookie"
+    effects, in order:
+      print n1
+      println
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B7 (TAC 32-33)
+    n1   started0
+    effects, in order:
+      ifFalse n1 goto L6
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B8 (TAC 34-34)
+    n1   SIZE0
+    n2   5
+    effects, in order:
+      if> n1, n2 goto L6
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B9 (TAC 35-36)
+    n1   "Ready"
+    effects, in order:
+      print n1
+      println
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B10 (TAC 37-38)
+    effects, in order:
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function factorial$r: 8 -> 8 instructions
+  original TAC                                   | optimized TAC
+     1  if n > 1 goto L1                         |    1  if n > 1 goto L1
+     2  return 1                                 |    2  return 1
+     3  L1:                                      |    3  L1:
+     4  t1 = n - 1                               |    4  t1 = n - 1
+     5  param t1                                 |    5  param t1
+     6  t2 = call factorial$r, 1                 |    6  t2 = call factorial$r, 1
+     7  t3 = n * t2                              |    7  t3 = n * t2
+     8  return t3                                |    8  return t3
+  changes:
+    (none)
+
+function average$rr: 4 -> 4 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a + b                               |    1  t1 = a + b
+     2  t2 = i2f t1                              |    2  t2 = i2f t1
+     3  t3 = t2 / 2.0                            |    3  t3 = t2 / 2.0
+     4  return t3                                |    4  return t3
+  changes:
+    (none)
+
+function average$ff: 3 -> 3 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a + b                               |    1  t1 = a + b
+     2  t2 = t1 / 2.0                            |    2  t2 = t1 / 2.0
+     3  return t2                                |    3  return t2
+  changes:
+    (none)
+
+function ignite$: 38 -> 19 instructions
+  original TAC                                   | optimized TAC
+     1  SIZE = 3                                 |    1  param 5
+     2  grade = 'A'                              |    2  t1 = call factorial$r, 1
+     3  started = on                             |    3  print t1
+     4  param 5                                  |    4  println
+     5  t1 = call factorial$r, 1                 |    5  param 7
+     6  print t1                                 |    6  param 8
+     7  println                                  |    7  t2 = call average$rr, 2
+     8  param 7                                  |    8  print t2
+     9  param 8                                  |    9  println
+    10  t2 = call average$rr, 2                  |   10  param 5.56
+    11  print t2                                 |   11  param 7.62
+    12  println                                  |   12  t3 = call average$ff, 2
+    13  param 5.56                               |   13  print t3
+    14  param 7.62                               |   14  println
+    15  t3 = call average$ff, 2                  |   15  print "Expert"
+    16  print t3                                 |   16  println
+    17  println                                  |   17  print "Ready"
+    18  if grade == 'A' goto L4                  |   18  println
+    19  if grade == 'B' goto L5                  |   19  return
+    20  goto L3
+    21  L4:
+    22  print "Expert"
+    23  println
+    24  goto L2
+    25  L5:
+    26  print "Racer"
+    27  println
+    28  goto L2
+    29  L3:
+    30  print "Rookie"
+    31  println
+    32  L2:
+    33  ifFalse started goto L6
+    34  if SIZE > 5 goto L6
+    35  print "Ready"
+    36  println
+    37  L6:
+    38  return
+  changes:
+    [constprop] line 27: grade is always 'A' here  =>  if 'A' == 'A' goto L4
+    [constprop] line 28: grade is always 'A' here  =>  if 'A' == 'B' goto L5
+    [constprop] line 32: started is always on here  =>  ifFalse on goto L6
+    [constprop] line 32: SIZE is always 3 here  =>  if 3 > 5 goto L6
+    [dce] line 20: started = on  =>  removed (started is never used afterwards)
+    [dce] line 19: grade = 'A'  =>  removed (grade is never used afterwards)
+    [dce] line 18: SIZE = 3  =>  removed (SIZE is never used afterwards)
+    [fold] line 27: if 'A' == 'A' goto L4  =>  goto L4 (condition always on)
+    [fold] line 28: if 'A' == 'B' goto L5  =>  removed (condition always off)
+    [fold] line 32: ifFalse on goto L6  =>  removed (never jumps)
+    [fold] line 32: if 3 > 5 goto L6  =>  removed (condition always off)
+    [dce] line 26: unreachable block (instructions 16-16) removed: 1 instruction
+    [dce] line 28: unreachable block (instructions 21-24) removed: 4 instructions
+    [dce] line 29: unreachable block (instructions 25-27) removed: 3 instructions
+    [jumps] line 27: goto L4  =>  removed (jumps to the next instruction)
+    [jumps] line 27: goto L2  =>  removed (jumps to the next instruction)
+    [jumps] line 27: L4:  =>  removed (no jump uses this label)
+    [jumps] line 26: L2:  =>  removed (no jump uses this label)
+    [jumps] line 32: L6:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      4                      3
+  constant propagation                  4                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 6                     11
+  loop-invariant code motion            0                      0
+  jump optimization                     5                      5
+  total                                19                     19
+instructions: 55 -> 36 (34% fewer)
+
+========================================================================
+PHASE 7: target code: TORQUE VM instructions, then the program runs
+(on its own: trqc <file> --asm, --run)
+========================================================================
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function factorial$r  (1 param, 4 frame slots: 1 for variables + 3 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: if n > 1 goto L1
+     1  LDC     R1, 1                  2  
+     2  BGT     R0, R1, 5              2  
+     3  LDC     R0, 1                  2  2: return 1
+     4  RET     R0                     1  
+  L1:
+     5  LD      R0, [fp+0]             2  4: t1 = n - 1
+     6  SUBI    R1, R0, #1             2  
+     7  ARG     R1                     1  5: param t1
+     8  CALL    R0, factorial$r, 1     2  6: t2 = call factorial$r, 1
+     9  LD      R1, [fp+0]             2  7: t3 = n * t2
+    10  MUL     R2, R1, R0             2  
+    11  RET     R2                     1  8: return t3
+  register allocation (value -> registers it was given):
+    n -> R0, R1
+    t1 -> R1
+    t2 -> R0
+    t3 -> R2
+  loads 5, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 21 before peephole, 21 after (12 -> 12 instructions)
+
+function average$rr  (2 params, 5 frame slots: 2 for variables + 3 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: t1 = a + b
+     1  LD      R1, [fp+1]             2  
+     2  ADD     R2, R0, R1             1  
+     3  ITOF    R3, R2                 1  2: t2 = i2f t1
+     4  LDC     R4, 2.0                2  3: t3 = t2 / 2.0
+     5  FDIV    R5, R3, R4             4  
+     6  RET     R5                     1  4: return t3
+  register allocation (value -> registers it was given):
+    a -> R0
+    b -> R1
+    t1 -> R2
+    t2 -> R3
+    t3 -> R5
+  loads 3, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 1 expression tree, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 13 before peephole, 13 after (7 -> 7 instructions)
+
+function average$ff  (2 params, 4 frame slots: 2 for variables + 2 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: t1 = a + b
+     1  LD      R1, [fp+1]             2  
+     2  FADD    R2, R0, R1             1  
+     3  LDC     R3, 2.0                2  2: t2 = t1 / 2.0
+     4  FDIV    R4, R2, R3             4  
+     5  RET     R4                     1  3: return t2
+  register allocation (value -> registers it was given):
+    a -> R0
+    b -> R1
+    t1 -> R2
+    t2 -> R4
+  loads 3, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 12 before peephole, 12 after (6 -> 6 instructions)
+
+function ignite$  (0 params, 6 frame slots: 3 for variables + 3 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 5                  2  1: param 5
+     1  ARG     R0                     1  
+     2  CALL    R0, factorial$r, 1     2  2: t1 = call factorial$r, 1
+     3  PRINT   R0                     1  3: print t1
+     4  PRINTLN                        1  4: println
+     5  LDC     R1, 7                  2  5: param 7
+     6  ARG     R1                     1  
+     7  LDC     R2, 8                  2  6: param 8
+     8  ARG     R2                     1  
+     9  CALL    R0, average$rr, 2      2  7: t2 = call average$rr, 2
+    10  PRINT   R0                     1  8: print t2
+    11  PRINTLN                        1  9: println
+    12  LDC     R1, 5.56               2  10: param 5.56
+    13  ARG     R1                     1  
+    14  LDC     R2, 7.62               2  11: param 7.62
+    15  ARG     R2                     1  
+    16  CALL    R0, average$ff, 2      2  12: t3 = call average$ff, 2
+    17  PRINT   R0                     1  13: print t3
+    18  PRINTLN                        1  14: println
+    19  LDC     R1, "Expert"           2  15: print "Expert"
+    20  PRINT   R1                     1  
+    21  PRINTLN                        1  16: println
+    22  LDC     R2, "Ready"            2  17: print "Ready"
+    23  PRINT   R2                     1  
+    24  PRINTLN                        1  18: println
+    25  RET                            1  19: return
+  register allocation (value -> registers it was given):
+    t1 -> R0
+    t2 -> R0
+    t3 -> R0
+  loads 7, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 36 before peephole, 36 after (26 -> 26 instructions)
+
+program cost: 85 before peephole, 85 after
+
+program output:
+------------------------------------------------------------------------
+120
+7.5
+6.59
+Expert
+Ready

@@ -1,0 +1,13 @@
+tests/invalid/sem_conditions_arrays.trq:5:12: error[SEM]: the condition of 'steer' must be ignition, not rpm
+tests/invalid/sem_conditions_arrays.trq:8:13: error[SEM]: the condition of 'cruise' must be ignition, not rpm
+tests/invalid/sem_conditions_arrays.trq:13:15: error[SEM]: the condition of 'rev ... cruise' must be ignition, not fuel
+tests/invalid/sem_conditions_arrays.trq:14:22: error[SEM]: the condition of 'laps' must be ignition, not rpm
+tests/invalid/sem_conditions_arrays.trq:17:16: error[SEM]: an array index must be rpm, not fuel
+tests/invalid/sem_conditions_arrays.trq:18:10: error[SEM]: 'n' is not an array, so it cannot be indexed
+tests/invalid/sem_conditions_arrays.trq:19:10: error[SEM]: array 'tyres' used where a single value is needed
+tests/invalid/sem_conditions_arrays.trq:20:5: error[SEM]: cannot assign to a whole array 'tyres'
+tests/invalid/sem_conditions_arrays.trq:21:12: error[SEM]: cannot refuel into a whole array 'tyres'
+tests/invalid/sem_conditions_arrays.trq:22:16: error[SEM]: array 'tyres' used where a single value is needed
+tests/invalid/sem_conditions_arrays.trq:23:9: error[SEM]: the size of array 'small' must be at least 1
+tests/invalid/sem_conditions_arrays.trq:24:26: error[SEM]: too many initializers for 'many[2]' (3 given)
+trqc: 12 errors; stopped after semantic analysis

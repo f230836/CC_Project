@@ -1,0 +1,60 @@
+# Phase 4 adversarial (valid): 40 nested steer blocks that each shadow x
+# with a different type, a 60-term expression mixing rpm and fuel,
+# and mutual recursion between functions defined in either order.
+engine ignition is_even(rpm n) {
+    steer (n == 0) { exhaust on; }
+    exhaust is_odd(n - 1);
+}
+
+engine ignition is_odd(rpm n) {
+    steer (n == 0) { exhaust off; }
+    exhaust is_even(n - 1);
+}
+
+engine neutral ignite() {
+    rpm x = 0;
+    steer (on) { rpm x = 0;
+        steer (on) { fuel x = 1.5;
+            steer (on) { rpm x = 2;
+                steer (on) { fuel x = 3.5;
+                    steer (on) { rpm x = 4;
+                        steer (on) { fuel x = 5.5;
+                            steer (on) { rpm x = 6;
+                                steer (on) { fuel x = 7.5;
+                                    steer (on) { rpm x = 8;
+                                        steer (on) { fuel x = 9.5;
+                                            steer (on) { rpm x = 10;
+                                                steer (on) { fuel x = 11.5;
+                                                    steer (on) { rpm x = 12;
+                                                        steer (on) { fuel x = 13.5;
+                                                            steer (on) { rpm x = 14;
+                                                                steer (on) { fuel x = 15.5;
+                                                                    steer (on) { rpm x = 16;
+                                                                        steer (on) { fuel x = 17.5;
+                                                                            steer (on) { rpm x = 18;
+                                                                                steer (on) { fuel x = 19.5;
+                                                                                    steer (on) { rpm x = 20;
+                                                                                        steer (on) { fuel x = 21.5;
+                                                                                            steer (on) { rpm x = 22;
+                                                                                                steer (on) { fuel x = 23.5;
+                                                                                                    steer (on) { rpm x = 24;
+                                                                                                        steer (on) { fuel x = 25.5;
+                                                                                                            steer (on) { rpm x = 26;
+                                                                                                                steer (on) { fuel x = 27.5;
+                                                                                                                    steer (on) { rpm x = 28;
+                                                                                                                        steer (on) { fuel x = 29.5;
+                                                                                                                            steer (on) { rpm x = 30;
+                                                                                                                                steer (on) { fuel x = 31.5;
+                                                                                                                                    steer (on) { rpm x = 32;
+                                                                                                                                        steer (on) { fuel x = 33.5;
+                                                                                                                                            steer (on) { rpm x = 34;
+                                                                                                                                                steer (on) { fuel x = 35.5;
+                                                                                                                                                    steer (on) { rpm x = 36;
+                                                                                                                                                        steer (on) { fuel x = 37.5;
+                                                                                                                                                            steer (on) { rpm x = 38;
+                                                                                                                                                                steer (on) { fuel x = 39.5;
+                                                                                                                                                                    honk(x);
+    }}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+    fuel total = 0 + 1.25 + 2 + 3.25 + 4 + 5.25 + 6 + 7.25 + 8 + 9.25 + 10 + 11.25 + 12 + 13.25 + 14 + 15.25 + 16 + 17.25 + 18 + 19.25 + 20 + 21.25 + 22 + 23.25 + 24 + 25.25 + 26 + 27.25 + 28 + 29.25 + 30 + 31.25 + 32 + 33.25 + 34 + 35.25 + 36 + 37.25 + 38 + 39.25 + 40 + 41.25 + 42 + 43.25 + 44 + 45.25 + 46 + 47.25 + 48 + 49.25 + 50 + 51.25 + 52 + 53.25 + 54 + 55.25 + 56 + 57.25 + 58 + 59.25;
+    honk(total, is_even(10), is_odd(7));
+}

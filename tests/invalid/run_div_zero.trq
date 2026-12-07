@@ -1,0 +1,11 @@
+# Phase 7 run-time error: rpm division by zero (LANGUAGE_SPEC §4.3, §10).
+# Output printed before the error stays; the error has the position of '/'.
+engine rpm divide(rpm a, rpm b) {
+    exhaust a / b;
+}
+
+engine neutral ignite() {
+    honk("before");
+    honk(divide(10, 0));
+    honk("never printed");
+}

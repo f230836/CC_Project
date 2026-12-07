@@ -1,0 +1,4 @@
+# identifier rules: letter first, then letters/digits/underscores, case-sensitive
+a Z tank Tank TANK tyres2 MAX_FUEL snake_case_name x_1_2
+abcdefghijklmnopqrstuvwxyzABCDE
+# ^ exactly 31 characters (the maximum)

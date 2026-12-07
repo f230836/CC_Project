@@ -1,0 +1,175 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function rank$c: 9 basic blocks
+  B1  (instructions 1-1)  entry
+       1  if grade == 'A' goto L3
+    predecessors: -
+    successors:   B4, B2
+  B2  (instructions 2-2)
+       2  if grade == 'B' goto L4
+    predecessors: B1
+    successors:   B6, B3
+  B3  (instructions 3-3)
+       3  goto L2
+    predecessors: B2
+    successors:   B8
+  B4  (instructions 4-5)
+       4  L3:
+       5  return "Expert"
+    predecessors: B1
+    successors:   - exit
+  B5  (instructions 6-6)  UNREACHABLE
+       6  goto L1
+    predecessors: -
+    successors:   B9
+  B6  (instructions 7-8)
+       7  L4:
+       8  return "Racer"
+    predecessors: B2
+    successors:   - exit
+  B7  (instructions 9-9)  UNREACHABLE
+       9  goto L1
+    predecessors: -
+    successors:   B9
+  B8  (instructions 10-11)
+      10  L2:
+      11  return "Rookie"
+    predecessors: B3
+    successors:   - exit
+  B9  (instructions 12-12)  UNREACHABLE
+      12  L1:
+    predecessors: B5, B7
+    successors:   -
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B4
+    B1 -->|fall| B2
+    B2 -->|jump| B6
+    B2 -->|fall| B3
+    B3 --> B8
+    B4 --> exit
+    B5 --> B9
+    B6 --> exit
+    B7 --> B9
+    B8 --> exit
+
+function ignite$: 12 basic blocks
+  B1  (instructions 1-19)  entry
+       1  param 'A'
+       2  t1 = call rank$c, 1
+       3  print t1
+       4  println
+       5  param 'B'
+       6  t2 = call rank$c, 1
+       7  print t2
+       8  println
+       9  param 'Z'
+      10  t3 = call rank$c, 1
+      11  print t3
+      12  println
+      13  array tanks[4]
+      14  t4 = - 1
+      15  tanks[0] = t4
+      16  tanks[1] = 0
+      17  tanks[2] = 15
+      18  tanks[3] = 30
+      19  i = 0
+    predecessors: -
+    successors:   B2
+  B2  (instructions 20-21)
+      20  L5:
+      21  if i >= 4 goto L7
+    predecessors: B1, B11
+    successors:   B12, B3
+  B3  (instructions 22-23)
+      22  t5 = tanks[i]
+      23  if t5 == -1 goto L10
+    predecessors: B2
+    successors:   B7, B4
+  B4  (instructions 24-24)
+      24  if t5 == 0 goto L11
+    predecessors: B3
+    successors:   B8, B5
+  B5  (instructions 25-25)
+      25  if t5 == 30 goto L12
+    predecessors: B4
+    successors:   B9, B6
+  B6  (instructions 26-26)
+      26  goto L9
+    predecessors: B5
+    successors:   B10
+  B7  (instructions 27-32)
+      27  L10:
+      28  t6 = tanks[i]
+      29  print t6
+      30  print ": stalled"
+      31  println
+      32  goto L8
+    predecessors: B3
+    successors:   B11
+  B8  (instructions 33-38)
+      33  L11:
+      34  t7 = tanks[i]
+      35  print t7
+      36  print ": empty"
+      37  println
+      38  goto L8
+    predecessors: B4
+    successors:   B11
+  B9  (instructions 39-46)
+      39  L12:
+      40  t8 = tanks[i]
+      41  print t8
+      42  print ": full"
+      43  println
+      44  print "   (no fall-through afte..."
+      45  println
+      46  goto L8
+    predecessors: B5
+    successors:   B11
+  B10  (instructions 47-51)
+      47  L9:
+      48  t9 = tanks[i]
+      49  print t9
+      50  print ": partial"
+      51  println
+    predecessors: B6
+    successors:   B11
+  B11  (instructions 52-55)
+      52  L8:
+      53  L6:
+      54  i = i + 1
+      55  goto L5
+    predecessors: B7, B8, B9, B10
+    successors:   B2
+  B12  (instructions 56-57)
+      56  L7:
+      57  return
+    predecessors: B2
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B12
+    B2 -->|fall| B3
+    B3 -->|jump| B7
+    B3 -->|fall| B4
+    B4 -->|jump| B8
+    B4 -->|fall| B5
+    B5 -->|jump| B9
+    B5 -->|fall| B6
+    B6 --> B10
+    B7 --> B11
+    B8 --> B11
+    B9 --> B11
+    B10 --> B11
+    B11 --> B2
+    B12 --> exit

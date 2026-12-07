@@ -1,0 +1,149 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+global declaration @4:1
+  declaration @4:1
+    n1   30
+    root: TANK_SIZE = n1
+    1 tree node -> 1 DAG node
+
+global declaration @5:1
+
+function ignite @7:16
+  declaration @9:5
+    n1   12
+    root: burned = n1
+    1 tree node -> 1 DAG node
+  declaration @10:5
+    n1   1
+    n2   2
+    root: a = n1; b = n2
+    2 tree nodes -> 2 DAG nodes
+  declaration @11:5
+    n1   2
+    n2   widen        n1
+    root: spread = n2
+    2 tree nodes -> 2 DAG nodes
+  honk @14:5
+    n1   "defaults: "
+    n2   tank
+    n3   " "
+    n4   c
+    n5   " ["
+    n6   tag
+    n7   "]"
+    root: honk n1, n2, n3, n4, n5, n6, n7
+    7 tree nodes -> 7 DAG nodes
+  assignment @15:10
+    n1   TANK_SIZE
+    root: tank = n1
+    1 tree node -> 1 DAG node
+  assignment @16:10
+    n1   burned
+    root: tank -= n1
+    1 tree node -> 1 DAG node
+  assignment @17:15
+    n1   burned
+    root: km_driven += n1
+    1 tree node -> 1 DAG node
+  honk @18:5
+    n1   "tank = "
+    n2   tank
+    n3   ", driven = "
+    n4   km_driven
+    root: honk n1, n2, n3, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @19:5
+    n1   "a+b+c = "
+    n2   a
+    n3   b
+    n4   +            n2, n3
+    n5   c
+    n6   +            n4, n5
+    n7   ", spread = "
+    n8   spread
+    root: honk n1, n6, n7, n8
+    8 tree nodes -> 8 DAG nodes
+  steer @21:5
+    n1   on
+    root: steer condition n1
+    1 tree node -> 1 DAG node
+  declaration @22:9
+    n1   5
+    root: tank = n1
+    1 tree node -> 1 DAG node
+  honk @23:9
+    n1   "inner tank = "
+    n2   tank
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @25:5
+    n1   "outer tank = "
+    n2   tank
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-4)
+    n1   30
+    n2   0
+    effects, in order:
+      call ignite$
+      return
+    4 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-39)
+    n1   0                        <- c
+    n2   12                       <- burned
+    n3   1                        <- a
+    n4   2                        <- b
+    n5   i2f n4                   <- spread
+    n6   ""                       <- tag
+    n7   "defaults: "
+    n8   " "
+    n9   " ["
+    n10  "]"
+    n11  TANK_SIZE0
+    n12  - n11 n2                 <- tank#1
+    n13  km_driven0
+    n14  + n13 n2                 <- km_driven
+    n15  "tank = "
+    n16  ", driven = "
+    n17  + n3 n4                  <- t1
+    n18  + n17 n1                 <- t2
+    n19  "a+b+c = "
+    n20  ", spread = "
+    n21  5                        <- tank#2
+    n22  "inner tank = "
+    n23  "outer tank = "
+    effects, in order:
+      print n7
+      print n1
+      print n8
+      print n1
+      print n9
+      print n6
+      print n10
+      println
+      print n15
+      print n12
+      print n16
+      print n14
+      println
+      print n19
+      print n18
+      print n20
+      print n5
+      println
+      print n22
+      print n21
+      println
+      print n23
+      print n12
+      println
+      return
+    39 instructions -> 5 operator nodes (0 common subexpressions reused)

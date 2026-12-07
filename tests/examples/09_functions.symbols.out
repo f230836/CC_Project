@@ -1,0 +1,47 @@
+Symbol table (10 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  ignite           function      () -> neutral                    ignite$        3:16  (frame size 0)
+  factorial        function      (rpm) -> rpm                     factorial$r    11:12  (frame size 1)
+  power            function      (rpm, rpm) -> rpm                power$rr       18:12  (frame size 4)
+  average          function      (rpm, rpm) -> fuel               average$rr     26:13  (frame size 2)
+  average          function      (fuel, fuel) -> fuel             average$ff     30:13  (frame size 2)
+  greet            function      (convoy) -> neutral              greet$v        34:16  (frame size 1)
+
+scope 1: function ignite()  (level 1, inside scope 0)
+  (no symbols)
+
+scope 2: function factorial(rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  n                param         rpm                              frame 0        11:26
+
+scope 3: steer block @12:20  (level 2, inside scope 2)
+  (no symbols)
+
+scope 4: function power(rpm, rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  base             param         rpm                              frame 0        18:22
+  times            param         rpm                              frame 1        18:32
+  result           local var     rpm                              frame 2        19:9
+
+scope 5: laps header @20:5  (level 2, inside scope 4)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 3        20:15
+
+scope 6: laps body @20:41  (level 3, inside scope 5)
+  (no symbols)
+
+scope 7: function average(rpm, rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         rpm                              frame 0        26:25
+  b                param         rpm                              frame 1        26:32
+
+scope 8: function average(fuel, fuel)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         fuel                             frame 0        30:26
+  b                param         fuel                             frame 1        30:34
+
+scope 9: function greet(convoy)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  name             param         convoy                           frame 0        34:29

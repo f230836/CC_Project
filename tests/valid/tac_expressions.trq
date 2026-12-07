@@ -1,0 +1,19 @@
+# Phase 5: TAC for arithmetic expressions: one operator per instruction,
+# temporaries t1, t2, ... in evaluation order (left to right), widening
+# (i2f), explicit casts, unary minus, concatenation and comparisons used as
+# values.
+engine neutral ignite() {
+    rpm a = 7, b = 2, c = 3;
+    fuel x = 1.5;
+    car letter = 'k';
+    convoy word = "re";
+    rpm r = a + b * c - (a - b) / c % 2;
+    fuel mixed = a * x + b;           # a and b are widened to fuel
+    rpm truncated = rpm(x * 3.0);    # f2i
+    rpm code = rpm(letter);          # c2i
+    car next = car(code + 1);        # i2c
+    rpm negative = -a + - -b;
+    convoy joined = word + "coil";
+    ignition bigger = a > b;
+    honk(r, " ", mixed, " ", truncated, " ", code, " ", next, " ", negative, " ", joined, " ", bigger);
+}

@@ -1,0 +1,2 @@
+got: Viper Six  
+tests/invalid/run_end_of_input.trq:6:5: error[RUN]: end of input: expected a convoy value

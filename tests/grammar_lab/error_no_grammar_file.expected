@@ -1,0 +1,14 @@
+usage: grammar_lab <grammar-file> [--section NAME] <command>...
+commands (any number, printed in this order):
+  --first-follow        FIRST and FOLLOW sets
+  --ll1                 LL(1) parsing table, conflicts flagged
+  --lr0                 LR(0) item sets, transitions and table
+  --slr                 SLR(1) table
+  --clr                 CLR(1) item sets and table
+  --lalr                LALR(1) table (CLR(1) states merged by core)
+  --parse "input"       shift-reduce parse trace; table chosen with
+  --with lr0|slr|clr|lalr   (default lalr)
+  --opp                 operator-precedence relation table
+  --opp-parse "input"   operator-precedence parse trace
+  --all                 every table (no parse traces)
+Input words are terminal names as shown in the tables, e.g. "IDENT + IDENT".

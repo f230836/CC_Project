@@ -1,0 +1,6 @@
+# --parse-trace of a program with a syntax error: the trace shows where
+# panic mode starts, which tokens are skipped, and where parsing resumes.
+engine neutral ignite() {
+    rpm x = (1 + ;
+    honk(x);
+}

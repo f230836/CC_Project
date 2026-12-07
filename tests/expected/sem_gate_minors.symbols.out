@@ -1,0 +1,4 @@
+tests/invalid/sem_gate_minors.trq:2:18: error[SEM]: the initializer of global 'early' must be a literal
+tests/invalid/sem_gate_minors.trq:6:16: error[SEM]: 'bolted' applies to scalars only; 'table' is an array
+tests/invalid/sem_gate_minors.trq:9:9: error[SEM]: gear label '\n' is a car, but the gearbox value is rpm
+trqc: 3 errors; stopped after semantic analysis

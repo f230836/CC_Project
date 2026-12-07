@@ -1,0 +1,110 @@
+Program @1:1
+  FuncDef sum -> rpm [sum$Rr] @3:12
+    param: Param rpm values[] [param 0] @3:20
+    param: Param rpm count [param 1] @3:34
+    body: Block @3:41
+      VarDecl rpm @4:5
+        Declarator total [local 2] @4:9
+          init: IntLit 0 : rpm = 0 @4:17
+      For @5:5
+        init: VarDecl rpm @5:11
+          Declarator i [local 3] @5:15
+            init: IntLit 0 : rpm = 0 @5:19
+        condition: Binary < : ignition @5:24
+          left: VarRef i : rpm [local 3] @5:22
+          right: VarRef count : rpm [param 1] @5:26
+        step: Assign += @5:35
+          target: VarRef i : rpm [local 3] @5:33
+          value: IntLit 1 : rpm = 1 @5:38
+        body: Block @5:41
+          Assign += @6:15
+            target: VarRef total : rpm [local 2] @6:9
+            value: Index values : rpm [param 0] @6:18
+              index: VarRef i : rpm [local 3] @6:25
+      Return @8:5
+        value: VarRef total : rpm [local 2] @8:13
+  FuncDef refill -> neutral [refill$Rr] @11:16
+    param: Param rpm values[] [param 0] @11:27
+    param: Param rpm count [param 1] @11:41
+    body: Block @11:48
+      For @12:5
+        init: VarDecl rpm @12:11
+          Declarator i [local 2] @12:15
+            init: IntLit 0 : rpm = 0 @12:19
+        condition: Binary < : ignition @12:24
+          left: VarRef i : rpm [local 2] @12:22
+          right: VarRef count : rpm [param 1] @12:26
+        step: Assign += @12:35
+          target: VarRef i : rpm [local 2] @12:33
+          value: IntLit 1 : rpm = 1 @12:38
+        body: Block @12:41
+          Assign = @13:19
+            target: Index values : rpm [param 0] @13:9
+              index: VarRef i : rpm [local 2] @13:16
+            value: IntLit 30 : rpm = 30 @13:21
+  FuncDef ignite -> neutral [ignite$] @17:16
+    body: Block @17:25
+      VarDecl rpm @18:5
+        Declarator tyres[5] [local 0] @18:9
+          element: IntLit 30 : rpm = 30 @18:21
+          element: IntLit 15 : rpm = 15 @18:25
+          element: IntLit 8 : rpm = 8 @18:29
+      VarDecl convoy @19:5
+        Declarator names[2] [local 1] @19:12
+      Assign = @20:14
+        target: Index names : convoy [local 1] @20:5
+          index: IntLit 0 : rpm = 0 @20:11
+        value: StringLit "Ace" : convoy @20:16
+      Assign = @21:14
+        target: Index names : convoy [local 1] @21:5
+          index: IntLit 1 : rpm = 1 @21:11
+        value: StringLit "Viper" : convoy @21:16
+      Assign = @23:14
+        target: Index tyres : rpm [local 0] @23:5
+          index: IntLit 3 : rpm = 3 @23:11
+        value: Binary - : rpm @23:25
+          left: Index tyres : rpm [local 0] @23:16
+            index: IntLit 0 : rpm = 0 @23:22
+          right: Index tyres : rpm [local 0] @23:27
+            index: IntLit 2 : rpm = 2 @23:33
+      Assign += @24:14
+        target: Index tyres : rpm [local 0] @24:5
+          index: IntLit 4 : rpm = 4 @24:11
+        value: IntLit 5 : rpm = 5 @24:17
+      For @25:5
+        init: VarDecl rpm @25:11
+          Declarator i [local 2] @25:15
+            init: IntLit 0 : rpm = 0 @25:19
+        condition: Binary < : ignition @25:24
+          left: VarRef i : rpm [local 2] @25:22
+          right: IntLit 5 : rpm = 5 @25:26
+        step: Assign += @25:31
+          target: VarRef i : rpm [local 2] @25:29
+          value: IntLit 1 : rpm = 1 @25:34
+        body: Block @25:37
+          Honk @26:9
+            arg: StringLit "tyres[" : convoy @26:14
+            arg: VarRef i : rpm [local 2] @26:24
+            arg: StringLit "] = " : convoy @26:27
+            arg: Index tyres : rpm [local 0] @26:35
+              index: VarRef i : rpm [local 2] @26:41
+      Honk @28:5
+        arg: StringLit "sum = " : convoy @28:10
+        arg: Call sum : rpm [sum$Rr] @28:20
+          arg: VarRef tyres : rpm[] [local 0] @28:24
+          arg: IntLit 5 : rpm = 5 @28:31
+      CallStmt @29:5
+        Call refill : neutral [refill$Rr] @29:5
+          arg: VarRef tyres : rpm[] [local 0] @29:12
+          arg: IntLit 5 : rpm = 5 @29:19
+      Honk @30:5
+        arg: StringLit "after refill, sum = " : convoy @30:10
+        arg: Call sum : rpm [sum$Rr] @30:34
+          arg: VarRef tyres : rpm[] [local 0] @30:38
+          arg: IntLit 5 : rpm = 5 @30:45
+      Honk @31:5
+        arg: Index names : convoy [local 1] @31:10
+          index: IntLit 0 : rpm = 0 @31:16
+        arg: StringLit " and " : convoy @31:20
+        arg: Index names : convoy [local 1] @31:29
+          index: IntLit 1 : rpm = 1 @31:35

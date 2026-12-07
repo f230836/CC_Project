@@ -1,0 +1,23 @@
+# Mandatory construct: DATA TYPES — Integer, Float, Character, String, Boolean
+#   rpm = integer   fuel = float   car = character
+#   convoy  = string    ignition  = boolean (on / off)
+engine neutral ignite() {
+    rpm   tank  = 30;
+    fuel size  = 5.56;
+    car   grade = 'A';
+    convoy    model = "Viper";
+    ignition  started = on;
+
+    honk("rpm:      ", tank);
+    honk("fuel:     ", size);
+    honk("car:      ", grade);
+    honk("convoy:   ", model);
+    honk("ignition: ", started);
+}
+
+# Expected output:
+# rpm:      30
+# fuel:     5.56
+# car:      A
+# convoy:   Viper
+# ignition: on

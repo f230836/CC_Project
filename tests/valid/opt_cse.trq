@@ -1,0 +1,14 @@
+# Phase 6: common-subexpression elimination with the basic block's DAG
+# (value numbering): (x + y) is computed once and reused; after x changes,
+# x + y is a new value and is computed again.
+engine neutral ignite() {
+    rpm x;
+    rpm y;
+    refuel(x);
+    refuel(y);
+    rpm first = (x + y) * (x + y);
+    rpm second = (x + y) - 1;
+    x = x + 1;
+    rpm third = x + y;
+    honk(first, " ", second, " ", third);
+}

@@ -1,0 +1,12 @@
+1:1       KW_HONK         honk
+1:5       LPAREN          (
+tests/invalid/lex_err_string_unterminated.trq:1:6: error[LEX]: unterminated string literal
+1:6       STRING_LIT      "no end  (length 6)
+2:1       RPAREN          )
+2:2       SEMICOLON       ;
+3:1       KW_HONK         honk
+3:5       LPAREN          (
+tests/invalid/lex_err_string_unterminated.trq:3:6: error[LEX]: unterminated string literal
+3:6       STRING_LIT      "also no end  (length 11)
+3:18      EOF
+trqc: 2 errors; stopped after lexical analysis

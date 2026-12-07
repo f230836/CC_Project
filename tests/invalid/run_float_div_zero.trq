@@ -1,0 +1,9 @@
+# Phase 7 run-time error: fuel division by 0.0 is an error too (G9).
+engine neutral ignite() {
+    fuel zero = 0.0;
+    rpm count = 3;
+    laps (rpm i = 0; i < count; i += 1) {
+        zero = zero * 1.0;
+    }
+    honk(1.5 / zero);
+}

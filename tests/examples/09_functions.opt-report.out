@@ -1,0 +1,108 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 26 -> 26 instructions
+  original TAC                                   | optimized TAC
+     1  param 5                                  |    1  param 5
+     2  t1 = call factorial$r, 1                 |    2  t1 = call factorial$r, 1
+     3  print "5! = "                            |    3  print "5! = "
+     4  print t1                                 |    4  print t1
+     5  println                                  |    5  println
+     6  param 2                                  |    6  param 2
+     7  param 10                                 |    7  param 10
+     8  t2 = call power$rr, 2                    |    8  t2 = call power$rr, 2
+     9  print "power(2, 10) = "                  |    9  print "power(2, 10) = "
+    10  print t2                                 |   10  print t2
+    11  println                                  |   11  println
+    12  param 7                                  |   12  param 7
+    13  param 8                                  |   13  param 8
+    14  t3 = call average$rr, 2                  |   14  t3 = call average$rr, 2
+    15  print "average(7, 8) = "                 |   15  print "average(7, 8) = "
+    16  print t3                                 |   16  print t3
+    17  println                                  |   17  println
+    18  param 5.56                               |   18  param 5.56
+    19  param 7.62                               |   19  param 7.62
+    20  t4 = call average$ff, 2                  |   20  t4 = call average$ff, 2
+    21  print "average(5.56, 7.62) = "           |   21  print "average(5.56, 7.62) = "
+    22  print t4                                 |   22  print t4
+    23  println                                  |   23  println
+    24  param "Viper"                            |   24  param "Viper"
+    25  call greet$v, 1                          |   25  call greet$v, 1
+    26  return                                   |   26  return
+  changes:
+    (none)
+
+function factorial$r: 8 -> 8 instructions
+  original TAC                                   | optimized TAC
+     1  if n > 1 goto L1                         |    1  if n > 1 goto L1
+     2  return 1                                 |    2  return 1
+     3  L1:                                      |    3  L1:
+     4  t1 = n - 1                               |    4  t1 = n - 1
+     5  param t1                                 |    5  param t1
+     6  t2 = call factorial$r, 1                 |    6  t2 = call factorial$r, 1
+     7  t3 = n * t2                              |    7  t3 = n * t2
+     8  return t3                                |    8  return t3
+  changes:
+    (none)
+
+function power$rr: 10 -> 9 instructions
+  original TAC                                   | optimized TAC
+     1  result = 1                               |    1  result = 1
+     2  i = 0                                    |    2  i = 0
+     3  L2:                                      |    3  L2:
+     4  if i >= times goto L4                    |    4  if i >= times goto L4
+     5  result = result * base                   |    5  result = result * base
+     6  L3:                                      |    6  i = i + 1
+     7  i = i + 1                                |    7  goto L2
+     8  goto L2                                  |    8  L4:
+     9  L4:                                      |    9  return result
+    10  return result
+  changes:
+    [jumps] line 20: L3:  =>  removed (no jump uses this label)
+
+function average$rr: 4 -> 4 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a + b                               |    1  t1 = a + b
+     2  t2 = i2f t1                              |    2  t2 = i2f t1
+     3  t3 = t2 / 2.0                            |    3  t3 = t2 / 2.0
+     4  return t3                                |    4  return t3
+  changes:
+    (none)
+
+function average$ff: 3 -> 3 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a + b                               |    1  t1 = a + b
+     2  t2 = t1 / 2.0                            |    2  t2 = t1 / 2.0
+     3  return t2                                |    3  return t2
+  changes:
+    (none)
+
+function greet$v: 5 -> 4 instructions
+  original TAC                                   | optimized TAC
+     1  print "Welcome, "                        |    1  print "Welcome, "
+     2  print name                               |    2  print name
+     3  println                                  |    3  println
+     4  return                                   |    4  return
+     5  return
+  changes:
+    [dce] line 34: unreachable block (instructions 5-5) removed: 1 instruction
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 1                      1
+  loop-invariant code motion            0                      0
+  jump optimization                     1                      1
+  total                                 2                      2
+instructions: 58 -> 56 (3% fewer)

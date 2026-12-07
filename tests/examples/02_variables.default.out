@@ -1,0 +1,5 @@
+defaults: 0 0 []
+tank = 18, driven = 12
+a+b+c = 3, spread = 2.0
+inner tank = 5
+outer tank = 18

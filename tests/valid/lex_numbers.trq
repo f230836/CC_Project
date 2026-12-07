@@ -1,0 +1,4 @@
+# integer and float literals; signs are separate MINUS tokens
+0 7 007 30 2147483647
+0.0 0.45 5.56 7.62 12.0 3.14159 100.25
+-5 x-1 x-=-1 a[0] f(2.5)

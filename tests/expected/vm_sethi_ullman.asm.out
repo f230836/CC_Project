@@ -1,0 +1,50 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function ignite$  (0 params, 11 frame slots: 6 for variables + 5 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  READ    R0, rpm                2  1: a = read rpm
+     1  READ    R1, rpm                2  2: b = read rpm
+     2  READ    R2, rpm                2  3: c = read rpm
+     3  READ    R3, rpm                2  4: d = read rpm
+     4  READ    R4, rpm                2  5: e = read rpm
+     5  READ    R5, rpm                2  6: f = read rpm
+     6  ADD     R6, R2, R3             1  8: t2 = c + d
+     7  SUB     R7, R4, R5             1  9: t3 = e - f
+     8  MUL     R2, R6, R7             2  10: t4 = t2 * t3
+     9  ADD     R0, R0, R1             1  7: t1 = a + b
+    10  SUB     R0, R0, R2             1  11: t5 = t1 - t4
+    11  PRINT   R0                     1  12: print t5
+    12  PRINTLN                        1  13: println
+    13  RET                            1  14: return
+  register allocation (value -> registers it was given):
+    a -> R0
+    b -> R1
+    c -> R2
+    d -> R3
+    e -> R4
+    f -> R5
+    t1 -> R0
+    t2 -> R6
+    t3 -> R7
+    t4 -> R2
+    t5 -> R0
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 1 expression tree, 1 reordered
+    tree of #11 (t5 = t1 - t4) needs 3 registers; evaluated as #8 #9 #10 #7 #11
+  peephole (machine-dependent optimization): none
+  cost: 21 before peephole, 21 after (14 -> 14 instructions)
+
+program cost: 24 before peephole, 24 after

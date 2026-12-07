@@ -1,0 +1,12 @@
+# Phase 3: syntax errors in do-while loops ("rev { … } cruise (c);").
+engine neutral ignite() {
+    rpm i = 0;
+    rev {
+        i += 1;
+    } (i < 3);                  # error 1: 'cruise' missing after the body (line 6)
+    rev {
+        i -= 1;
+    } cruise (i > 0)              # error 2: ';' missing after the condition (line 9)
+    rev honk(i); cruise (on);   # error 3: the body needs braces (line 10)
+    honk(i);
+}

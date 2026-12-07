@@ -1,0 +1,36 @@
+# Phase 6 adversarial: long copy and constant chains, self-assignments,
+# associativity (a - b - c - d), deep parentheses ((((1)))), and the same
+# expression in many forms (a + b, b + a) for CSE.
+rpm g = 7;
+
+engine rpm twice(rpm v) {
+    g = g + v;
+    exhaust v * 2;
+}
+
+engine neutral ignite() {
+    rpm a = ((((1))));
+    rpm b = a;
+    rpm c = b;
+    rpm d = c;
+    rpm e = d;
+    e = e;
+    honk(a, b, c, d, e);                       # 11111
+    rpm p = 100;
+    rpm q = 20;
+    rpm r = 3;
+    rpm s = 1;
+    honk(p - q - r - s, " ", p - (q - (r - s)));    # 76 82
+    refuel(p);
+    rpm first = p + q;
+    rpm second = q + p;
+    rpm third = (p + q) * (q + p);
+    honk(first, " ", second, " ", third);      # input 5: 25 25 625
+    rpm h = g + 1;
+    rpm t = twice(g);                        # g read before the call: 7
+    rpm h2 = g + 1;                          # g changed by the call: 15
+    honk(h, " ", t, " ", h2);                  # 8 14 15
+    p = p;
+    p = p + 0;
+    honk(p * 1, " ", 1 * p, " ", p / 1);       # 5 5 5
+}

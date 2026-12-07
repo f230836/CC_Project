@@ -1,0 +1,167 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function inspect$v: 5 -> 5 instructions
+  original TAC                                   | optimized TAC
+     1  print "  inspect("                       |    1  print "  inspect("
+     2  print who                                |    2  print who
+     3  print ") called"                         |    3  print ") called"
+     4  println                                  |    4  println
+     5  return on                                |    5  return on
+  changes:
+    (none)
+
+function ignite$: 75 -> 30 instructions
+  original TAC                                   | optimized TAC
+     1  started = on                             |    1  print "started and stalled = "
+     2  stalled = off                            |    2  print off
+     3  ifFalse started goto L1                  |    3  println
+     4  ifFalse stalled goto L1                  |    4  print "started or stalled = "
+     5  t1 = on                                  |    5  print on
+     6  goto L2                                  |    6  println
+     7  L1:                                      |    7  print "not stalled = "
+     8  t1 = off                                 |    8  print on
+     9  L2:                                      |    9  println
+    10  print "started and stalled = "           |   10  print "not (started and stalled..."
+    11  print t1                                 |   11  print on
+    12  println                                  |   12  println
+    13  if started goto L5                       |   13  print "off and inspect = "
+    14  ifFalse stalled goto L3                  |   14  print off
+    15  L5:                                      |   15  println
+    16  t2 = on                                  |   16  print "on or inspect = "
+    17  goto L4                                  |   17  print on
+    18  L3:                                      |   18  println
+    19  t2 = off                                 |   19  param "C"
+    20  L4:                                      |   20  t11 = call inspect$v, 1
+    21  print "started or stalled = "            |   21  ifFalse t11 goto L13
+    22  print t2                                 |   22  t10 = on
+    23  println                                  |   23  goto L14
+    24  t3 = not stalled                         |   24  L13:
+    25  print "not stalled = "                   |   25  t10 = off
+    26  print t3                                 |   26  L14:
+    27  println                                  |   27  print "on and inspect = "
+    28  ifFalse started goto L6                  |   28  print t10
+    29  ifFalse stalled goto L6                  |   29  println
+    30  t4 = on                                  |   30  return
+    31  goto L7
+    32  L6:
+    33  t4 = off
+    34  L7:
+    35  t5 = not t4
+    36  print "not (started and stalled..."
+    37  print t5
+    38  println
+    39  goto L8
+    40  param "A"
+    41  t7 = call inspect$v, 1
+    42  ifFalse t7 goto L8
+    43  t6 = on
+    44  goto L9
+    45  L8:
+    46  t6 = off
+    47  L9:
+    48  print "off and inspect = "
+    49  print t6
+    50  println
+    51  goto L12
+    52  param "B"
+    53  t9 = call inspect$v, 1
+    54  ifFalse t9 goto L10
+    55  L12:
+    56  t8 = on
+    57  goto L11
+    58  L10:
+    59  t8 = off
+    60  L11:
+    61  print "on or inspect = "
+    62  print t8
+    63  println
+    64  param "C"
+    65  t11 = call inspect$v, 1
+    66  ifFalse t11 goto L13
+    67  t10 = on
+    68  goto L14
+    69  L13:
+    70  t10 = off
+    71  L14:
+    72  print "on and inspect = "
+    73  print t10
+    74  println
+    75  return
+  changes:
+    [constprop] line 12: started is always on here  =>  ifFalse on goto L1
+    [constprop] line 12: stalled is always off here  =>  ifFalse off goto L1
+    [constprop] line 13: started is always on here  =>  if on goto L5
+    [constprop] line 13: stalled is always off here  =>  ifFalse off goto L3
+    [constprop] line 14: stalled is always off here  =>  t3 = not off
+    [constprop] line 15: started is always on here  =>  ifFalse on goto L6
+    [constprop] line 15: stalled is always off here  =>  ifFalse off goto L6
+    [dce] line 17: unreachable block (instructions 40-42) removed: 3 instructions
+    [dce] line 17: unreachable block (instructions 43-44) removed: 2 instructions
+    [dce] line 18: unreachable block (instructions 52-54) removed: 3 instructions
+    [dce] line 18: unreachable block (instructions 58-59) removed: 2 instructions
+    [dce] line 10: stalled = off  =>  removed (stalled is never used afterwards)
+    [dce] line 9: started = on  =>  removed (started is never used afterwards)
+    [jumps] line 17: goto L8  =>  removed (jumps to the next instruction)
+    [jumps] line 18: goto L12  =>  removed (jumps to the next instruction)
+    [jumps] line 18: goto L11  =>  removed (jumps to the next instruction)
+    [jumps] line 17: L8:  =>  removed (no jump uses this label)
+    [jumps] line 17: L9:  =>  removed (no jump uses this label)
+    [jumps] line 18: L12:  =>  removed (no jump uses this label)
+    [jumps] line 18: L11:  =>  removed (no jump uses this label)
+    [fold] line 12: ifFalse on goto L1  =>  removed (never jumps)
+    [fold] line 12: ifFalse off goto L1  =>  goto L1 (condition always off)
+    [fold] line 13: if on goto L5  =>  goto L5 (condition always on)
+    [fold] line 13: ifFalse off goto L3  =>  goto L3 (condition always off)
+    [fold] line 14: t3 = not off  =>  t3 = on
+    [fold] line 15: ifFalse on goto L6  =>  removed (never jumps)
+    [fold] line 15: ifFalse off goto L6  =>  goto L6 (condition always off)
+    [constprop] line 14: t3 is always on here  =>  print on
+    [constprop] line 17: t6 is always off here  =>  print off
+    [constprop] line 18: t8 is always on here  =>  print on
+    [dce] line 12: unreachable block (instructions 2-3) removed: 2 instructions
+    [dce] line 13: unreachable block (instructions 11-11) removed: 1 instruction
+    [dce] line 13: unreachable block (instructions 15-16) removed: 2 instructions
+    [dce] line 15: unreachable block (instructions 26-27) removed: 2 instructions
+    [dce] line 14: t3 = on  =>  removed (t3 is never used afterwards)
+    [dce] line 18: t8 = on  =>  removed (t8 is never used afterwards)
+    [dce] line 17: t6 = off  =>  removed (t6 is never used afterwards)
+    [jumps] line 12: goto L1  =>  removed (jumps to the next instruction)
+    [jumps] line 13: goto L5  =>  removed (jumps to the next instruction)
+    [jumps] line 13: goto L4  =>  removed (jumps to the next instruction)
+    [jumps] line 15: goto L6  =>  removed (jumps to the next instruction)
+    [jumps] line 12: L1:  =>  removed (no jump uses this label)
+    [jumps] line 12: L2:  =>  removed (no jump uses this label)
+    [jumps] line 13: L5:  =>  removed (no jump uses this label)
+    [jumps] line 13: L4:  =>  removed (no jump uses this label)
+    [jumps] line 15: L6:  =>  removed (no jump uses this label)
+    [jumps] line 15: L7:  =>  removed (no jump uses this label)
+    [constprop] line 12: t1 is always off here  =>  print off
+    [constprop] line 13: t2 is always on here  =>  print on
+    [constprop] line 15: t4 is always off here  =>  t5 = not off
+    [dce] line 15: t4 = off  =>  removed (t4 is never used afterwards)
+    [dce] line 13: t2 = on  =>  removed (t2 is never used afterwards)
+    [dce] line 12: t1 = off  =>  removed (t1 is never used afterwards)
+    [fold] line 15: t5 = not off  =>  t5 = on
+    [constprop] line 15: t5 is always on here  =>  print on
+    [dce] line 15: t5 = on  =>  removed (t5 is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      8                      2
+  constant propagation                 14                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                17                     26
+  loop-invariant code motion            0                      0
+  jump optimization                    17                     17
+  total                                56                     45
+instructions: 82 -> 37 (54% fewer)

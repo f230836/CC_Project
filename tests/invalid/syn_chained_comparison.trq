@@ -1,0 +1,10 @@
+# Relational and equality operators are non-associative (LANGUAGE_SPEC.md
+# §4.1): a second one of the same level in a row is a syntax error.
+# Mixing the two levels (line 8) is fine.
+engine neutral ignite() {
+    rpm a = 1, b = 2, c = 3;
+    honk(a < b < c);
+    honk(a == b != c);
+    honk(a < b == b < c);
+    honk(a <= b + c >= a);
+}

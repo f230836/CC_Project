@@ -1,0 +1,55 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-38)  entry
+       1  name = ""
+       2  tank = 0
+       3  size = 0.0
+       4  grade = '\0'
+       5  started = off
+       6  array tanks[2]
+       7  print "Name?"
+       8  println
+       9  name = read convoy
+      10  print "Tank?"
+      11  println
+      12  tank = read rpm
+      13  print "Engine size?"
+      14  println
+      15  size = read fuel
+      16  print "Grade?"
+      17  println
+      18  grade = read car
+      19  print "Started (on/off)?"
+      20  println
+      21  started = read ignition
+      22  t1 = read rpm
+      23  tanks[1] = t1
+      24  print name
+      25  print " has "
+      26  print tank
+      27  print " litres, engine "
+      28  print size
+      29  print ", grade "
+      30  print grade
+      31  print ", started: "
+      32  print started
+      33  println
+      34  t2 = tanks[1]
+      35  print "tanks[1] = "
+      36  print t2
+      37  println
+      38  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit

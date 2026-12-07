@@ -1,0 +1,4 @@
+# Phase 2: these words are not TORQUE reserved words, so every one of them
+# is scanned as an IDENT (only the 27 words of LANGUAGE_SPEC §2.4 are keywords).
+round caliber shell belt safety blank locked trigger recoil engage aim
+miss selector mode safe burst auto prime jam cycle fire load

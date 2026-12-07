@@ -1,0 +1,27 @@
+# Phase 4: conditions must be ignition; array indexing and whole-array use.
+engine neutral ignite() {
+    rpm n = 3;
+    rpm tyres[3] = {1, 2, 3};
+    steer (1) {                      # error: condition is rpm (line 5)
+        honk(n);
+    }
+    cruise (n) {                     # error: condition is rpm (line 8)
+        n -= 1;
+    }
+    rev {
+        n += 1;
+    } cruise (1.5);                  # error: condition is fuel (line 13)
+    laps (rpm i = 0; i; i += 1) {   # error: condition is rpm (line 14)
+        honk(i);
+    }
+    honk(tyres[1.5]);                # error: index must be rpm (line 17)
+    honk(n[0]);                    # error: 'n' is not an array (line 18)
+    honk(tyres);                     # error: a whole array is not a value (line 19)
+    tyres = 5;                       # error: cannot assign a whole array (line 20)
+    refuel(tyres);                     # error: cannot refuel a whole array (line 21)
+    rpm copy = tyres + 1;          # error: a whole array in an expression (line 22)
+    rpm small[0];                # error: array size must be at least 1 (line 23)
+    rpm many[2] = {1, 2, 3};     # error: too many initializers (line 24)
+    fuel cs[2] = {1, 2.5};      # ok: the rpm element is widened
+    honk(cs[0]);
+}

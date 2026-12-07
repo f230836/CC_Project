@@ -1,0 +1,141 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function sum$Rr: 4 basic blocks
+  B1  (instructions 1-2)  entry
+       1  total = 0
+       2  i = 0
+    predecessors: -
+    successors:   B2
+  B2  (instructions 3-4)
+       3  L1:
+       4  if i >= count goto L3
+    predecessors: B1, B3
+    successors:   B4, B3
+  B3  (instructions 5-9)
+       5  t1 = values[i]
+       6  total = total + t1
+       7  L2:
+       8  i = i + 1
+       9  goto L1
+    predecessors: B2
+    successors:   B2
+  B4  (instructions 10-11)
+      10  L3:
+      11  return total
+    predecessors: B2
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B4
+    B2 -->|fall| B3
+    B3 --> B2
+    B4 --> exit
+
+function refill$Rr: 4 basic blocks
+  B1  (instructions 1-1)  entry
+       1  i = 0
+    predecessors: -
+    successors:   B2
+  B2  (instructions 2-3)
+       2  L4:
+       3  if i >= count goto L6
+    predecessors: B1, B3
+    successors:   B4, B3
+  B3  (instructions 4-7)
+       4  values[i] = 30
+       5  L5:
+       6  i = i + 1
+       7  goto L4
+    predecessors: B2
+    successors:   B2
+  B4  (instructions 8-9)
+       8  L6:
+       9  return
+    predecessors: B2
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B4
+    B2 -->|fall| B3
+    B3 --> B2
+    B4 --> exit
+
+function ignite$: 4 basic blocks
+  B1  (instructions 1-15)  entry
+       1  array tyres[5]
+       2  tyres[0] = 30
+       3  tyres[1] = 15
+       4  tyres[2] = 8
+       5  array names[2]
+       6  names[0] = "Ace"
+       7  names[1] = "Viper"
+       8  t1 = tyres[0]
+       9  t2 = tyres[2]
+      10  t3 = t1 - t2
+      11  tyres[3] = t3
+      12  t4 = tyres[4]
+      13  t5 = t4 + 5
+      14  tyres[4] = t5
+      15  i = 0
+    predecessors: -
+    successors:   B2
+  B2  (instructions 16-17)
+      16  L7:
+      17  if i >= 5 goto L9
+    predecessors: B1, B3
+    successors:   B4, B3
+  B3  (instructions 18-26)
+      18  t6 = tyres[i]
+      19  print "tyres["
+      20  print i
+      21  print "] = "
+      22  print t6
+      23  println
+      24  L8:
+      25  i = i + 1
+      26  goto L7
+    predecessors: B2
+    successors:   B2
+  B4  (instructions 27-49)
+      27  L9:
+      28  param tyres
+      29  param 5
+      30  t7 = call sum$Rr, 2
+      31  print "sum = "
+      32  print t7
+      33  println
+      34  param tyres
+      35  param 5
+      36  call refill$Rr, 2
+      37  param tyres
+      38  param 5
+      39  t8 = call sum$Rr, 2
+      40  print "after refill, sum = "
+      41  print t8
+      42  println
+      43  t9 = names[0]
+      44  t10 = names[1]
+      45  print t9
+      46  print " and "
+      47  print t10
+      48  println
+      49  return
+    predecessors: B2
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B4
+    B2 -->|fall| B3
+    B3 --> B2
+    B4 --> exit

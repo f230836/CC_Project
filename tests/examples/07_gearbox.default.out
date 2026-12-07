@@ -1,0 +1,8 @@
+Expert
+Racer
+Rookie
+-1: stalled
+0: empty
+15: partial
+30: full
+   (no fall-through after this clause)

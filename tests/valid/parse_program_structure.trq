@@ -1,0 +1,28 @@
+# Program structure: globals (plain, bolted, lists, arrays) and functions
+# with every kind of parameter, in any order.
+bolted rpm TANK_SIZE = 30;
+fuel spread = -0.5, drift;
+convoy names[3] = {"Ace", "Viper"};
+ignition started;
+
+engine rpm count(rpm tyres[], rpm size) {
+    exhaust size;
+}
+
+engine fuel scale(fuel value) {
+    exhaust value * 2.0;
+}
+
+engine neutral nothing() {
+}
+
+engine car first(convoy word, car fallback, ignition use) {
+    exhaust fallback;
+}
+
+engine neutral ignite() {
+    rpm tyres[3] = {1, 2, 3};
+    honk(count(tyres, 3));
+}
+
+rpm late_global = 7;

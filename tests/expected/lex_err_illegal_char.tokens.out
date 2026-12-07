@@ -1,0 +1,14 @@
+2:1       IDENT           a
+tests/invalid/lex_err_illegal_char.trq:2:3: error[LEX]: illegal character '@'
+2:5       IDENT           b
+tests/invalid/lex_err_illegal_char.trq:2:7: error[LEX]: illegal character '$'
+2:9       IDENT           c
+tests/invalid/lex_err_illegal_char.trq:2:11: error[LEX]: illegal character '`'
+2:13      IDENT           d
+3:1       IDENT           x
+tests/invalid/lex_err_illegal_char.trq:3:3: error[LEX]: illegal character '!'
+3:5       IDENT           y
+tests/invalid/lex_err_illegal_char.trq:3:7: error[LEX]: illegal character '.'
+3:8       INT_LIT         45  = 45
+4:1       EOF
+trqc: 5 errors; stopped after lexical analysis

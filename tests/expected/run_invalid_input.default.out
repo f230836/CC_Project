@@ -1,0 +1,2 @@
+first = 41
+tests/invalid/run_invalid_input.trq:8:5: error[RUN]: invalid input for rpm: '12abc'

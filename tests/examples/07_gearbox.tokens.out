@@ -1,0 +1,164 @@
+4:1       KW_ENGINE       engine
+4:8       KW_CONVOY       convoy
+4:15      IDENT           rank
+4:19      LPAREN          (
+4:20      KW_CAR          car
+4:24      IDENT           grade
+4:29      RPAREN          )
+4:31      LBRACE          {
+5:5       KW_GEARBOX      gearbox
+5:13      LPAREN          (
+5:14      IDENT           grade
+5:19      RPAREN          )
+5:21      LBRACE          {
+6:9       KW_GEAR         gear
+6:14      CHAR_LIT        'A'  = 65
+6:17      COLON           :
+6:19      KW_EXHAUST      exhaust
+6:27      STRING_LIT      "Expert"  (length 6)
+6:35      SEMICOLON       ;
+7:9       KW_GEAR         gear
+7:14      CHAR_LIT        'B'  = 66
+7:17      COLON           :
+7:19      KW_EXHAUST      exhaust
+7:27      STRING_LIT      "Racer"  (length 5)
+7:34      SEMICOLON       ;
+8:9       KW_IDLE         idle
+8:13      COLON           :
+8:19      KW_EXHAUST      exhaust
+8:27      STRING_LIT      "Rookie"  (length 6)
+8:35      SEMICOLON       ;
+9:5       RBRACE          }
+10:1      RBRACE          }
+12:1      KW_ENGINE       engine
+12:8      KW_NEUTRAL      neutral
+12:16     KW_IGNITE       ignite
+12:22     LPAREN          (
+12:23     RPAREN          )
+12:25     LBRACE          {
+13:5      KW_HONK         honk
+13:9      LPAREN          (
+13:10     IDENT           rank
+13:14     LPAREN          (
+13:15     CHAR_LIT        'A'  = 65
+13:18     RPAREN          )
+13:19     RPAREN          )
+13:20     SEMICOLON       ;
+14:5      KW_HONK         honk
+14:9      LPAREN          (
+14:10     IDENT           rank
+14:14     LPAREN          (
+14:15     CHAR_LIT        'B'  = 66
+14:18     RPAREN          )
+14:19     RPAREN          )
+14:20     SEMICOLON       ;
+15:5      KW_HONK         honk
+15:9      LPAREN          (
+15:10     IDENT           rank
+15:14     LPAREN          (
+15:15     CHAR_LIT        'Z'  = 90
+15:18     RPAREN          )
+15:19     RPAREN          )
+15:20     SEMICOLON       ;
+17:5      KW_RPM          rpm
+17:9      IDENT           tanks
+17:14     LBRACKET        [
+17:15     INT_LIT         4  = 4
+17:16     RBRACKET        ]
+17:18     ASSIGN          =
+17:20     LBRACE          {
+17:21     MINUS           -
+17:22     INT_LIT         1  = 1
+17:23     COMMA           ,
+17:25     INT_LIT         0  = 0
+17:26     COMMA           ,
+17:28     INT_LIT         15  = 15
+17:30     COMMA           ,
+17:32     INT_LIT         30  = 30
+17:34     RBRACE          }
+17:35     SEMICOLON       ;
+18:5      KW_LAPS         laps
+18:10     LPAREN          (
+18:11     KW_RPM          rpm
+18:15     IDENT           i
+18:17     ASSIGN          =
+18:19     INT_LIT         0  = 0
+18:20     SEMICOLON       ;
+18:22     IDENT           i
+18:24     LT              <
+18:26     INT_LIT         4  = 4
+18:27     SEMICOLON       ;
+18:29     IDENT           i
+18:31     PLUS_ASSIGN     +=
+18:34     INT_LIT         1  = 1
+18:35     RPAREN          )
+18:37     LBRACE          {
+19:9      KW_GEARBOX      gearbox
+19:17     LPAREN          (
+19:18     IDENT           tanks
+19:23     LBRACKET        [
+19:24     IDENT           i
+19:25     RBRACKET        ]
+19:26     RPAREN          )
+19:28     LBRACE          {
+20:13     KW_GEAR         gear
+20:18     MINUS           -
+20:19     INT_LIT         1  = 1
+20:20     COLON           :
+20:22     KW_HONK         honk
+20:26     LPAREN          (
+20:27     IDENT           tanks
+20:32     LBRACKET        [
+20:33     IDENT           i
+20:34     RBRACKET        ]
+20:35     COMMA           ,
+20:37     STRING_LIT      ": stalled"  (length 9)
+20:48     RPAREN          )
+20:49     SEMICOLON       ;
+21:13     KW_GEAR         gear
+21:18     INT_LIT         0  = 0
+21:19     COLON           :
+21:22     KW_HONK         honk
+21:26     LPAREN          (
+21:27     IDENT           tanks
+21:32     LBRACKET        [
+21:33     IDENT           i
+21:34     RBRACKET        ]
+21:35     COMMA           ,
+21:37     STRING_LIT      ": empty"  (length 7)
+21:46     RPAREN          )
+21:47     SEMICOLON       ;
+22:13     KW_GEAR         gear
+22:18     INT_LIT         30  = 30
+22:20     COLON           :
+22:22     KW_HONK         honk
+22:26     LPAREN          (
+22:27     IDENT           tanks
+22:32     LBRACKET        [
+22:33     IDENT           i
+22:34     RBRACKET        ]
+22:35     COMMA           ,
+22:37     STRING_LIT      ": full"  (length 6)
+22:45     RPAREN          )
+22:46     SEMICOLON       ;
+23:22     KW_HONK         honk
+23:26     LPAREN          (
+23:27     STRING_LIT      "   (no fall-through after this clause)"  (length 38)
+23:67     RPAREN          )
+23:68     SEMICOLON       ;
+24:13     KW_IDLE         idle
+24:17     COLON           :
+24:22     KW_HONK         honk
+24:26     LPAREN          (
+24:27     IDENT           tanks
+24:32     LBRACKET        [
+24:33     IDENT           i
+24:34     RBRACKET        ]
+24:35     COMMA           ,
+24:37     STRING_LIT      ": partial"  (length 9)
+24:48     RPAREN          )
+24:49     SEMICOLON       ;
+25:9      RBRACE          }
+26:5      RBRACE          }
+27:1      RBRACE          }
+38:1      EOF

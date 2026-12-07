@@ -1,0 +1,29 @@
+# Phase 4: gearbox types and labels; brake/bypass outside loops.
+engine neutral ignite() {
+    fuel c = 1.5;
+    rpm r = 2;
+    car s = 'a';
+    gearbox (c) {                 # error: the gearbox value is fuel (line 6)
+        gear 1: honk(1);
+    }
+    gearbox (r) {
+        gear 1: honk(1);
+        gear 'a': honk(2);         # error: car label, rpm gearbox (line 11)
+        gear 1: honk(3);           # error: duplicate label (line 12)
+        gear -1: honk(4);          # ok: negative labels are allowed
+        idle: brake;                 # error: a gearbox is not a loop (line 14)
+    }
+    gearbox (s) {
+        gear 7: honk(5);           # error: rpm label, car gearbox (line 17)
+        gear 'a': honk(6);
+        gear 'a': honk(7);         # error: duplicate label (line 19)
+    }
+    brake;                           # error: brake outside a loop (line 21)
+    bypass;                         # error: bypass outside a loop (line 22)
+    cruise (r > 0) {
+        gearbox (r) {
+            gear 1: brake;           # ok: brake acts on the enclosing loop
+            idle: bypass;
+        }
+    }
+}

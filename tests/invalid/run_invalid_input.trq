@@ -1,0 +1,10 @@
+# Phase 7 run-time error: invalid input for refuel (§7.10): "12abc" is not a
+# rpm (the value must end at whitespace).
+engine neutral ignite() {
+    rpm first;
+    rpm second;
+    refuel(first);
+    honk("first = ", first);
+    refuel(second);
+    honk("never printed");
+}

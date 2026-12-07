@@ -1,0 +1,3 @@
+# illegal characters are reported and skipped
+a @ b $ c ` d
+x ! y .45

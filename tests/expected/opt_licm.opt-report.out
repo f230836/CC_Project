@@ -1,0 +1,52 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 20 -> 17 instructions
+  original TAC                                   | optimized TAC
+     1  limit = 0                                |    1  limit = read rpm
+     2  scale = 0                                |    2  scale = read rpm
+     3  limit = read rpm                         |    3  total = 0
+     4  scale = read rpm                         |    4  i = 0
+     5  total = 0                                |    5  t1 = limit * limit
+     6  i = 0                                    |    6  t2 = scale + 1
+     7  L1:                                      |    7  L1:
+     8  if i >= limit goto L3                    |    8  if i >= limit goto L3
+     9  t1 = limit * limit                       |    9  t3 = i * t2
+    10  t2 = scale + 1                           |   10  t4 = t1 + t3
+    11  t3 = i * t2                              |   11  total = total + t4
+    12  t4 = t1 + t3                             |   12  i = i + 1
+    13  total = total + t4                       |   13  goto L1
+    14  L2:                                      |   14  L3:
+    15  i = i + 1                                |   15  print total
+    16  goto L1                                  |   16  println
+    17  L3:                                      |   17  return
+    18  print total
+    19  println
+    20  return
+  changes:
+    [dce] line 6: scale = 0  =>  removed (scale is never used afterwards)
+    [dce] line 5: limit = 0  =>  removed (limit is never used afterwards)
+    [licm] line 11: t1 = limit * limit  =>  moved out of the loop at L1: into preheader L4
+    [licm] line 11: t2 = scale + 1  =>  moved out of the loop at L1: into preheader L4
+    [jumps] line 10: L4:  =>  removed (no jump uses this label)
+    [jumps] line 10: L2:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 2                      2
+  loop-invariant code motion            2                     -1
+  jump optimization                     2                      2
+  total                                 6                      3
+instructions: 22 -> 19 (13% fewer)

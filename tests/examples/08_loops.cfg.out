@@ -1,0 +1,157 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 20 basic blocks
+  B1  (instructions 1-1)  entry
+       1  i = 1
+    predecessors: -
+    successors:   B2
+  B2  (instructions 2-3)
+       2  L1:
+       3  if i > 3 goto L3
+    predecessors: B1, B3
+    successors:   B4, B3
+  B3  (instructions 4-9)
+       4  print "lap "
+       5  print i
+       6  println
+       7  L2:
+       8  i = i + 1
+       9  goto L1
+    predecessors: B2
+    successors:   B2
+  B4  (instructions 10-11)
+      10  L3:
+      11  tank = 3
+    predecessors: B2
+    successors:   B5
+  B5  (instructions 12-13)
+      12  L4:
+      13  if tank <= 0 goto L5
+    predecessors: B4, B6
+    successors:   B7, B6
+  B6  (instructions 14-18)
+      14  print "cruise: tank "
+      15  print tank
+      16  println
+      17  tank = tank - 1
+      18  goto L4
+    predecessors: B5
+    successors:   B5
+  B7  (instructions 19-19)
+      19  L5:
+    predecessors: B5
+    successors:   B8
+  B8  (instructions 20-21)
+      20  L6:
+      21  if tank <= 0 goto L7
+    predecessors: B7, B9
+    successors:   B10, B9
+  B9  (instructions 22-24)
+      22  print "never printed"
+      23  println
+      24  goto L6
+    predecessors: B8
+    successors:   B8
+  B10  (instructions 25-26)
+      25  L7:
+      26  lap_count = 0
+    predecessors: B8
+    successors:   B11
+  B11  (instructions 27-33)
+      27  L8:
+      28  lap_count = lap_count + 1
+      29  print "rev: lap "
+      30  print lap_count
+      31  println
+      32  L9:
+      33  if lap_count < 2 goto L8
+    predecessors: B10, B11
+    successors:   B11, B12
+  B12  (instructions 34-40)
+      34  L10:
+      35  L11:
+      36  print "rev runs once even thoug..."
+      37  println
+      38  L12:
+      39  L13:
+      40  n = 1
+    predecessors: B11
+    successors:   B13
+  B13  (instructions 41-42)
+      41  L14:
+      42  if n > 10 goto L16
+    predecessors: B12, B19
+    successors:   B20, B14
+  B14  (instructions 43-44)
+      43  t1 = n % 2
+      44  if t1 != 0 goto L17
+    predecessors: B13
+    successors:   B16, B15
+  B15  (instructions 45-45)
+      45  goto L15
+    predecessors: B14
+    successors:   B19
+  B16  (instructions 46-47)
+      46  L17:
+      47  if n <= 5 goto L18
+    predecessors: B14
+    successors:   B18, B17
+  B17  (instructions 48-48)
+      48  goto L16
+    predecessors: B16
+    successors:   B20
+  B18  (instructions 49-52)
+      49  L18:
+      50  print "odd "
+      51  print n
+      52  println
+    predecessors: B16
+    successors:   B19
+  B19  (instructions 53-55)
+      53  L15:
+      54  n = n + 1
+      55  goto L14
+    predecessors: B15, B18
+    successors:   B13
+  B20  (instructions 56-57)
+      56  L16:
+      57  return
+    predecessors: B13, B17
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B4
+    B2 -->|fall| B3
+    B3 --> B2
+    B4 --> B5
+    B5 -->|jump| B7
+    B5 -->|fall| B6
+    B6 --> B5
+    B7 --> B8
+    B8 -->|jump| B10
+    B8 -->|fall| B9
+    B9 --> B8
+    B10 --> B11
+    B11 -->|jump| B11
+    B11 -->|fall| B12
+    B12 --> B13
+    B13 -->|jump| B20
+    B13 -->|fall| B14
+    B14 -->|jump| B16
+    B14 -->|fall| B15
+    B15 --> B19
+    B16 -->|jump| B18
+    B16 -->|fall| B17
+    B17 --> B20
+    B18 --> B19
+    B19 --> B13
+    B20 --> exit

@@ -1,0 +1,95 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function ignite$  (0 params, 6 frame slots: 4 for variables + 2 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  ANEW    [fp+0], 5 x rpm        3  1: array tyres[5]
+     1  LD      R0, [fp+0]             2  2: tyres[0] = 30
+     2  LDC     R1, 0                  2  
+     3  LDC     R2, 30                 2  
+     4  AST     R0[R1], R2             2  
+     5  LDC     R3, 1                  2  3: tyres[1] = 15
+     6  LDC     R4, 15                 2  
+     7  AST     R0[R3], R4             2  
+     8  LDC     R5, 2                  2  4: tyres[2] = 8
+     9  LDC     R6, 8                  2  
+    10  AST     R0[R5], R6             2  
+    11  LDC     R7, 3                  2  5: tyres[3] = 20
+    12  LDC     R1, 20                 2  
+    13  AST     R0[R7], R1             2  
+    14  LDC     R1, 4                  2  6: tyres[4] = 10
+    15  LDC     R2, 10                 2  
+    16  AST     R0[R1], R2             2  
+    17  LDC     R0, 0                  2  7: total = 0
+    18  ST      [fp+1], R0             2  8: i = 0
+    19  ST      [fp+2], R0             2  
+  L1:
+    20  LD      R0, [fp+2]             2  10: if i >= 5 goto L3
+    21  LDC     R1, 5                  2  
+    22  BGE     R0, R1, 38             2  
+    23  LD      R0, [fp+0]             2  11: t1 = tyres[i]
+    24  LD      R1, [fp+2]             2  
+    25  ALD     R2, R0[R1]             2  
+    26  LDC     R3, 8                  2  12: if t1 == 8 goto L2
+    27  BEQ     R2, R3, 34             2  
+    28  LD      R0, [fp+0]             2  13: t2 = tyres[i]
+    29  LD      R1, [fp+2]             2  
+    30  ALD     R2, R0[R1]             2  
+    31  LD      R3, [fp+1]             2  14: total = total + t2
+    32  ADD     R4, R3, R2             1  
+    33  ST      [fp+1], R4             2  
+  L2:
+    34  LD      R0, [fp+2]             2  16: i = i + 1
+    35  ADDI    R1, R0, #1             2  
+    36  ST      [fp+2], R1             2  17: goto L1
+    37  JMP     20                     2  
+  L3:
+    38  LDC     R0, "Total pressure: "   2  19: print "Total pressure: "
+    39  PRINT   R0                     1  
+    40  LD      R1, [fp+1]             2  20: print total
+    41  PRINT   R1                     1  
+    42  PRINTLN                        1  21: println
+    43  LDC     R2, 3                  2  22: left = 3
+    44  ST      [fp+3], R2             2  
+  L5:
+    45  LD      R0, [fp+3]             2  24: if left <= 0 goto L6
+    46  LDC     R1, 0                  2  
+    47  BLE     R0, R1, 56             2  
+    48  LDC     R0, "Laps left: "      2  25: print "Laps left: "
+    49  PRINT   R0                     1  
+    50  LD      R1, [fp+3]             2  26: print left
+    51  PRINT   R1                     1  
+    52  PRINTLN                        1  27: println
+    53  SUBI    R2, R1, #1             2  28: left = left - 1
+    54  ST      [fp+3], R2             2  29: goto L5
+    55  JMP     45                     2  
+  L6:
+    56  LDC     R0, "Revved at least once"   2  31: print "Revved at least once"
+    57  PRINT   R0                     1  
+    58  PRINTLN                        1  32: println
+    59  RET                            1  33: return
+  register allocation (value -> registers it was given):
+    tyres -> R0
+    total -> R0, R1, R3, R4
+    i -> R0, R1
+    left -> R0, R1, R2
+    t1 -> R2
+    t2 -> R2
+  loads 29, stores 6, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 111 before peephole, 111 after (60 -> 60 instructions)
+
+program cost: 114 before peephole, 114 after

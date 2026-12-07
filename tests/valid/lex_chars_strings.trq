@@ -1,0 +1,3 @@
+# char literals with every escape, string literals with every escape
+'A' 'z' '0' ' ' '#' '"' '\n' '\t' '\\' '\'' '\0'
+"" "Honk!" "a\tb\n" "quote: \" backslash: \\" "it's # not a comment"

@@ -1,0 +1,42 @@
+# Mandatory construct: ARITHMETIC — + - * / %
+# Also shows: precedence, left associativity, integer division rules,
+# mixed rpm/fuel arithmetic, casts, and convoy concatenation.
+engine neutral ignite() {
+    rpm a = 17;
+    rpm b = 5;
+    fuel x = 7.5;
+
+    honk("a + b = ", a + b);
+    honk("a - b = ", a - b);
+    honk("a * b = ", a * b);
+    honk("a / b = ", a / b);                # integer division truncates
+    honk("a % b = ", a % b);
+    honk("-a / b = ", -a / b);              # truncates toward zero
+    honk("-a % b = ", -a % b);              # sign of the left operand
+    honk("x / 2 = ", x / 2);                # 2 is widened to fuel
+    honk("a + x = ", a + x);
+    honk("2 + 3 * 4 = ", 2 + 3 * 4);        # * binds tighter than +
+    honk("(2 + 3) * 4 = ", (2 + 3) * 4);
+    honk("10 - 4 - 3 = ", 10 - 4 - 3);      # left-associative: (10-4)-3
+    honk("rpm(x) = ", rpm(x));          # explicit cast, truncates
+    honk("fuel(a) = ", fuel(a));
+    convoy gear_name = "Full " + "throttle";      # + on convoys concatenates
+    honk(gear_name);
+}
+
+# Expected output:
+# a + b = 22
+# a - b = 12
+# a * b = 85
+# a / b = 3
+# a % b = 2
+# -a / b = -3
+# -a % b = -2
+# x / 2 = 3.75
+# a + x = 24.5
+# 2 + 3 * 4 = 14
+# (2 + 3) * 4 = 20
+# 10 - 4 - 3 = 3
+# rpm(x) = 7
+# fuel(a) = 17.0
+# Full throttle

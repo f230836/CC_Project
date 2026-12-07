@@ -1,0 +1,11 @@
+tests/invalid/sem_names.trq:3:5: error[SEM]: 'g' is already declared in this scope (at 2:5)
+tests/invalid/sem_names.trq:6:9: error[SEM]: 'v' is already declared in this scope (at 5:22)
+tests/invalid/sem_names.trq:10:26: error[SEM]: 'twice' is already the name of a function
+tests/invalid/sem_names.trq:16:9: error[SEM]: 'a' is already declared in this scope (at 15:9)
+tests/invalid/sem_names.trq:21:10: error[SEM]: 'missing' is not declared
+tests/invalid/sem_names.trq:22:13: error[SEM]: 'x' is not declared
+tests/invalid/sem_names.trq:23:9: error[SEM]: 'twice' is already the name of a function
+tests/invalid/sem_names.trq:24:10: error[SEM]: 'twice' is a function, not a variable
+tests/invalid/sem_names.trq:25:10: error[SEM]: 'a' is a variable, not a function
+tests/invalid/sem_names.trq:26:10: error[SEM]: function 'nothing' is not declared
+trqc: 10 errors; stopped after semantic analysis

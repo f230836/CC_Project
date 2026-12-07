@@ -1,0 +1,61 @@
+<program> ::= <top_list>    [next 'engine' 3:1]
+  <top_list> ::= <top_item> <top_list>    [next 'engine' 3:1]
+    <top_item> ::= <func_def>    [next 'engine' 3:1]
+      <func_def> ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>    [next 'engine' 3:1]
+        match KW_ENGINE 'engine' 3:1
+        <ret_type> ::= "neutral"    [next 'neutral' 3:8]
+        match KW_NEUTRAL 'neutral' 3:8
+        <func_name> ::= "ignite"    [next 'ignite' 3:16]
+        match KW_IGNITE 'ignite' 3:16
+        match LPAREN '(' 3:22
+        <params> ::= ε    [next ')' 3:23]
+        match RPAREN ')' 3:23
+        <block> ::= "{" <stmt_list> "}"    [next '{' 3:25]
+          match LBRACE '{' 3:25
+          <stmt_list> ::= <stmt> <stmt_list>    [next 'rpm' 4:5]
+            <stmt> ::= <var_decl>    [next 'rpm' 4:5]
+              <var_decl> ::= <type> <declarator_list> ";"    [next 'rpm' 4:5]
+                <type> ::= "rpm"    [next 'rpm' 4:5]
+                match KW_RPM 'rpm' 4:5
+                <declarator_list> ::= <declarator> <decl_tail>    [next 'x' 4:9]
+                  <declarator> ::= IDENT <decl_suffix>    [next 'x' 4:9]
+                    match IDENT 'x' 4:9
+                    <decl_suffix> ::= "=" <expr>    [next '=' 4:11]
+                      match ASSIGN '=' 4:11
+                      <expr> ::= <or_expr>   (precedence climbing)    [next '(' 4:13]
+                        climb: operand, then operators of level >= 1    [next '(' 4:13]
+                          <unary_expr> ::= <primary>    [next '(' 4:13]
+                            <primary> ::= "(" <expr> ")"    [next '(' 4:13]
+                              match LPAREN '(' 4:13
+                              <expr> ::= <or_expr>   (precedence climbing)    [next '1' 4:14]
+                                climb: operand, then operators of level >= 1    [next '1' 4:14]
+                                  <unary_expr> ::= <primary>    [next '1' 4:14]
+                                    <primary> ::= <literal>    [next '1' 4:14]
+                                      <literal> ::= INT_LIT    [next '1' 4:14]
+                                      match INT_LIT '1' 4:14
+                                  match PLUS '+' 4:16
+                                  operator '+' (level 5, left-associative): its right operand needs level >= 6
+                                  climb: operand, then operators of level >= 6    [next ';' 4:18]
+                                    <unary_expr> ::= <primary>    [next ';' 4:18]
+tests/invalid/syn_trace_recovery.trq:4:18: error[SYN]: expected an expression, found ';'
+          recovery: skipped 1 token, resuming at 'honk' 5:5
+          <stmt_list> ::= <stmt> <stmt_list>    [next 'honk' 5:5]
+            <stmt> ::= <output_stmt>    [next 'honk' 5:5]
+              <output_stmt> ::= "honk" "(" <expr_list> ")" ";"    [next 'honk' 5:5]
+                match KW_HONK 'honk' 5:5
+                match LPAREN '(' 5:9
+                <expr_list> ::= <expr> <expr_tail>    [next 'x' 5:10]
+                  <expr> ::= <or_expr>   (precedence climbing)    [next 'x' 5:10]
+                    climb: operand, then operators of level >= 1    [next 'x' 5:10]
+                      <unary_expr> ::= <primary>    [next 'x' 5:10]
+                        <primary> ::= IDENT <ident_suffix>    [next 'x' 5:10]
+                          match IDENT 'x' 5:10
+                          <ident_suffix> ::= ε    [next ')' 5:11]
+                  <expr_tail> ::= ε    [next ')' 5:11]
+                match RPAREN ')' 5:11
+                match SEMICOLON ';' 5:12
+          <stmt_list> ::= ε    [next '}' 6:1]
+          match RBRACE '}' 6:1
+  <top_list> ::= ε    [next end of file 7:1]
+syntax analysis finished with errors
+trqc: 1 error; stopped after syntax analysis

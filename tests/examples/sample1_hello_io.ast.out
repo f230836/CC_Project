@@ -1,0 +1,12 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @3:16
+    body: Block @3:25
+      VarDecl convoy @4:5
+        Declarator name [local 0] @4:12
+      Honk @5:5
+        arg: StringLit "Enter your name:" : convoy @5:10
+      Refuel @6:5
+        target: VarRef name : convoy [local 0] @6:12
+      Honk @7:5
+        arg: StringLit "Welcome to the track, " : convoy @7:10
+        arg: VarRef name : convoy [local 0] @7:36

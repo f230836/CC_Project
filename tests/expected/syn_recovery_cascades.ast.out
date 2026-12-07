@@ -1,0 +1,5 @@
+tests/invalid/syn_recovery_cascades.trq:4:13: error[SYN]: expected an expression, found '{'
+tests/invalid/syn_recovery_cascades.trq:5:13: error[SYN]: expected an expression, found 'convoy'
+tests/invalid/syn_recovery_cascades.trq:6:9: error[SYN]: expected an expression, found 'ignition'
+tests/invalid/syn_recovery_cascades.trq:7:5: error[SYN]: expected a statement, found '{'
+trqc: 4 errors; stopped after syntax analysis

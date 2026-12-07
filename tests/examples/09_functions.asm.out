@@ -1,0 +1,180 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function ignite$  (0 params, 4 frame slots: 0 for variables + 4 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 5                  2  1: param 5
+     1  ARG     R0                     1  
+     2  CALL    R0, factorial$r, 1     2  2: t1 = call factorial$r, 1
+     3  LDC     R1, "5! = "            2  3: print "5! = "
+     4  PRINT   R1                     1  
+     5  PRINT   R0                     1  4: print t1
+     6  PRINTLN                        1  5: println
+     7  LDC     R2, 2                  2  6: param 2
+     8  ARG     R2                     1  
+     9  LDC     R3, 10                 2  7: param 10
+    10  ARG     R3                     1  
+    11  CALL    R0, power$rr, 2        2  8: t2 = call power$rr, 2
+    12  LDC     R1, "power(2, 10) = "   2  9: print "power(2, 10) = "
+    13  PRINT   R1                     1  
+    14  PRINT   R0                     1  10: print t2
+    15  PRINTLN                        1  11: println
+    16  LDC     R2, 7                  2  12: param 7
+    17  ARG     R2                     1  
+    18  LDC     R3, 8                  2  13: param 8
+    19  ARG     R3                     1  
+    20  CALL    R0, average$rr, 2      2  14: t3 = call average$rr, 2
+    21  LDC     R1, "average(7, 8) = "   2  15: print "average(7, 8) = "
+    22  PRINT   R1                     1  
+    23  PRINT   R0                     1  16: print t3
+    24  PRINTLN                        1  17: println
+    25  LDC     R2, 5.56               2  18: param 5.56
+    26  ARG     R2                     1  
+    27  LDC     R3, 7.62               2  19: param 7.62
+    28  ARG     R3                     1  
+    29  CALL    R0, average$ff, 2      2  20: t4 = call average$ff, 2
+    30  LDC     R1, "average(5.56, 7.62) = "   2  21: print "average(5.56, 7.62) = "
+    31  PRINT   R1                     1  
+    32  PRINT   R0                     1  22: print t4
+    33  PRINTLN                        1  23: println
+    34  LDC     R2, "Viper"            2  24: param "Viper"
+    35  ARG     R2                     1  
+    36  CALL    greet$v, 1             2  25: call greet$v, 1
+    37  RET                            1  26: return
+  register allocation (value -> registers it was given):
+    t1 -> R0
+    t2 -> R0
+    t3 -> R0
+    t4 -> R0
+  loads 12, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 55 before peephole, 55 after (38 -> 38 instructions)
+
+function factorial$r  (1 param, 4 frame slots: 1 for variables + 3 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: if n > 1 goto L1
+     1  LDC     R1, 1                  2  
+     2  BGT     R0, R1, 5              2  
+     3  LDC     R0, 1                  2  2: return 1
+     4  RET     R0                     1  
+  L1:
+     5  LD      R0, [fp+0]             2  4: t1 = n - 1
+     6  SUBI    R1, R0, #1             2  
+     7  ARG     R1                     1  5: param t1
+     8  CALL    R0, factorial$r, 1     2  6: t2 = call factorial$r, 1
+     9  LD      R1, [fp+0]             2  7: t3 = n * t2
+    10  MUL     R2, R1, R0             2  
+    11  RET     R2                     1  8: return t3
+  register allocation (value -> registers it was given):
+    n -> R0, R1
+    t1 -> R1
+    t2 -> R0
+    t3 -> R2
+  loads 5, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 21 before peephole, 21 after (12 -> 12 instructions)
+
+function power$rr  (2 params, 4 frame slots: 4 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 1                  2  1: result = 1
+     1  LDC     R1, 0                  2  2: i = 0
+     2  ST      [fp+2], R0             2  
+     3  ST      [fp+3], R1             2  
+  L2:
+     4  LD      R0, [fp+3]             2  4: if i >= times goto L4
+     5  LD      R1, [fp+1]             2  
+     6  BGE     R0, R1, 15             2  
+     7  LD      R0, [fp+2]             2  5: result = result * base
+     8  LD      R1, [fp+0]             2  
+     9  MUL     R2, R0, R1             2  
+    10  LD      R0, [fp+3]             2  6: i = i + 1
+    11  ADDI    R3, R0, #1             2  
+    12  ST      [fp+2], R2             2  7: goto L2
+    13  ST      [fp+3], R3             2  
+    14  JMP     4                      2  
+  L4:
+    15  LD      R0, [fp+2]             2  9: return result
+    16  RET     R0                     1  
+  register allocation (value -> registers it was given):
+    result -> R0, R2
+    i -> R0, R1, R3
+    times -> R1
+    base -> R1
+  loads 8, stores 4, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 33 before peephole, 33 after (17 -> 17 instructions)
+
+function average$rr  (2 params, 5 frame slots: 2 for variables + 3 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: t1 = a + b
+     1  LD      R1, [fp+1]             2  
+     2  ADD     R2, R0, R1             1  
+     3  ITOF    R3, R2                 1  2: t2 = i2f t1
+     4  LDC     R4, 2.0                2  3: t3 = t2 / 2.0
+     5  FDIV    R5, R3, R4             4  
+     6  RET     R5                     1  4: return t3
+  register allocation (value -> registers it was given):
+    a -> R0
+    b -> R1
+    t1 -> R2
+    t2 -> R3
+    t3 -> R5
+  loads 3, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 1 expression tree, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 13 before peephole, 13 after (7 -> 7 instructions)
+
+function average$ff  (2 params, 4 frame slots: 2 for variables + 2 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: t1 = a + b
+     1  LD      R1, [fp+1]             2  
+     2  FADD    R2, R0, R1             1  
+     3  LDC     R3, 2.0                2  2: t2 = t1 / 2.0
+     4  FDIV    R4, R2, R3             4  
+     5  RET     R4                     1  3: return t2
+  register allocation (value -> registers it was given):
+    a -> R0
+    b -> R1
+    t1 -> R2
+    t2 -> R4
+  loads 3, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 12 before peephole, 12 after (6 -> 6 instructions)
+
+function greet$v  (1 param, 1 frame slot: 1 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "Welcome, "        2  1: print "Welcome, "
+     1  PRINT   R0                     1  
+     2  LD      R1, [fp+0]             2  2: print name
+     3  PRINT   R1                     1  
+     4  PRINTLN                        1  3: println
+     5  RET                            1  4: return
+  register allocation (value -> registers it was given):
+    name -> R1
+  loads 2, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 8 before peephole, 8 after (6 -> 6 instructions)
+
+program cost: 145 before peephole, 145 after

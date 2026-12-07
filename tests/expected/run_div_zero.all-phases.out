@@ -1,0 +1,356 @@
+TORQUE compiler: all 7 phases of tests/invalid/run_div_zero.trq
+
+========================================================================
+PHASE 1: language and grammar: the TORQUE source program
+========================================================================
+(language: docs/LANGUAGE_SPEC.md, grammar: docs/grammar.bnf)
+
+   1 | # Phase 7 run-time error: rpm division by zero (LANGUAGE_SPEC \xC2\xA74.3, \xC2\xA710).
+   2 | # Output printed before the error stays; the error has the position of '/'.
+   3 | engine rpm divide(rpm a, rpm b) {
+   4 |     exhaust a / b;
+   5 | }
+   6 | 
+   7 | engine neutral ignite() {
+   8 |     honk("before");
+   9 |     honk(divide(10, 0));
+  10 |     honk("never printed");
+  11 | }
+
+========================================================================
+PHASE 2: lexical analysis: the token stream
+(on its own: trqc <file> --tokens)
+========================================================================
+3:1       KW_ENGINE       engine
+3:8       KW_RPM          rpm
+3:12      IDENT           divide
+3:18      LPAREN          (
+3:19      KW_RPM          rpm
+3:23      IDENT           a
+3:24      COMMA           ,
+3:26      KW_RPM          rpm
+3:30      IDENT           b
+3:31      RPAREN          )
+3:33      LBRACE          {
+4:5       KW_EXHAUST      exhaust
+4:13      IDENT           a
+4:15      SLASH           /
+4:17      IDENT           b
+4:18      SEMICOLON       ;
+5:1       RBRACE          }
+7:1       KW_ENGINE       engine
+7:8       KW_NEUTRAL      neutral
+7:16      KW_IGNITE       ignite
+7:22      LPAREN          (
+7:23      RPAREN          )
+7:25      LBRACE          {
+8:5       KW_HONK         honk
+8:9       LPAREN          (
+8:10      STRING_LIT      "before"  (length 6)
+8:18      RPAREN          )
+8:19      SEMICOLON       ;
+9:5       KW_HONK         honk
+9:9       LPAREN          (
+9:10      IDENT           divide
+9:16      LPAREN          (
+9:17      INT_LIT         10  = 10
+9:19      COMMA           ,
+9:21      INT_LIT         0  = 0
+9:22      RPAREN          )
+9:23      RPAREN          )
+9:24      SEMICOLON       ;
+10:5      KW_HONK         honk
+10:9      LPAREN          (
+10:10     STRING_LIT      "never printed"  (length 13)
+10:25     RPAREN          )
+10:26     SEMICOLON       ;
+11:1      RBRACE          }
+12:1      EOF
+
+========================================================================
+PHASE 3: syntax analysis: the syntax tree built by the parser
+(on its own: trqc <file> --parse-trace, --ast)
+========================================================================
+Program @1:1
+  FuncDef divide -> rpm @3:12
+    param: Param rpm a @3:23
+    param: Param rpm b @3:30
+    body: Block @3:33
+      Return @4:5
+        value: Binary / @4:15
+          left: VarRef a @4:13
+          right: VarRef b @4:17
+  FuncDef ignite -> neutral @7:16
+    body: Block @7:25
+      Honk @8:5
+        arg: StringLit "before" @8:10
+      Honk @9:5
+        arg: Call divide @9:10
+          arg: IntLit 10 @9:17
+          arg: IntLit 0 @9:21
+      Honk @10:5
+        arg: StringLit "never printed" @10:10
+
+========================================================================
+PHASE 4: semantic analysis: symbol table and expression DAGs
+(on its own: trqc <file> --symbols, --dag, --ast)
+========================================================================
+Symbol table (3 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  divide           function      (rpm, rpm) -> rpm                divide$rr      3:12  (frame size 2)
+  ignite           function      () -> neutral                    ignite$        7:16  (frame size 0)
+
+scope 1: function divide(rpm, rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         rpm                              frame 0        3:23
+  b                param         rpm                              frame 1        3:30
+
+scope 2: function ignite()  (level 1, inside scope 0)
+  (no symbols)
+
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function divide @3:12
+  exhaust @4:5
+    n1   a
+    n2   b
+    n3   /            n1, n2
+    root: exhaust n3
+    3 tree nodes -> 3 DAG nodes
+
+function ignite @7:16
+  honk @8:5
+    n1   "before"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @9:5
+    n1   10
+    n2   0
+    n3   call divide  n1, n2
+    root: honk n3
+    3 tree nodes -> 3 DAG nodes
+  honk @10:5
+    n1   "never printed"
+    root: honk n1
+    1 tree node -> 1 DAG node
+
+========================================================================
+PHASE 5: intermediate code: three-address code (quadruples)
+(on its own: trqc <file> --tac)
+========================================================================
+Three-address code (quadruples: op, arg1, arg2, result)
+
+function $start  (sets the globals, then calls ignite)
+     1  call ignite$, 0                    (call, ignite$, 0, -)
+     2  return                             (return, -, -, -)
+
+function divide$rr  (2 params, 2 frame slots, 1 temporary)
+     1  t1 = a / b                         (/, a, b, t1)
+     2  return t1                          (return, t1, -, -)
+
+function ignite$  (0 params, 0 frame slots, 1 temporary)
+     1  print "before"                     (print, "before", -, -)
+     2  println                            (println, -, -, -)
+     3  param 10                           (param, 10, -, -)
+     4  param 0                            (param, 0, -, -)
+     5  t1 = call divide$rr, 2             (call, divide$rr, 2, t1)
+     6  print t1                           (print, t1, -, -)
+     7  println                            (println, -, -, -)
+     8  print "never printed"              (print, "never printed", -, -)
+     9  println                            (println, -, -, -)
+    10  return                             (return, -, -, -)
+
+========================================================================
+PHASE 6: optimization: basic blocks, CFG, original vs optimized TAC
+(on its own: trqc <file> --cfg, --opt-tac, --opt-report)
+========================================================================
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function divide$rr: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  t1 = a / b
+       2  return t1
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-10)  entry
+       1  print "before"
+       2  println
+       3  param 10
+       4  param 0
+       5  t1 = call divide$rr, 2
+       6  print t1
+       7  println
+       8  print "never printed"
+       9  println
+      10  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function divide$rr
+  B1 (TAC 1-2)
+    n1   a0
+    n2   b0
+    n3   / n1 n2                  <- t1
+    effects, in order:
+      return n3
+    2 instructions -> 1 operator node (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-10)
+    n1   "before"
+    n2   10
+    n3   0
+    n4   call divide$rr           <- t1
+    n5   "never printed"
+    effects, in order:
+      print n1
+      println
+      param n2
+      param n3
+      n4 = call divide$rr
+      print n4
+      println
+      print n5
+      println
+      return
+    10 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function divide$rr: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a / b                               |    1  t1 = a / b
+     2  return t1                                |    2  return t1
+  changes:
+    (none)
+
+function ignite$: 10 -> 10 instructions
+  original TAC                                   | optimized TAC
+     1  print "before"                           |    1  print "before"
+     2  println                                  |    2  println
+     3  param 10                                 |    3  param 10
+     4  param 0                                  |    4  param 0
+     5  t1 = call divide$rr, 2                   |    5  t1 = call divide$rr, 2
+     6  print t1                                 |    6  print t1
+     7  println                                  |    7  println
+     8  print "never printed"                    |    8  print "never printed"
+     9  println                                  |    9  println
+    10  return                                   |   10  return
+  changes:
+    (none)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 0                      0
+  loop-invariant code motion            0                      0
+  jump optimization                     0                      0
+  total                                 0                      0
+instructions: 14 -> 14 (0% fewer)
+
+========================================================================
+PHASE 7: target code: TORQUE VM instructions, then the program runs
+(on its own: trqc <file> --asm, --run)
+========================================================================
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function divide$rr  (2 params, 3 frame slots: 2 for variables + 1 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: t1 = a / b
+     1  LD      R1, [fp+1]             2  
+     2  DIV     R2, R0, R1             4  
+     3  RET     R2                     1  2: return t1
+  register allocation (value -> registers it was given):
+    a -> R0
+    b -> R1
+    t1 -> R2
+  loads 2, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 9 before peephole, 9 after (4 -> 4 instructions)
+
+function ignite$  (0 params, 1 frame slot: 0 for variables + 1 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "before"           2  1: print "before"
+     1  PRINT   R0                     1  
+     2  PRINTLN                        1  2: println
+     3  LDC     R1, 10                 2  3: param 10
+     4  ARG     R1                     1  
+     5  LDC     R2, 0                  2  4: param 0
+     6  ARG     R2                     1  
+     7  CALL    R0, divide$rr, 2       2  5: t1 = call divide$rr, 2
+     8  PRINT   R0                     1  6: print t1
+     9  PRINTLN                        1  7: println
+    10  LDC     R1, "never printed"    2  8: print "never printed"
+    11  PRINT   R1                     1  
+    12  PRINTLN                        1  9: println
+    13  RET                            1  10: return
+  register allocation (value -> registers it was given):
+    t1 -> R0
+  loads 4, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 19 before peephole, 19 after (14 -> 14 instructions)
+
+program cost: 31 before peephole, 31 after
+
+program output:
+------------------------------------------------------------------------
+before
+tests/invalid/run_div_zero.trq:4:15: error[RUN]: division by zero

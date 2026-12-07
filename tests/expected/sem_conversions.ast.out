@@ -1,0 +1,119 @@
+Program @1:1
+  VarDecl fuel @4:1
+    Declarator global_rate [global 0] @4:6
+      init: Widen rpm -> fuel : fuel = 2.0 @4:20
+        IntLit 2 : rpm = 2 @4:20
+  FuncDef half -> fuel [half$f] @6:13
+    param: Param fuel v [param 0] @6:23
+    body: Block @6:26
+      Return @7:5
+        value: Binary / : fuel @7:15
+          left: VarRef v : fuel [param 0] @7:13
+          right: Widen rpm -> fuel : fuel = 2.0 @7:17
+            IntLit 2 : rpm = 2 @7:17
+  FuncDef as_fuel -> fuel [as_fuel$r] @10:13
+    param: Param rpm v [param 0] @10:25
+    body: Block @10:28
+      Return @11:5
+        value: Widen rpm -> fuel : fuel @11:13
+          VarRef v : rpm [param 0] @11:13
+  FuncDef ignite -> neutral [ignite$] @14:16
+    body: Block @14:25
+      VarDecl rpm @15:5
+        Declarator r [local 0] @15:9
+          init: IntLit 7 : rpm = 7 @15:13
+      VarDecl fuel @16:5
+        Declarator c [local 1] @16:10
+          init: Widen rpm -> fuel : fuel = 5.0 @16:14
+            IntLit 5 : rpm = 5 @16:14
+      VarDecl fuel @17:5
+        Declarator list[3] [local 2] @17:10
+          element: Widen rpm -> fuel : fuel = 1.0 @17:21
+            IntLit 1 : rpm = 1 @17:21
+          element: FloatLit 2.5 : fuel = 2.5 @17:24
+          element: Widen rpm -> fuel : fuel = 3.0 @17:29
+            IntLit 3 : rpm = 3 @17:29
+      Assign = @18:7
+        target: VarRef c : fuel [local 1] @18:5
+        value: Widen rpm -> fuel : fuel @18:9
+          VarRef r : rpm [local 0] @18:9
+      Assign += @19:7
+        target: VarRef c : fuel [local 1] @19:5
+        value: Widen rpm -> fuel : fuel @19:10
+          VarRef r : rpm [local 0] @19:10
+      Honk @20:5
+        arg: Call half : fuel [half$f] @20:10
+          arg: Widen rpm -> fuel : fuel @20:15
+            VarRef r : rpm [local 0] @20:15
+      Honk @21:5
+        arg: Binary > : ignition @21:12
+          left: VarRef c : fuel [local 1] @21:10
+          right: Widen rpm -> fuel : fuel @21:14
+            VarRef r : rpm [local 0] @21:14
+        arg: Binary == : ignition @21:19
+          left: Widen rpm -> fuel : fuel @21:17
+            VarRef r : rpm [local 0] @21:17
+          right: VarRef c : fuel [local 1] @21:22
+      Honk @22:5
+        arg: Cast rpm : rpm = 7 @22:10
+          FloatLit 7.9 : fuel = 7.9 @22:14
+        arg: Cast rpm : rpm = -7 @22:20
+          Unary - : fuel = -7.9 @22:24
+            FloatLit 7.9 : fuel = 7.9 @22:25
+        arg: Cast rpm : rpm = 65 @22:31
+          CharLit 'A' (65) : car = 'A' @22:35
+      Honk @23:5
+        arg: Cast fuel : fuel @23:10
+          VarRef r : rpm [local 0] @23:15
+        arg: Cast car : car = 'B' @23:19
+          IntLit 66 : rpm = 66 @23:23
+        arg: Cast car : car = 'x' @23:28
+          CharLit 'x' (120) : car = 'x' @23:32
+      Honk @24:5
+        arg: Binary * : rpm = 20 @24:18
+          left: Binary + : rpm = 5 @24:13
+            left: IntLit 2 : rpm = 2 @24:11
+            right: IntLit 3 : rpm = 3 @24:15
+          right: IntLit 4 : rpm = 4 @24:20
+        arg: Binary / : rpm = 3 @24:25
+          left: IntLit 7 : rpm = 7 @24:23
+          right: IntLit 2 : rpm = 2 @24:27
+        arg: Binary / : rpm = -3 @24:33
+          left: Unary - : rpm = -7 @24:30
+            IntLit 7 : rpm = 7 @24:31
+          right: IntLit 2 : rpm = 2 @24:35
+        arg: Binary % : rpm = -1 @24:41
+          left: Unary - : rpm = -7 @24:38
+            IntLit 7 : rpm = 7 @24:39
+          right: IntLit 2 : rpm = 2 @24:43
+      Honk @25:5
+        arg: Binary * : fuel = 3.0 @25:14
+          left: FloatLit 1.5 : fuel = 1.5 @25:10
+          right: Widen rpm -> fuel : fuel = 2.0 @25:16
+            IntLit 2 : rpm = 2 @25:16
+        arg: Binary / : fuel = 2.5 @25:22
+          left: Widen rpm -> fuel : fuel = 10.0 @25:19
+            IntLit 10 : rpm = 10 @25:19
+          right: FloatLit 4.0 : fuel = 4.0 @25:24
+        arg: Binary and : ignition = on @25:35
+          left: Binary < : ignition = on @25:31
+            left: IntLit 1 : rpm = 1 @25:29
+            right: IntLit 2 : rpm = 2 @25:33
+          right: Unary not : ignition = on @25:39
+            BoolLit off : ignition = off @25:43
+      Honk @26:5
+        arg: Binary + : rpm = -2147483648 @26:21
+          left: IntLit 2147483647 : rpm = 2147483647 @26:10
+          right: IntLit 1 : rpm = 1 @26:23
+      Honk @27:5
+        arg: Binary == : ignition @27:16
+          left: Binary / : rpm @27:12
+            left: VarRef r : rpm [local 0] @27:10
+            right: IntLit 0 : rpm = 0 @27:14
+          right: IntLit 1 : rpm = 1 @27:19
+      Honk @28:5
+        arg: VarRef global_rate : fuel [global 0] @28:10
+        arg: Call as_fuel : fuel [as_fuel$r] @28:23
+          arg: VarRef r : rpm [local 0] @28:31
+        arg: Index list : fuel [local 2] @28:35
+          index: IntLit 0 : rpm = 0 @28:40

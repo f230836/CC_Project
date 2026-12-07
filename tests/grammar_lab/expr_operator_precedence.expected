@@ -1,0 +1,50 @@
+Grammar: tools/grammar_lab/expr.bnf — 3 non-terminals, 7 terminals (+ $), start symbol <expr>
+
+Productions (8, plus the augmented production 0):
+    0  <S'> ::= <expr>
+    1  <expr> ::= <expr> "+" <term>
+    2  <expr> ::= <expr> "-" <term>
+    3  <expr> ::= <term>
+    4  <term> ::= <term> "*" <factor>
+    5  <term> ::= <term> "/" <factor>
+    6  <term> ::= <factor>
+    7  <factor> ::= "(" <expr> ")"
+    8  <factor> ::= IDENT
+
+Operator-precedence relations (<. yields precedence, =. same handle, .> takes precedence)
+  LEADING(<expr>) = { +, -, *, /, (, IDENT }   TRAILING(<expr>) = { +, -, *, /, ), IDENT }
+  LEADING(<term>) = { *, /, (, IDENT }   TRAILING(<term>) = { *, /, ), IDENT }
+  LEADING(<factor>) = { (, IDENT }   TRAILING(<factor>) = { ), IDENT }
+          +        -        *        /        (        )        IDENT    $        
+  +       .>       .>       <.       <.       <.       .>       <.       .>       
+  -       .>       .>       <.       <.       <.       .>       <.       .>       
+  *       .>       .>       .>       .>       <.       .>       <.       .>       
+  /       .>       .>       .>       .>       <.       .>       <.       .>       
+  (       <.       <.       <.       <.       <.       =.       <.                
+  )       .>       .>       .>       .>                .>                .>       
+  IDENT   .>       .>       .>       .>                .>                .>       
+  $       <.       <.       <.       <.       <.                <.                
+  0 conflicts
+
+Operator-precedence parse of "IDENT + IDENT * ( IDENT - IDENT )"
+  step  stack                          input                                    relation  action
+  1     $                              IDENT + IDENT * ( IDENT - IDENT ) $      <.        shift
+  2     $ IDENT                        + IDENT * ( IDENT - IDENT ) $            .>        reduce handle 'IDENT' to N
+  3     $ N                            + IDENT * ( IDENT - IDENT ) $            <.        shift
+  4     $ N +                          IDENT * ( IDENT - IDENT ) $              <.        shift
+  5     $ N + IDENT                    * ( IDENT - IDENT ) $                    .>        reduce handle 'IDENT' to N
+  6     $ N + N                        * ( IDENT - IDENT ) $                    <.        shift
+  7     $ N + N *                      ( IDENT - IDENT ) $                      <.        shift
+  8     $ N + N * (                    IDENT - IDENT ) $                        <.        shift
+  9     $ N + N * ( IDENT              - IDENT ) $                              .>        reduce handle 'IDENT' to N
+  10    $ N + N * ( N                  - IDENT ) $                              <.        shift
+  11    $ N + N * ( N -                IDENT ) $                                <.        shift
+  12    $ N + N * ( N - IDENT          ) $                                      .>        reduce handle 'IDENT' to N
+  13    $ N + N * ( N - N              ) $                                      .>        reduce handle 'N - N' to N
+  14    $ N + N * ( N                  ) $                                      =.        shift
+  15    $ N + N * ( N )                $                                        .>        reduce handle '( N )' to N
+  16    $ N + N * N                    $                                        .>        reduce handle 'N * N' to N
+  17    $ N + N                        $                                        .>        reduce handle 'N + N' to N
+  18    $ N                            $                                                  accept
+  input ACCEPTED
+

@@ -1,0 +1,50 @@
+# Mandatory construct: CONDITIONALS — IF, IF-ELSE, nested IF
+#   steer = if   detour = else   detour steer = else-if
+engine neutral classify(fuel size) {
+    steer (size >= 7.62) {
+        honk(size, ": truck");
+    } detour steer (size >= 5.56) {
+        honk(size, ": sedan");
+    } detour {
+        honk(size, ": scooter");
+    }
+}
+
+engine neutral ignite() {
+    rpm tank = 4;
+
+    steer (tank > 0) {                        # IF
+        honk("Ready to drive");
+    }
+
+    steer (tank > 10) {                       # IF-ELSE
+        honk("Plenty of fuel");
+    } detour {
+        honk("Low fuel");
+    }
+
+    classify(7.62);                         # else-if chain
+    classify(5.56);
+    classify(4.6);
+
+    ignition started = on;
+    steer (started) {                           # nested IF, 3 levels
+        steer (tank > 0) {
+            steer (tank < 5) {
+                honk("Started, fuelled, refuel soon");
+            } detour {
+                honk("Started and fuelled");
+            }
+        }
+    } detour {
+        honk("Ignition off");
+    }
+}
+
+# Expected output:
+# Ready to drive
+# Low fuel
+# 7.62: truck
+# 5.56: sedan
+# 4.6: scooter
+# Started, fuelled, refuel soon

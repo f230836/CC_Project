@@ -1,0 +1,15 @@
+# Top-level errors: a statement outside a function, a broken function
+# header (its body is skipped as a whole), a missing return type, a call to
+# ignite, and a stray '}'. Recovery resumes at the next function or global.
+honk("outside");
+engine rpm broken(rpm a, ) {
+    rpm inside = 2;
+    exhaust a;
+}
+engine f() {
+}
+rpm g = 1;
+engine neutral ignite() {
+    ignite();
+}
+}

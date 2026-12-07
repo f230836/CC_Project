@@ -1,0 +1,118 @@
+3:1       KW_ENGINE       engine
+3:8       KW_NEUTRAL      neutral
+3:16      KW_IGNITE       ignite
+3:22      LPAREN          (
+3:23      RPAREN          )
+3:25      LBRACE          {
+4:5       KW_CONVOY       convoy
+4:12      IDENT           name
+4:16      SEMICOLON       ;
+5:5       KW_RPM          rpm
+5:9       IDENT           tank
+5:13      SEMICOLON       ;
+6:5       KW_FUEL         fuel
+6:10      IDENT           size
+6:14      SEMICOLON       ;
+7:5       KW_CAR          car
+7:9       IDENT           grade
+7:14      SEMICOLON       ;
+8:5       KW_IGNITION     ignition
+8:14      IDENT           started
+8:21      SEMICOLON       ;
+9:5       KW_RPM          rpm
+9:9       IDENT           tanks
+9:14      LBRACKET        [
+9:15      INT_LIT         2  = 2
+9:16      RBRACKET        ]
+9:17      SEMICOLON       ;
+11:5      KW_HONK         honk
+11:9      LPAREN          (
+11:10     STRING_LIT      "Name?"  (length 5)
+11:17     RPAREN          )
+11:18     SEMICOLON       ;
+12:5      KW_REFUEL       refuel
+12:11     LPAREN          (
+12:12     IDENT           name
+12:16     RPAREN          )
+12:17     SEMICOLON       ;
+13:5      KW_HONK         honk
+13:9      LPAREN          (
+13:10     STRING_LIT      "Tank?"  (length 5)
+13:17     RPAREN          )
+13:18     SEMICOLON       ;
+14:5      KW_REFUEL       refuel
+14:11     LPAREN          (
+14:12     IDENT           tank
+14:16     RPAREN          )
+14:17     SEMICOLON       ;
+15:5      KW_HONK         honk
+15:9      LPAREN          (
+15:10     STRING_LIT      "Engine size?"  (length 12)
+15:24     RPAREN          )
+15:25     SEMICOLON       ;
+16:5      KW_REFUEL       refuel
+16:11     LPAREN          (
+16:12     IDENT           size
+16:16     RPAREN          )
+16:17     SEMICOLON       ;
+17:5      KW_HONK         honk
+17:9      LPAREN          (
+17:10     STRING_LIT      "Grade?"  (length 6)
+17:18     RPAREN          )
+17:19     SEMICOLON       ;
+18:5      KW_REFUEL       refuel
+18:11     LPAREN          (
+18:12     IDENT           grade
+18:17     RPAREN          )
+18:18     SEMICOLON       ;
+19:5      KW_HONK         honk
+19:9      LPAREN          (
+19:10     STRING_LIT      "Started (on/off)?"  (length 17)
+19:29     RPAREN          )
+19:30     SEMICOLON       ;
+20:5      KW_REFUEL       refuel
+20:11     LPAREN          (
+20:12     IDENT           started
+20:19     RPAREN          )
+20:20     SEMICOLON       ;
+21:5      KW_REFUEL       refuel
+21:11     LPAREN          (
+21:12     IDENT           tanks
+21:17     LBRACKET        [
+21:18     INT_LIT         1  = 1
+21:19     RBRACKET        ]
+21:20     RPAREN          )
+21:21     SEMICOLON       ;
+23:5      KW_HONK         honk
+23:9      LPAREN          (
+23:10     IDENT           name
+23:14     COMMA           ,
+23:16     STRING_LIT      " has "  (length 5)
+23:23     COMMA           ,
+23:25     IDENT           tank
+23:29     COMMA           ,
+23:31     STRING_LIT      " litres, engine "  (length 16)
+23:49     COMMA           ,
+23:51     IDENT           size
+23:55     COMMA           ,
+23:57     STRING_LIT      ", grade "  (length 8)
+23:67     COMMA           ,
+23:69     IDENT           grade
+23:74     COMMA           ,
+23:76     STRING_LIT      ", started: "  (length 11)
+23:89     COMMA           ,
+23:91     IDENT           started
+23:98     RPAREN          )
+23:99     SEMICOLON       ;
+24:5      KW_HONK         honk
+24:9      LPAREN          (
+24:10     STRING_LIT      "tanks[1] = "  (length 11)
+24:23     COMMA           ,
+24:25     IDENT           tanks
+24:30     LBRACKET        [
+24:31     INT_LIT         1  = 1
+24:32     RBRACKET        ]
+24:33     RPAREN          )
+24:34     SEMICOLON       ;
+25:1      RBRACE          }
+36:1      EOF

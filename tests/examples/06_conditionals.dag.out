@@ -1,0 +1,260 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function classify @3:16
+  steer @4:5
+    n1   size
+    n2   7.62
+    n3   >=           n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @5:9
+    n1   size
+    n2   ": truck"
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  steer @6:14
+    n1   size
+    n2   5.56
+    n3   >=           n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @7:9
+    n1   size
+    n2   ": sedan"
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @9:9
+    n1   size
+    n2   ": scooter"
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+
+function ignite @13:16
+  declaration @14:5
+    n1   4
+    root: tank = n1
+    1 tree node -> 1 DAG node
+  steer @16:5
+    n1   tank
+    n2   0
+    n3   >            n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @17:9
+    n1   "Ready to drive"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  steer @20:5
+    n1   tank
+    n2   10
+    n3   >            n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @21:9
+    n1   "Plenty of fuel"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @23:9
+    n1   "Low fuel"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  call statement @26:5
+    n1   7.62
+    n2   call classify n1
+    root: n2 (result discarded)
+    2 tree nodes -> 2 DAG nodes
+  call statement @27:5
+    n1   5.56
+    n2   call classify n1
+    root: n2 (result discarded)
+    2 tree nodes -> 2 DAG nodes
+  call statement @28:5
+    n1   4.6
+    n2   call classify n1
+    root: n2 (result discarded)
+    2 tree nodes -> 2 DAG nodes
+  declaration @30:5
+    n1   on
+    root: started = n1
+    1 tree node -> 1 DAG node
+  steer @31:5
+    n1   started
+    root: steer condition n1
+    1 tree node -> 1 DAG node
+  steer @32:9
+    n1   tank
+    n2   0
+    n3   >            n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  steer @33:13
+    n1   tank
+    n2   5
+    n3   <            n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @34:17
+    n1   "Started, fuelled, refuel soon"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @36:17
+    n1   "Started and fuelled"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @40:9
+    n1   "Ignition off"
+    root: honk n1
+    1 tree node -> 1 DAG node
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function classify$f
+  B1 (TAC 1-1)
+    n1   size0
+    n2   7.62
+    effects, in order:
+      if>= n1, n2 goto L3
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 2-2)
+    effects, in order:
+      goto L2
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 3-7)
+    n1   size0
+    n2   ": truck"
+    effects, in order:
+      print n1
+      print n2
+      println
+      goto L1
+    5 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B4 (TAC 8-9)
+    n1   size0
+    n2   5.56
+    effects, in order:
+      if>= n1, n2 goto L6
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B5 (TAC 10-10)
+    effects, in order:
+      goto L5
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B6 (TAC 11-15)
+    n1   size0
+    n2   ": sedan"
+    effects, in order:
+      print n1
+      print n2
+      println
+      goto L4
+    5 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B7 (TAC 16-19)
+    n1   size0
+    n2   ": scooter"
+    effects, in order:
+      print n1
+      print n2
+      println
+    4 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B8 (TAC 20-20)
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B9 (TAC 21-22)
+    effects, in order:
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-2)
+    n1   4                        <- tank
+    n2   0
+    effects, in order:
+      if<= n1, n2 goto L7
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 3-4)
+    n1   "Ready to drive"
+    effects, in order:
+      print n1
+      println
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 5-6)
+    n1   tank0
+    n2   10
+    effects, in order:
+      if<= n1, n2 goto L9
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B4 (TAC 7-9)
+    n1   "Plenty of fuel"
+    effects, in order:
+      print n1
+      println
+      goto L8
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B5 (TAC 10-12)
+    n1   "Low fuel"
+    effects, in order:
+      print n1
+      println
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B6 (TAC 13-21)
+    n1   7.62
+    n2   5.56
+    n3   4.6
+    n4   on                       <- started
+    effects, in order:
+      param n1
+      call classify$f
+      param n2
+      call classify$f
+      param n3
+      call classify$f
+      ifFalse n4 goto L11
+    9 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B7 (TAC 22-22)
+    n1   tank0
+    n2   0
+    effects, in order:
+      if<= n1, n2 goto L12
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B8 (TAC 23-23)
+    n1   tank0
+    n2   5
+    effects, in order:
+      if>= n1, n2 goto L14
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B9 (TAC 24-26)
+    n1   "Started, fuelled, refuel..."
+    effects, in order:
+      print n1
+      println
+      goto L13
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B10 (TAC 27-29)
+    n1   "Started and fuelled"
+    effects, in order:
+      print n1
+      println
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B11 (TAC 30-30)
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B12 (TAC 31-32)
+    effects, in order:
+      goto L10
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B13 (TAC 33-35)
+    n1   "Ignition off"
+    effects, in order:
+      print n1
+      println
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B14 (TAC 36-37)
+    effects, in order:
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)

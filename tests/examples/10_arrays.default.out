@@ -1,0 +1,8 @@
+tyres[0] = 30
+tyres[1] = 15
+tyres[2] = 8
+tyres[3] = 22
+tyres[4] = 5
+sum = 80
+after refill, sum = 150
+Ace and Viper

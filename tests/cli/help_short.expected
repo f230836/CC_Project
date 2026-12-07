@@ -1,0 +1,23 @@
+usage: trqc <file.trq> [option]
+       trqc <file.trq> [option] --passes=LIST
+       trqc --help
+
+TORQUE compiler. Options (at most one):
+  --tokens       token stream (type, lexeme, line:col)
+  --parse-trace  parser trace / derivation steps
+  --ast          abstract syntax tree
+  --dag          DAG of expressions / basic blocks
+  --symbols      symbol table with scopes and types
+  --tac          unoptimized three-address code
+  --cfg          basic blocks and control-flow graph
+  --opt-tac      optimized three-address code
+  --opt-report   original vs optimized TAC, per-technique log
+  --asm          VM instructions, register allocation, cost
+  --run          compile and execute on the TORQUE VM
+  --all-phases   show all 7 phases of the program, in order
+                 (no flag) full pipeline, then run
+
+  --passes=LIST  optimization passes for --opt-tac, --opt-report, --asm,
+                 --run, --all-phases and the default mode: all (default), none, or a
+                 comma-separated list of: fold, constprop, copyprop, cse,
+                 dce, licm, jumps

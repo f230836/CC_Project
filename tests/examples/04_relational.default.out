@@ -1,0 +1,9 @@
+a > b:  off
+a < b:  on
+a >= 7: on
+a <= 6: off
+a == c: on
+a != b: on
+'A' < 'B': on
+convoys equal: on
+on != off: on

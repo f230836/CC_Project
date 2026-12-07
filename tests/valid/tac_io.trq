@@ -1,0 +1,10 @@
+# Phase 5: TAC for refuel (read) into a variable and into an array element.
+engine neutral ignite() {
+    rpm count;
+    fuel sizes[3];
+    convoy line;
+    refuel(count);
+    refuel(sizes[count]);
+    refuel(line);
+    honk(count, " ", sizes[count], " ", line);
+}

@@ -1,0 +1,173 @@
+4:1       KW_ENGINE       engine
+4:8       KW_NEUTRAL      neutral
+4:16      KW_IGNITE       ignite
+4:22      LPAREN          (
+4:23      RPAREN          )
+4:25      LBRACE          {
+5:5       KW_RPM          rpm
+5:9       IDENT           a
+5:11      ASSIGN          =
+5:13      INT_LIT         17  = 17
+5:15      SEMICOLON       ;
+6:5       KW_RPM          rpm
+6:9       IDENT           b
+6:11      ASSIGN          =
+6:13      INT_LIT         5  = 5
+6:14      SEMICOLON       ;
+7:5       KW_FUEL         fuel
+7:10      IDENT           x
+7:12      ASSIGN          =
+7:14      FLOAT_LIT       7.5  = 7.5
+7:17      SEMICOLON       ;
+9:5       KW_HONK         honk
+9:9       LPAREN          (
+9:10      STRING_LIT      "a + b = "  (length 8)
+9:20      COMMA           ,
+9:22      IDENT           a
+9:24      PLUS            +
+9:26      IDENT           b
+9:27      RPAREN          )
+9:28      SEMICOLON       ;
+10:5      KW_HONK         honk
+10:9      LPAREN          (
+10:10     STRING_LIT      "a - b = "  (length 8)
+10:20     COMMA           ,
+10:22     IDENT           a
+10:24     MINUS           -
+10:26     IDENT           b
+10:27     RPAREN          )
+10:28     SEMICOLON       ;
+11:5      KW_HONK         honk
+11:9      LPAREN          (
+11:10     STRING_LIT      "a * b = "  (length 8)
+11:20     COMMA           ,
+11:22     IDENT           a
+11:24     STAR            *
+11:26     IDENT           b
+11:27     RPAREN          )
+11:28     SEMICOLON       ;
+12:5      KW_HONK         honk
+12:9      LPAREN          (
+12:10     STRING_LIT      "a / b = "  (length 8)
+12:20     COMMA           ,
+12:22     IDENT           a
+12:24     SLASH           /
+12:26     IDENT           b
+12:27     RPAREN          )
+12:28     SEMICOLON       ;
+13:5      KW_HONK         honk
+13:9      LPAREN          (
+13:10     STRING_LIT      "a % b = "  (length 8)
+13:20     COMMA           ,
+13:22     IDENT           a
+13:24     PERCENT         %
+13:26     IDENT           b
+13:27     RPAREN          )
+13:28     SEMICOLON       ;
+14:5      KW_HONK         honk
+14:9      LPAREN          (
+14:10     STRING_LIT      "-a / b = "  (length 9)
+14:21     COMMA           ,
+14:23     MINUS           -
+14:24     IDENT           a
+14:26     SLASH           /
+14:28     IDENT           b
+14:29     RPAREN          )
+14:30     SEMICOLON       ;
+15:5      KW_HONK         honk
+15:9      LPAREN          (
+15:10     STRING_LIT      "-a % b = "  (length 9)
+15:21     COMMA           ,
+15:23     MINUS           -
+15:24     IDENT           a
+15:26     PERCENT         %
+15:28     IDENT           b
+15:29     RPAREN          )
+15:30     SEMICOLON       ;
+16:5      KW_HONK         honk
+16:9      LPAREN          (
+16:10     STRING_LIT      "x / 2 = "  (length 8)
+16:20     COMMA           ,
+16:22     IDENT           x
+16:24     SLASH           /
+16:26     INT_LIT         2  = 2
+16:27     RPAREN          )
+16:28     SEMICOLON       ;
+17:5      KW_HONK         honk
+17:9      LPAREN          (
+17:10     STRING_LIT      "a + x = "  (length 8)
+17:20     COMMA           ,
+17:22     IDENT           a
+17:24     PLUS            +
+17:26     IDENT           x
+17:27     RPAREN          )
+17:28     SEMICOLON       ;
+18:5      KW_HONK         honk
+18:9      LPAREN          (
+18:10     STRING_LIT      "2 + 3 * 4 = "  (length 12)
+18:24     COMMA           ,
+18:26     INT_LIT         2  = 2
+18:28     PLUS            +
+18:30     INT_LIT         3  = 3
+18:32     STAR            *
+18:34     INT_LIT         4  = 4
+18:35     RPAREN          )
+18:36     SEMICOLON       ;
+19:5      KW_HONK         honk
+19:9      LPAREN          (
+19:10     STRING_LIT      "(2 + 3) * 4 = "  (length 14)
+19:26     COMMA           ,
+19:28     LPAREN          (
+19:29     INT_LIT         2  = 2
+19:31     PLUS            +
+19:33     INT_LIT         3  = 3
+19:34     RPAREN          )
+19:36     STAR            *
+19:38     INT_LIT         4  = 4
+19:39     RPAREN          )
+19:40     SEMICOLON       ;
+20:5      KW_HONK         honk
+20:9      LPAREN          (
+20:10     STRING_LIT      "10 - 4 - 3 = "  (length 13)
+20:25     COMMA           ,
+20:27     INT_LIT         10  = 10
+20:30     MINUS           -
+20:32     INT_LIT         4  = 4
+20:34     MINUS           -
+20:36     INT_LIT         3  = 3
+20:37     RPAREN          )
+20:38     SEMICOLON       ;
+21:5      KW_HONK         honk
+21:9      LPAREN          (
+21:10     STRING_LIT      "rpm(x) = "  (length 9)
+21:21     COMMA           ,
+21:23     KW_RPM          rpm
+21:26     LPAREN          (
+21:27     IDENT           x
+21:28     RPAREN          )
+21:29     RPAREN          )
+21:30     SEMICOLON       ;
+22:5      KW_HONK         honk
+22:9      LPAREN          (
+22:10     STRING_LIT      "fuel(a) = "  (length 10)
+22:22     COMMA           ,
+22:24     KW_FUEL         fuel
+22:28     LPAREN          (
+22:29     IDENT           a
+22:30     RPAREN          )
+22:31     RPAREN          )
+22:32     SEMICOLON       ;
+23:5      KW_CONVOY       convoy
+23:12     IDENT           gear_name
+23:22     ASSIGN          =
+23:24     STRING_LIT      "Full "  (length 5)
+23:32     PLUS            +
+23:34     STRING_LIT      "throttle"  (length 8)
+23:44     SEMICOLON       ;
+24:5      KW_HONK         honk
+24:9      LPAREN          (
+24:10     IDENT           gear_name
+24:19     RPAREN          )
+24:20     SEMICOLON       ;
+25:1      RBRACE          }
+43:1      EOF

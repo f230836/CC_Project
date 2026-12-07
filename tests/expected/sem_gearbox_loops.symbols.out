@@ -1,0 +1,9 @@
+tests/invalid/sem_gearbox_loops.trq:6:14: error[SEM]: a gearbox needs a rpm or car value, not fuel
+tests/invalid/sem_gearbox_loops.trq:11:9: error[SEM]: gear label 'a' is a car, but the gearbox value is rpm
+tests/invalid/sem_gearbox_loops.trq:12:9: error[SEM]: duplicate gear label (first used at 10:9)
+tests/invalid/sem_gearbox_loops.trq:14:15: error[SEM]: 'brake' can only be used inside a loop
+tests/invalid/sem_gearbox_loops.trq:17:9: error[SEM]: gear label 7 is a rpm, but the gearbox value is car
+tests/invalid/sem_gearbox_loops.trq:19:9: error[SEM]: duplicate gear label (first used at 18:9)
+tests/invalid/sem_gearbox_loops.trq:21:5: error[SEM]: 'brake' can only be used inside a loop
+tests/invalid/sem_gearbox_loops.trq:22:5: error[SEM]: 'bypass' can only be used inside a loop
+trqc: 8 errors; stopped after semantic analysis

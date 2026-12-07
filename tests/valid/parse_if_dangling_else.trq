@@ -1,0 +1,30 @@
+# IF, IF-ELSE, else-if chains and nested IFs. Braces are mandatory, so
+# every 'detour' belongs to the 'steer' whose block it follows: there is no
+# dangling else. In the nested case below the 'detour' on line 14 belongs to
+# the INNER steer (it follows the inner block), and the 'detour' on line 17 to
+# the OUTER steer. The AST shows this.
+engine neutral ignite() {
+    rpm size = 7;
+    steer (size > 5) {
+        honk("big");
+    }
+    steer (size > 5) {
+        steer (size > 6) {
+            honk("very big");
+        } detour {
+            honk("medium");
+        }
+    } detour {
+        honk("small");
+    }
+    steer (size >= 9) {
+        honk("9");
+    } detour steer (size >= 7) {
+        honk("7");
+    } detour steer (size >= 5) {
+        honk("5");
+    } detour {
+        honk("other");
+    }
+    steer (on) { }
+}

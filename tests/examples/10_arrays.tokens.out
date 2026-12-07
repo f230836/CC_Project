@@ -1,0 +1,225 @@
+3:1       KW_ENGINE       engine
+3:8       KW_RPM          rpm
+3:12      IDENT           sum
+3:15      LPAREN          (
+3:16      KW_RPM          rpm
+3:20      IDENT           values
+3:26      LBRACKET        [
+3:27      RBRACKET        ]
+3:28      COMMA           ,
+3:30      KW_RPM          rpm
+3:34      IDENT           count
+3:39      RPAREN          )
+3:41      LBRACE          {
+4:5       KW_RPM          rpm
+4:9       IDENT           total
+4:15      ASSIGN          =
+4:17      INT_LIT         0  = 0
+4:18      SEMICOLON       ;
+5:5       KW_LAPS         laps
+5:10      LPAREN          (
+5:11      KW_RPM          rpm
+5:15      IDENT           i
+5:17      ASSIGN          =
+5:19      INT_LIT         0  = 0
+5:20      SEMICOLON       ;
+5:22      IDENT           i
+5:24      LT              <
+5:26      IDENT           count
+5:31      SEMICOLON       ;
+5:33      IDENT           i
+5:35      PLUS_ASSIGN     +=
+5:38      INT_LIT         1  = 1
+5:39      RPAREN          )
+5:41      LBRACE          {
+6:9       IDENT           total
+6:15      PLUS_ASSIGN     +=
+6:18      IDENT           values
+6:24      LBRACKET        [
+6:25      IDENT           i
+6:26      RBRACKET        ]
+6:27      SEMICOLON       ;
+7:5       RBRACE          }
+8:5       KW_EXHAUST      exhaust
+8:13      IDENT           total
+8:18      SEMICOLON       ;
+9:1       RBRACE          }
+11:1      KW_ENGINE       engine
+11:8      KW_NEUTRAL      neutral
+11:16     IDENT           refill
+11:22     LPAREN          (
+11:23     KW_RPM          rpm
+11:27     IDENT           values
+11:33     LBRACKET        [
+11:34     RBRACKET        ]
+11:35     COMMA           ,
+11:37     KW_RPM          rpm
+11:41     IDENT           count
+11:46     RPAREN          )
+11:48     LBRACE          {
+12:5      KW_LAPS         laps
+12:10     LPAREN          (
+12:11     KW_RPM          rpm
+12:15     IDENT           i
+12:17     ASSIGN          =
+12:19     INT_LIT         0  = 0
+12:20     SEMICOLON       ;
+12:22     IDENT           i
+12:24     LT              <
+12:26     IDENT           count
+12:31     SEMICOLON       ;
+12:33     IDENT           i
+12:35     PLUS_ASSIGN     +=
+12:38     INT_LIT         1  = 1
+12:39     RPAREN          )
+12:41     LBRACE          {
+13:9      IDENT           values
+13:15     LBRACKET        [
+13:16     IDENT           i
+13:17     RBRACKET        ]
+13:19     ASSIGN          =
+13:21     INT_LIT         30  = 30
+13:23     SEMICOLON       ;
+14:5      RBRACE          }
+15:1      RBRACE          }
+17:1      KW_ENGINE       engine
+17:8      KW_NEUTRAL      neutral
+17:16     KW_IGNITE       ignite
+17:22     LPAREN          (
+17:23     RPAREN          )
+17:25     LBRACE          {
+18:5      KW_RPM          rpm
+18:9      IDENT           tyres
+18:14     LBRACKET        [
+18:15     INT_LIT         5  = 5
+18:16     RBRACKET        ]
+18:18     ASSIGN          =
+18:20     LBRACE          {
+18:21     INT_LIT         30  = 30
+18:23     COMMA           ,
+18:25     INT_LIT         15  = 15
+18:27     COMMA           ,
+18:29     INT_LIT         8  = 8
+18:30     RBRACE          }
+18:31     SEMICOLON       ;
+19:5      KW_CONVOY       convoy
+19:12     IDENT           names
+19:17     LBRACKET        [
+19:18     INT_LIT         2  = 2
+19:19     RBRACKET        ]
+19:20     SEMICOLON       ;
+20:5      IDENT           names
+20:10     LBRACKET        [
+20:11     INT_LIT         0  = 0
+20:12     RBRACKET        ]
+20:14     ASSIGN          =
+20:16     STRING_LIT      "Ace"  (length 3)
+20:21     SEMICOLON       ;
+21:5      IDENT           names
+21:10     LBRACKET        [
+21:11     INT_LIT         1  = 1
+21:12     RBRACKET        ]
+21:14     ASSIGN          =
+21:16     STRING_LIT      "Viper"  (length 5)
+21:23     SEMICOLON       ;
+23:5      IDENT           tyres
+23:10     LBRACKET        [
+23:11     INT_LIT         3  = 3
+23:12     RBRACKET        ]
+23:14     ASSIGN          =
+23:16     IDENT           tyres
+23:21     LBRACKET        [
+23:22     INT_LIT         0  = 0
+23:23     RBRACKET        ]
+23:25     MINUS           -
+23:27     IDENT           tyres
+23:32     LBRACKET        [
+23:33     INT_LIT         2  = 2
+23:34     RBRACKET        ]
+23:35     SEMICOLON       ;
+24:5      IDENT           tyres
+24:10     LBRACKET        [
+24:11     INT_LIT         4  = 4
+24:12     RBRACKET        ]
+24:14     PLUS_ASSIGN     +=
+24:17     INT_LIT         5  = 5
+24:18     SEMICOLON       ;
+25:5      KW_LAPS         laps
+25:10     LPAREN          (
+25:11     KW_RPM          rpm
+25:15     IDENT           i
+25:17     ASSIGN          =
+25:19     INT_LIT         0  = 0
+25:20     SEMICOLON       ;
+25:22     IDENT           i
+25:24     LT              <
+25:26     INT_LIT         5  = 5
+25:27     SEMICOLON       ;
+25:29     IDENT           i
+25:31     PLUS_ASSIGN     +=
+25:34     INT_LIT         1  = 1
+25:35     RPAREN          )
+25:37     LBRACE          {
+26:9      KW_HONK         honk
+26:13     LPAREN          (
+26:14     STRING_LIT      "tyres["  (length 6)
+26:22     COMMA           ,
+26:24     IDENT           i
+26:25     COMMA           ,
+26:27     STRING_LIT      "] = "  (length 4)
+26:33     COMMA           ,
+26:35     IDENT           tyres
+26:40     LBRACKET        [
+26:41     IDENT           i
+26:42     RBRACKET        ]
+26:43     RPAREN          )
+26:44     SEMICOLON       ;
+27:5      RBRACE          }
+28:5      KW_HONK         honk
+28:9      LPAREN          (
+28:10     STRING_LIT      "sum = "  (length 6)
+28:18     COMMA           ,
+28:20     IDENT           sum
+28:23     LPAREN          (
+28:24     IDENT           tyres
+28:29     COMMA           ,
+28:31     INT_LIT         5  = 5
+28:32     RPAREN          )
+28:33     RPAREN          )
+28:34     SEMICOLON       ;
+29:5      IDENT           refill
+29:11     LPAREN          (
+29:12     IDENT           tyres
+29:17     COMMA           ,
+29:19     INT_LIT         5  = 5
+29:20     RPAREN          )
+29:21     SEMICOLON       ;
+30:5      KW_HONK         honk
+30:9      LPAREN          (
+30:10     STRING_LIT      "after refill, sum = "  (length 20)
+30:32     COMMA           ,
+30:34     IDENT           sum
+30:37     LPAREN          (
+30:38     IDENT           tyres
+30:43     COMMA           ,
+30:45     INT_LIT         5  = 5
+30:46     RPAREN          )
+30:47     RPAREN          )
+30:48     SEMICOLON       ;
+31:5      KW_HONK         honk
+31:9      LPAREN          (
+31:10     IDENT           names
+31:15     LBRACKET        [
+31:16     INT_LIT         0  = 0
+31:17     RBRACKET        ]
+31:18     COMMA           ,
+31:20     STRING_LIT      " and "  (length 5)
+31:27     COMMA           ,
+31:29     IDENT           names
+31:34     LBRACKET        [
+31:35     INT_LIT         1  = 1
+31:36     RBRACKET        ]
+31:37     RPAREN          )
+31:38     SEMICOLON       ;
+32:1      RBRACE          }
+43:1      EOF

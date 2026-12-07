@@ -1,0 +1,58 @@
+function $start: 1 basic block
+  B1  (instructions 1-4)  entry
+       1  TANK_SIZE = 30
+       2  km_driven = 0
+       3  call ignite$, 0
+       4  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-39)  entry
+       1  tank#1 = 0
+       2  burned = 12
+       3  a = 1
+       4  b = 2
+       5  c = 0
+       6  spread = i2f 2
+       7  tag = ""
+       8  print "defaults: "
+       9  print tank#1
+      10  print " "
+      11  print c
+      12  print " ["
+      13  print tag
+      14  print "]"
+      15  println
+      16  tank#1 = TANK_SIZE
+      17  tank#1 = tank#1 - burned
+      18  km_driven = km_driven + burned
+      19  print "tank = "
+      20  print tank#1
+      21  print ", driven = "
+      22  print km_driven
+      23  println
+      24  t1 = a + b
+      25  t2 = t1 + c
+      26  print "a+b+c = "
+      27  print t2
+      28  print ", spread = "
+      29  print spread
+      30  println
+      31  tank#2 = 5
+      32  print "inner tank = "
+      33  print tank#2
+      34  println
+      35  L1:
+      36  print "outer tank = "
+      37  print tank#1
+      38  println
+      39  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit

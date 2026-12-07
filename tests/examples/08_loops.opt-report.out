@@ -1,0 +1,93 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 57 -> 47 instructions
+  original TAC                                   | optimized TAC
+     1  i = 1                                    |    1  i = 1
+     2  L1:                                      |    2  L1:
+     3  if i > 3 goto L3                         |    3  if i > 3 goto L3
+     4  print "lap "                             |    4  print "lap "
+     5  print i                                  |    5  print i
+     6  println                                  |    6  println
+     7  L2:                                      |    7  i = i + 1
+     8  i = i + 1                                |    8  goto L1
+     9  goto L1                                  |    9  L3:
+    10  L3:                                      |   10  tank = 3
+    11  tank = 3                                 |   11  L4:
+    12  L4:                                      |   12  if tank <= 0 goto L5
+    13  if tank <= 0 goto L5                     |   13  print "cruise: tank "
+    14  print "cruise: tank "                    |   14  print tank
+    15  print tank                               |   15  println
+    16  println                                  |   16  tank = tank - 1
+    17  tank = tank - 1                          |   17  goto L4
+    18  goto L4                                  |   18  L5:
+    19  L5:                                      |   19  L6:
+    20  L6:                                      |   20  if tank <= 0 goto L7
+    21  if tank <= 0 goto L7                     |   21  print "never printed"
+    22  print "never printed"                    |   22  println
+    23  println                                  |   23  goto L6
+    24  goto L6                                  |   24  L7:
+    25  L7:                                      |   25  lap_count = 0
+    26  lap_count = 0                            |   26  L8:
+    27  L8:                                      |   27  lap_count = lap_count + 1
+    28  lap_count = lap_count + 1                |   28  print "rev: lap "
+    29  print "rev: lap "                        |   29  print lap_count
+    30  print lap_count                          |   30  println
+    31  println                                  |   31  if lap_count < 2 goto L8
+    32  L9:                                      |   32  print "rev runs once even thoug..."
+    33  if lap_count < 2 goto L8                 |   33  println
+    34  L10:                                     |   34  n = 1
+    35  L11:                                     |   35  L14:
+    36  print "rev runs once even thoug..."      |   36  if n > 10 goto L16
+    37  println                                  |   37  t1 = n % 2
+    38  L12:                                     |   38  if t1 == 0 goto L15
+    39  L13:                                     |   39  if n > 5 goto L16
+    40  n = 1                                    |   40  print "odd "
+    41  L14:                                     |   41  print n
+    42  if n > 10 goto L16                       |   42  println
+    43  t1 = n % 2                               |   43  L15:
+    44  if t1 != 0 goto L17                      |   44  n = n + 1
+    45  goto L15                                 |   45  goto L14
+    46  L17:                                     |   46  L16:
+    47  if n <= 5 goto L18                       |   47  return
+    48  goto L16
+    49  L18:
+    50  print "odd "
+    51  print n
+    52  println
+    53  L15:
+    54  n = n + 1
+    55  goto L14
+    56  L16:
+    57  return
+  changes:
+    [jumps] line 28: if t1 != 0 goto L17; goto L15  =>  if t1 == 0 goto L15 (condition reversed)
+    [jumps] line 31: if n <= 5 goto L18; goto L16  =>  if n > 5 goto L16 (condition reversed)
+    [jumps] line 5: L2:  =>  removed (no jump uses this label)
+    [jumps] line 19: L9:  =>  removed (no jump uses this label)
+    [jumps] line 19: L10:  =>  removed (no jump uses this label)
+    [jumps] line 23: L11:  =>  removed (no jump uses this label)
+    [jumps] line 23: L12:  =>  removed (no jump uses this label)
+    [jumps] line 23: L13:  =>  removed (no jump uses this label)
+    [jumps] line 28: L17:  =>  removed (no jump uses this label)
+    [jumps] line 31: L18:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 0                      0
+  loop-invariant code motion            0                      0
+  jump optimization                    10                     10
+  total                                10                     10
+instructions: 59 -> 49 (16% fewer)

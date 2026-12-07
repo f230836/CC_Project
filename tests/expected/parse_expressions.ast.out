@@ -1,0 +1,100 @@
+Program @1:1
+  FuncDef id -> rpm [id$r] @10:12
+    param: Param rpm v [param 0] @10:19
+    body: Block @10:22
+      Return @11:5
+        value: VarRef v : rpm [param 0] @11:13
+  FuncDef ignite -> neutral [ignite$] @14:16
+    body: Block @14:25
+      VarDecl rpm @15:5
+        Declarator a [local 0] @15:9
+          init: IntLit 1 : rpm = 1 @15:13
+        Declarator b [local 1] @15:16
+          init: IntLit 2 : rpm = 2 @15:20
+        Declarator c [local 2] @15:23
+          init: IntLit 3 : rpm = 3 @15:27
+        Declarator d [local 3] @15:30
+          init: IntLit 4 : rpm = 4 @15:34
+      VarDecl rpm @16:5
+        Declarator nums[2] [local 4] @16:9
+          element: IntLit 5 : rpm = 5 @16:20
+          element: IntLit 6 : rpm = 6 @16:23
+      VarDecl ignition @17:5
+        Declarator t [local 5] @17:14
+          init: BoolLit on : ignition = on @17:18
+        Declarator f [local 6] @17:22
+          init: BoolLit off : ignition = off @17:26
+      Honk @18:5
+        arg: Binary - : rpm @18:20
+          left: Binary - : rpm @18:16
+            left: Binary - : rpm @18:12
+              left: VarRef a : rpm [local 0] @18:10
+              right: VarRef b : rpm [local 1] @18:14
+            right: VarRef c : rpm [local 2] @18:18
+          right: VarRef d : rpm [local 3] @18:22
+      Honk @19:5
+        arg: Binary - : rpm @19:20
+          left: Binary + : rpm @19:12
+            left: VarRef a : rpm [local 0] @19:10
+            right: Binary * : rpm @19:16
+              left: VarRef b : rpm [local 1] @19:14
+              right: VarRef c : rpm [local 2] @19:18
+          right: Binary / : rpm @19:24
+            left: VarRef d : rpm [local 3] @19:22
+            right: IntLit 2 : rpm = 2 @19:26
+      Honk @20:5
+        arg: IntLit 1 : rpm = 1 @20:14
+      Honk @21:5
+        arg: Binary * : rpm @21:16
+          left: Unary - : rpm @21:10
+            Unary - : rpm @21:12
+              VarRef a : rpm [local 0] @21:14
+          right: VarRef b : rpm [local 1] @21:18
+      Honk @22:5
+        arg: Binary == : ignition @22:16
+          left: Unary not : ignition @22:10
+            VarRef t : ignition [local 5] @22:14
+          right: VarRef f : ignition [local 6] @22:19
+      Honk @23:5
+        arg: Binary == : ignition @23:16
+          left: Binary < : ignition @23:12
+            left: VarRef a : rpm [local 0] @23:10
+            right: VarRef b : rpm [local 1] @23:14
+          right: Binary < : ignition @23:21
+            left: VarRef c : rpm [local 2] @23:19
+            right: VarRef d : rpm [local 3] @23:23
+      Honk @24:5
+        arg: Binary or : ignition @24:12
+          left: VarRef t : ignition [local 5] @24:10
+          right: Binary and : ignition @24:17
+            left: VarRef f : ignition [local 6] @24:15
+            right: VarRef t : ignition [local 5] @24:21
+      Honk @25:5
+        arg: Binary * : rpm @25:16
+          left: Binary % : rpm @25:12
+            left: VarRef a : rpm [local 0] @25:10
+            right: VarRef b : rpm [local 1] @25:14
+          right: VarRef c : rpm [local 2] @25:18
+      Honk @26:5
+        arg: Binary / : fuel @26:18
+          left: Cast fuel : fuel @26:10
+            VarRef a : rpm [local 0] @26:15
+          right: FloatLit 2.5 : fuel = 2.5 @26:20
+        arg: Cast rpm : rpm = 7 @26:25
+          FloatLit 7.9 : fuel = 7.9 @26:29
+        arg: Cast car : car = 'A' @26:35
+          IntLit 65 : rpm = 65 @26:39
+      Honk @27:5
+        arg: Binary + : rpm @27:26
+          left: Call id : rpm [id$r] @27:10
+            arg: Index nums : rpm [local 4] @27:13
+              index: Call id : rpm [id$r] @27:18
+                arg: IntLit 0 : rpm = 0 @27:21
+          right: Index nums : rpm [local 4] @27:28
+            index: IntLit 1 : rpm = 1 @27:33
+      Honk @28:5
+        arg: CharLit 'x' (120) : car = 'x' @28:10
+        arg: StringLit "tab\there" : convoy @28:15
+        arg: Unary - : fuel = -3.25 @28:28
+          FloatLit 3.25 : fuel = 3.25 @28:29
+        arg: BoolLit on : ignition = on @28:35

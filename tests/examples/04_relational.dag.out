@@ -1,0 +1,150 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function ignite @3:16
+  declaration @4:5
+    n1   7
+    root: a = n1
+    1 tree node -> 1 DAG node
+  declaration @5:5
+    n1   9
+    root: b = n1
+    1 tree node -> 1 DAG node
+  declaration @6:5
+    n1   7.0
+    root: c = n1
+    1 tree node -> 1 DAG node
+  honk @8:5
+    n1   "a > b:  "
+    n2   a
+    n3   b
+    n4   >            n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @9:5
+    n1   "a < b:  "
+    n2   a
+    n3   b
+    n4   <            n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @10:5
+    n1   "a >= 7: "
+    n2   a
+    n3   7
+    n4   >=           n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @11:5
+    n1   "a <= 6: "
+    n2   a
+    n3   6
+    n4   <=           n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @12:5
+    n1   "a == c: "
+    n2   a
+    n3   widen        n2
+    n4   c
+    n5   ==           n3, n4
+    root: honk n1, n5
+    5 tree nodes -> 5 DAG nodes
+  honk @13:5
+    n1   "a != b: "
+    n2   a
+    n3   b
+    n4   !=           n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @14:5
+    n1   "'A' < 'B': "
+    n2   'A'
+    n3   'B'
+    n4   <            n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @15:5
+    n1   "convoys equal: "
+    n2   "gt"   (shared: used 2 times)
+    n3   ==           n2, n2
+    root: honk n1, n3
+    4 tree nodes -> 3 DAG nodes
+  honk @16:5
+    n1   "on != off: "
+    n2   on
+    n3   off
+    n4   !=           n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-41)
+    n1   7                        <- a
+    n2   9                        <- b
+    n3   7.0                      <- c
+    n4   > n1 n2                  <- t1
+    n5   "a > b:  "
+    n6   < n1 n2                  <- t2
+    n7   "a < b:  "
+    n8   >= n1 n1                 <- t3
+    n9   "a >= 7: "
+    n10  6
+    n11  <= n1 n10                <- t4
+    n12  "a <= 6: "
+    n13  i2f n1                   <- t5
+    n14  == n13 n3                <- t6
+    n15  "a == c: "
+    n16  != n1 n2                 <- t7
+    n17  "a != b: "
+    n18  'A'
+    n19  'B'
+    n20  < n18 n19                <- t8
+    n21  "'A' < 'B': "
+    n22  "gt"
+    n23  == n22 n22               <- t9
+    n24  "convoys equal: "
+    n25  on
+    n26  off
+    n27  != n25 n26               <- t10
+    n28  "on != off: "
+    effects, in order:
+      print n5
+      print n4
+      println
+      print n7
+      print n6
+      println
+      print n9
+      print n8
+      println
+      print n12
+      print n11
+      println
+      print n15
+      print n14
+      println
+      print n17
+      print n16
+      println
+      print n21
+      print n20
+      println
+      print n24
+      print n23
+      println
+      print n28
+      print n27
+      println
+      return
+    41 instructions -> 10 operator nodes (0 common subexpressions reused)

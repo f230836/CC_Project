@@ -1,0 +1,507 @@
+Grammar: docs/grammar.bnf section LL1 — 70 non-terminals, 58 terminals (+ $), start symbol <program>
+
+Productions (143, plus the augmented production 0):
+    0  <S'> ::= <program>
+    1  <program> ::= <top_list>
+    2  <top_list> ::= <top_item> <top_list>
+    3  <top_list> ::= ε
+    4  <top_item> ::= <func_def>
+    5  <top_item> ::= <var_decl>
+    6  <func_def> ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>
+    7  <ret_type> ::= <type>
+    8  <ret_type> ::= "neutral"
+    9  <type> ::= "rpm"
+   10  <type> ::= "fuel"
+   11  <type> ::= "car"
+   12  <type> ::= "convoy"
+   13  <type> ::= "ignition"
+   14  <func_name> ::= IDENT
+   15  <func_name> ::= "ignite"
+   16  <params> ::= <param> <param_tail>
+   17  <params> ::= ε
+   18  <param_tail> ::= "," <param> <param_tail>
+   19  <param_tail> ::= ε
+   20  <param> ::= <type> IDENT <param_suffix>
+   21  <param_suffix> ::= "[" "]"
+   22  <param_suffix> ::= ε
+   23  <var_decl> ::= "bolted" <type> <declarator_list> ";"
+   24  <var_decl> ::= <type> <declarator_list> ";"
+   25  <declarator_list> ::= <declarator> <decl_tail>
+   26  <decl_tail> ::= "," <declarator> <decl_tail>
+   27  <decl_tail> ::= ε
+   28  <declarator> ::= IDENT <decl_suffix>
+   29  <decl_suffix> ::= "=" <expr>
+   30  <decl_suffix> ::= "[" INT_LIT "]" <array_init>
+   31  <decl_suffix> ::= ε
+   32  <array_init> ::= "=" "{" <expr_list> "}"
+   33  <array_init> ::= ε
+   34  <block> ::= "{" <stmt_list> "}"
+   35  <stmt_list> ::= <stmt> <stmt_list>
+   36  <stmt_list> ::= ε
+   37  <stmt> ::= <var_decl>
+   38  <stmt> ::= <ident_stmt>
+   39  <stmt> ::= <if_stmt>
+   40  <stmt> ::= <switch_stmt>
+   41  <stmt> ::= <for_stmt>
+   42  <stmt> ::= <while_stmt>
+   43  <stmt> ::= <do_while_stmt>
+   44  <stmt> ::= <break_stmt>
+   45  <stmt> ::= <continue_stmt>
+   46  <stmt> ::= <return_stmt>
+   47  <stmt> ::= <output_stmt>
+   48  <stmt> ::= <input_stmt>
+   49  <ident_stmt> ::= IDENT <ident_tail> ";"
+   50  <ident_tail> ::= "(" <args> ")"
+   51  <ident_tail> ::= <index_opt> <assign_op> <expr>
+   52  <assign_stmt> ::= IDENT <index_opt> <assign_op> <expr>
+   53  <lvalue> ::= IDENT <index_opt>
+   54  <index_opt> ::= "[" <expr> "]"
+   55  <index_opt> ::= ε
+   56  <assign_op> ::= "="
+   57  <assign_op> ::= "+="
+   58  <assign_op> ::= "-="
+   59  <assign_op> ::= "*="
+   60  <assign_op> ::= "/="
+   61  <assign_op> ::= "%="
+   62  <if_stmt> ::= "steer" "(" <expr> ")" <block> <else_part>
+   63  <else_part> ::= "detour" <else_tail>
+   64  <else_part> ::= ε
+   65  <else_tail> ::= <block>
+   66  <else_tail> ::= <if_stmt>
+   67  <switch_stmt> ::= "gearbox" "(" <expr> ")" "{" <gear_list> <idle_opt> "}"
+   68  <gear_list> ::= <gear_clause> <gear_list>
+   69  <gear_list> ::= ε
+   70  <gear_clause> ::= "gear" <label> ":" <stmt> <stmt_list>
+   71  <label> ::= INT_LIT
+   72  <label> ::= "-" INT_LIT
+   73  <label> ::= CHAR_LIT
+   74  <idle_opt> ::= "idle" ":" <stmt> <stmt_list>
+   75  <idle_opt> ::= ε
+   76  <for_stmt> ::= "laps" "(" <for_init> ";" <expr> ";" <assign_stmt> ")" <block>
+   77  <for_init> ::= <type> IDENT <init_opt>
+   78  <for_init> ::= <assign_stmt>
+   79  <init_opt> ::= "=" <expr>
+   80  <init_opt> ::= ε
+   81  <while_stmt> ::= "cruise" "(" <expr> ")" <block>
+   82  <do_while_stmt> ::= "rev" <block> "cruise" "(" <expr> ")" ";"
+   83  <break_stmt> ::= "brake" ";"
+   84  <continue_stmt> ::= "bypass" ";"
+   85  <return_stmt> ::= "exhaust" <return_value> ";"
+   86  <return_value> ::= <expr>
+   87  <return_value> ::= ε
+   88  <output_stmt> ::= "honk" "(" <expr_list> ")" ";"
+   89  <input_stmt> ::= "refuel" "(" <lvalue> ")" ";"
+   90  <args> ::= <expr_list>
+   91  <args> ::= ε
+   92  <expr_list> ::= <expr> <expr_tail>
+   93  <expr_tail> ::= "," <expr> <expr_tail>
+   94  <expr_tail> ::= ε
+   95  <expr> ::= <or_expr>
+   96  <or_expr> ::= <and_expr> <or_tail>
+   97  <or_tail> ::= "or" <and_expr> <or_tail>
+   98  <or_tail> ::= ε
+   99  <and_expr> ::= <eq_expr> <and_tail>
+  100  <and_tail> ::= "and" <eq_expr> <and_tail>
+  101  <and_tail> ::= ε
+  102  <eq_expr> ::= <rel_expr> <eq_tail>
+  103  <eq_tail> ::= <eq_op> <rel_expr>
+  104  <eq_tail> ::= ε
+  105  <eq_op> ::= "=="
+  106  <eq_op> ::= "!="
+  107  <rel_expr> ::= <add_expr> <rel_tail>
+  108  <rel_tail> ::= <rel_op> <add_expr>
+  109  <rel_tail> ::= ε
+  110  <rel_op> ::= "<"
+  111  <rel_op> ::= "<="
+  112  <rel_op> ::= ">"
+  113  <rel_op> ::= ">="
+  114  <add_expr> ::= <mul_expr> <add_tail>
+  115  <add_tail> ::= <add_op> <mul_expr> <add_tail>
+  116  <add_tail> ::= ε
+  117  <add_op> ::= "+"
+  118  <add_op> ::= "-"
+  119  <mul_expr> ::= <unary_expr> <mul_tail>
+  120  <mul_tail> ::= <mul_op> <unary_expr> <mul_tail>
+  121  <mul_tail> ::= ε
+  122  <mul_op> ::= "*"
+  123  <mul_op> ::= "/"
+  124  <mul_op> ::= "%"
+  125  <unary_expr> ::= "-" <unary_expr>
+  126  <unary_expr> ::= "not" <unary_expr>
+  127  <unary_expr> ::= <primary>
+  128  <primary> ::= IDENT <ident_suffix>
+  129  <primary> ::= <cast_type> "(" <expr> ")"
+  130  <primary> ::= "(" <expr> ")"
+  131  <primary> ::= <literal>
+  132  <ident_suffix> ::= "[" <expr> "]"
+  133  <ident_suffix> ::= "(" <args> ")"
+  134  <ident_suffix> ::= ε
+  135  <cast_type> ::= "rpm"
+  136  <cast_type> ::= "fuel"
+  137  <cast_type> ::= "car"
+  138  <literal> ::= INT_LIT
+  139  <literal> ::= FLOAT_LIT
+  140  <literal> ::= CHAR_LIT
+  141  <literal> ::= STRING_LIT
+  142  <literal> ::= "on"
+  143  <literal> ::= "off"
+
+FIRST and FOLLOW sets
+  FIRST(<program>) = { engine, rpm, fuel, car, convoy, ignition, bolted, ε }
+  FIRST(<top_list>) = { engine, rpm, fuel, car, convoy, ignition, bolted, ε }
+  FIRST(<top_item>) = { engine, rpm, fuel, car, convoy, ignition, bolted }
+  FIRST(<func_def>) = { engine }
+  FIRST(<var_decl>) = { rpm, fuel, car, convoy, ignition, bolted }
+  FIRST(<ret_type>) = { neutral, rpm, fuel, car, convoy, ignition }
+  FIRST(<func_name>) = { IDENT, ignite }
+  FIRST(<params>) = { rpm, fuel, car, convoy, ignition, ε }
+  FIRST(<block>) = { { }
+  FIRST(<type>) = { rpm, fuel, car, convoy, ignition }
+  FIRST(<param>) = { rpm, fuel, car, convoy, ignition }
+  FIRST(<param_tail>) = { ,, ε }
+  FIRST(<param_suffix>) = { [, ε }
+  FIRST(<declarator_list>) = { IDENT }
+  FIRST(<declarator>) = { IDENT }
+  FIRST(<decl_tail>) = { ,, ε }
+  FIRST(<decl_suffix>) = { [, =, ε }
+  FIRST(<expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<array_init>) = { =, ε }
+  FIRST(<expr_list>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<stmt_list>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, steer, gearbox, laps, cruise, rev, brake, bypass, exhaust, honk, refuel, ε }
+  FIRST(<stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, steer, gearbox, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FIRST(<ident_stmt>) = { IDENT }
+  FIRST(<if_stmt>) = { steer }
+  FIRST(<switch_stmt>) = { gearbox }
+  FIRST(<for_stmt>) = { laps }
+  FIRST(<while_stmt>) = { cruise }
+  FIRST(<do_while_stmt>) = { rev }
+  FIRST(<break_stmt>) = { brake }
+  FIRST(<continue_stmt>) = { bypass }
+  FIRST(<return_stmt>) = { exhaust }
+  FIRST(<output_stmt>) = { honk }
+  FIRST(<input_stmt>) = { refuel }
+  FIRST(<ident_tail>) = { (, [, =, +=, -=, *=, /=, %= }
+  FIRST(<args>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off, ε }
+  FIRST(<index_opt>) = { [, ε }
+  FIRST(<assign_op>) = { =, +=, -=, *=, /=, %= }
+  FIRST(<assign_stmt>) = { IDENT }
+  FIRST(<lvalue>) = { IDENT }
+  FIRST(<else_part>) = { detour, ε }
+  FIRST(<else_tail>) = { {, steer }
+  FIRST(<gear_list>) = { gear, ε }
+  FIRST(<idle_opt>) = { idle, ε }
+  FIRST(<gear_clause>) = { gear }
+  FIRST(<label>) = { INT_LIT, -, CHAR_LIT }
+  FIRST(<for_init>) = { rpm, fuel, car, convoy, ignition, IDENT }
+  FIRST(<init_opt>) = { =, ε }
+  FIRST(<return_value>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off, ε }
+  FIRST(<expr_tail>) = { ,, ε }
+  FIRST(<or_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<and_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<or_tail>) = { or, ε }
+  FIRST(<eq_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<and_tail>) = { and, ε }
+  FIRST(<rel_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<eq_tail>) = { ==, !=, ε }
+  FIRST(<eq_op>) = { ==, != }
+  FIRST(<add_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<rel_tail>) = { <, <=, >, >=, ε }
+  FIRST(<rel_op>) = { <, <=, >, >= }
+  FIRST(<mul_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<add_tail>) = { -, +, ε }
+  FIRST(<add_op>) = { -, + }
+  FIRST(<unary_expr>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<mul_tail>) = { *, /, %, ε }
+  FIRST(<mul_op>) = { *, /, % }
+  FIRST(<primary>) = { (, rpm, fuel, car, IDENT, INT_LIT, CHAR_LIT, FLOAT_LIT, STRING_LIT, on, off }
+  FIRST(<ident_suffix>) = { (, [, ε }
+  FIRST(<cast_type>) = { rpm, fuel, car }
+  FIRST(<literal>) = { INT_LIT, CHAR_LIT, FLOAT_LIT, STRING_LIT, on, off }
+
+  FOLLOW(<program>) = { $ }
+  FOLLOW(<top_list>) = { $ }
+  FOLLOW(<top_item>) = { engine, rpm, fuel, car, convoy, ignition, bolted, $ }
+  FOLLOW(<func_def>) = { engine, rpm, fuel, car, convoy, ignition, bolted, $ }
+  FOLLOW(<var_decl>) = { engine, rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel, $ }
+  FOLLOW(<ret_type>) = { IDENT, ignite }
+  FOLLOW(<func_name>) = { ( }
+  FOLLOW(<params>) = { ) }
+  FOLLOW(<block>) = { engine, rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, detour, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel, $ }
+  FOLLOW(<type>) = { IDENT, ignite }
+  FOLLOW(<param>) = { ), , }
+  FOLLOW(<param_tail>) = { ) }
+  FOLLOW(<param_suffix>) = { ), , }
+  FOLLOW(<declarator_list>) = { ; }
+  FOLLOW(<declarator>) = { ,, ; }
+  FOLLOW(<decl_tail>) = { ; }
+  FOLLOW(<decl_suffix>) = { ,, ; }
+  FOLLOW(<expr>) = { ), ,, ], ;, } }
+  FOLLOW(<array_init>) = { ,, ; }
+  FOLLOW(<expr_list>) = { ), } }
+  FOLLOW(<stmt_list>) = { }, gear, idle }
+  FOLLOW(<stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<ident_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<if_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<switch_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<for_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<while_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<do_while_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<break_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<continue_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<return_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<output_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<input_stmt>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<ident_tail>) = { ; }
+  FOLLOW(<args>) = { ) }
+  FOLLOW(<index_opt>) = { ), =, +=, -=, *=, /=, %= }
+  FOLLOW(<assign_op>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FOLLOW(<assign_stmt>) = { ), ; }
+  FOLLOW(<lvalue>) = { ) }
+  FOLLOW(<else_part>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<else_tail>) = { rpm, fuel, car, convoy, ignition, IDENT, bolted, }, steer, gearbox, gear, idle, laps, cruise, rev, brake, bypass, exhaust, honk, refuel }
+  FOLLOW(<gear_list>) = { }, idle }
+  FOLLOW(<idle_opt>) = { } }
+  FOLLOW(<gear_clause>) = { }, gear, idle }
+  FOLLOW(<label>) = { : }
+  FOLLOW(<for_init>) = { ; }
+  FOLLOW(<init_opt>) = { ; }
+  FOLLOW(<return_value>) = { ; }
+  FOLLOW(<expr_tail>) = { ), } }
+  FOLLOW(<or_expr>) = { ), ,, ], ;, } }
+  FOLLOW(<and_expr>) = { ), ,, ], ;, }, or }
+  FOLLOW(<or_tail>) = { ), ,, ], ;, } }
+  FOLLOW(<eq_expr>) = { ), ,, ], ;, }, or, and }
+  FOLLOW(<and_tail>) = { ), ,, ], ;, }, or }
+  FOLLOW(<rel_expr>) = { ), ,, ], ;, }, or, and, ==, != }
+  FOLLOW(<eq_tail>) = { ), ,, ], ;, }, or, and }
+  FOLLOW(<eq_op>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FOLLOW(<add_expr>) = { ), ,, ], ;, }, or, and, ==, !=, <, <=, >, >= }
+  FOLLOW(<rel_tail>) = { ), ,, ], ;, }, or, and, ==, != }
+  FOLLOW(<rel_op>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FOLLOW(<mul_expr>) = { ), ,, ], ;, }, -, or, and, ==, !=, <, <=, >, >=, + }
+  FOLLOW(<add_tail>) = { ), ,, ], ;, }, or, and, ==, !=, <, <=, >, >= }
+  FOLLOW(<add_op>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FOLLOW(<unary_expr>) = { ), ,, ], ;, }, -, or, and, ==, !=, <, <=, >, >=, +, *, /, % }
+  FOLLOW(<mul_tail>) = { ), ,, ], ;, }, -, or, and, ==, !=, <, <=, >, >=, + }
+  FOLLOW(<mul_op>) = { (, rpm, fuel, car, IDENT, INT_LIT, -, CHAR_LIT, not, FLOAT_LIT, STRING_LIT, on, off }
+  FOLLOW(<primary>) = { ), ,, ], ;, }, -, or, and, ==, !=, <, <=, >, >=, +, *, /, % }
+  FOLLOW(<ident_suffix>) = { ), ,, ], ;, }, -, or, and, ==, !=, <, <=, >, >=, +, *, /, % }
+  FOLLOW(<cast_type>) = { ( }
+  FOLLOW(<literal>) = { ), ,, ], ;, }, -, or, and, ==, !=, <, <=, >, >=, +, *, /, % }
+
+LL(1) parsing table M[A, t]  (cell = production number; a cell with two numbers is a conflict)
+  <program>
+        1 on engine rpm fuel car convoy ignition bolted $    (<program> ::= <top_list>)
+  <top_list>
+        2 on engine rpm fuel car convoy ignition bolted    (<top_list> ::= <top_item> <top_list>)
+        3 on $    (<top_list> ::= ε)
+  <top_item>
+        4 on engine    (<top_item> ::= <func_def>)
+        5 on rpm fuel car convoy ignition bolted    (<top_item> ::= <var_decl>)
+  <func_def>
+        6 on engine    (<func_def> ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>)
+  <var_decl>
+       23 on bolted    (<var_decl> ::= "bolted" <type> <declarator_list> ";")
+       24 on rpm fuel car convoy ignition    (<var_decl> ::= <type> <declarator_list> ";")
+  <ret_type>
+        7 on rpm fuel car convoy ignition    (<ret_type> ::= <type>)
+        8 on neutral    (<ret_type> ::= "neutral")
+  <func_name>
+       14 on IDENT    (<func_name> ::= IDENT)
+       15 on ignite    (<func_name> ::= "ignite")
+  <params>
+       16 on rpm fuel car convoy ignition    (<params> ::= <param> <param_tail>)
+       17 on )    (<params> ::= ε)
+  <block>
+       34 on {    (<block> ::= "{" <stmt_list> "}")
+  <type>
+        9 on rpm    (<type> ::= "rpm")
+       10 on fuel    (<type> ::= "fuel")
+       11 on car    (<type> ::= "car")
+       12 on convoy    (<type> ::= "convoy")
+       13 on ignition    (<type> ::= "ignition")
+  <param>
+       20 on rpm fuel car convoy ignition    (<param> ::= <type> IDENT <param_suffix>)
+  <param_tail>
+       18 on ,    (<param_tail> ::= "," <param> <param_tail>)
+       19 on )    (<param_tail> ::= ε)
+  <param_suffix>
+       21 on [    (<param_suffix> ::= "[" "]")
+       22 on ) ,    (<param_suffix> ::= ε)
+  <declarator_list>
+       25 on IDENT    (<declarator_list> ::= <declarator> <decl_tail>)
+  <declarator>
+       28 on IDENT    (<declarator> ::= IDENT <decl_suffix>)
+  <decl_tail>
+       26 on ,    (<decl_tail> ::= "," <declarator> <decl_tail>)
+       27 on ;    (<decl_tail> ::= ε)
+  <decl_suffix>
+       29 on =    (<decl_suffix> ::= "=" <expr>)
+       30 on [    (<decl_suffix> ::= "[" INT_LIT "]" <array_init>)
+       31 on , ;    (<decl_suffix> ::= ε)
+  <expr>
+       95 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<expr> ::= <or_expr>)
+  <array_init>
+       32 on =    (<array_init> ::= "=" "{" <expr_list> "}")
+       33 on , ;    (<array_init> ::= ε)
+  <expr_list>
+       92 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<expr_list> ::= <expr> <expr_tail>)
+  <stmt_list>
+       35 on rpm fuel car convoy ignition IDENT bolted steer gearbox laps cruise rev brake bypass exhaust honk refuel    (<stmt_list> ::= <stmt> <stmt_list>)
+       36 on } gear idle    (<stmt_list> ::= ε)
+  <stmt>
+       37 on rpm fuel car convoy ignition bolted    (<stmt> ::= <var_decl>)
+       38 on IDENT    (<stmt> ::= <ident_stmt>)
+       39 on steer    (<stmt> ::= <if_stmt>)
+       40 on gearbox    (<stmt> ::= <switch_stmt>)
+       41 on laps    (<stmt> ::= <for_stmt>)
+       42 on cruise    (<stmt> ::= <while_stmt>)
+       43 on rev    (<stmt> ::= <do_while_stmt>)
+       44 on brake    (<stmt> ::= <break_stmt>)
+       45 on bypass    (<stmt> ::= <continue_stmt>)
+       46 on exhaust    (<stmt> ::= <return_stmt>)
+       47 on honk    (<stmt> ::= <output_stmt>)
+       48 on refuel    (<stmt> ::= <input_stmt>)
+  <ident_stmt>
+       49 on IDENT    (<ident_stmt> ::= IDENT <ident_tail> ";")
+  <if_stmt>
+       62 on steer    (<if_stmt> ::= "steer" "(" <expr> ")" <block> <else_part>)
+  <switch_stmt>
+       67 on gearbox    (<switch_stmt> ::= "gearbox" "(" <expr> ")" "{" <gear_list> <idle_opt> "}")
+  <for_stmt>
+       76 on laps    (<for_stmt> ::= "laps" "(" <for_init> ";" <expr> ";" <assign_stmt> ")" <block>)
+  <while_stmt>
+       81 on cruise    (<while_stmt> ::= "cruise" "(" <expr> ")" <block>)
+  <do_while_stmt>
+       82 on rev    (<do_while_stmt> ::= "rev" <block> "cruise" "(" <expr> ")" ";")
+  <break_stmt>
+       83 on brake    (<break_stmt> ::= "brake" ";")
+  <continue_stmt>
+       84 on bypass    (<continue_stmt> ::= "bypass" ";")
+  <return_stmt>
+       85 on exhaust    (<return_stmt> ::= "exhaust" <return_value> ";")
+  <output_stmt>
+       88 on honk    (<output_stmt> ::= "honk" "(" <expr_list> ")" ";")
+  <input_stmt>
+       89 on refuel    (<input_stmt> ::= "refuel" "(" <lvalue> ")" ";")
+  <ident_tail>
+       50 on (    (<ident_tail> ::= "(" <args> ")")
+       51 on [ = += -= *= /= %=    (<ident_tail> ::= <index_opt> <assign_op> <expr>)
+  <args>
+       90 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<args> ::= <expr_list>)
+       91 on )    (<args> ::= ε)
+  <index_opt>
+       54 on [    (<index_opt> ::= "[" <expr> "]")
+       55 on ) = += -= *= /= %=    (<index_opt> ::= ε)
+  <assign_op>
+       56 on =    (<assign_op> ::= "=")
+       57 on +=    (<assign_op> ::= "+=")
+       58 on -=    (<assign_op> ::= "-=")
+       59 on *=    (<assign_op> ::= "*=")
+       60 on /=    (<assign_op> ::= "/=")
+       61 on %=    (<assign_op> ::= "%=")
+  <assign_stmt>
+       52 on IDENT    (<assign_stmt> ::= IDENT <index_opt> <assign_op> <expr>)
+  <lvalue>
+       53 on IDENT    (<lvalue> ::= IDENT <index_opt>)
+  <else_part>
+       63 on detour    (<else_part> ::= "detour" <else_tail>)
+       64 on rpm fuel car convoy ignition IDENT bolted } steer gearbox gear idle laps cruise rev brake bypass exhaust honk refuel    (<else_part> ::= ε)
+  <else_tail>
+       65 on {    (<else_tail> ::= <block>)
+       66 on steer    (<else_tail> ::= <if_stmt>)
+  <gear_list>
+       68 on gear    (<gear_list> ::= <gear_clause> <gear_list>)
+       69 on } idle    (<gear_list> ::= ε)
+  <idle_opt>
+       74 on idle    (<idle_opt> ::= "idle" ":" <stmt> <stmt_list>)
+       75 on }    (<idle_opt> ::= ε)
+  <gear_clause>
+       70 on gear    (<gear_clause> ::= "gear" <label> ":" <stmt> <stmt_list>)
+  <label>
+       71 on INT_LIT    (<label> ::= INT_LIT)
+       72 on -    (<label> ::= "-" INT_LIT)
+       73 on CHAR_LIT    (<label> ::= CHAR_LIT)
+  <for_init>
+       77 on rpm fuel car convoy ignition    (<for_init> ::= <type> IDENT <init_opt>)
+       78 on IDENT    (<for_init> ::= <assign_stmt>)
+  <init_opt>
+       79 on =    (<init_opt> ::= "=" <expr>)
+       80 on ;    (<init_opt> ::= ε)
+  <return_value>
+       86 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<return_value> ::= <expr>)
+       87 on ;    (<return_value> ::= ε)
+  <expr_tail>
+       93 on ,    (<expr_tail> ::= "," <expr> <expr_tail>)
+       94 on ) }    (<expr_tail> ::= ε)
+  <or_expr>
+       96 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<or_expr> ::= <and_expr> <or_tail>)
+  <and_expr>
+       99 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<and_expr> ::= <eq_expr> <and_tail>)
+  <or_tail>
+       97 on or    (<or_tail> ::= "or" <and_expr> <or_tail>)
+       98 on ) , ] ; }    (<or_tail> ::= ε)
+  <eq_expr>
+      102 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<eq_expr> ::= <rel_expr> <eq_tail>)
+  <and_tail>
+      100 on and    (<and_tail> ::= "and" <eq_expr> <and_tail>)
+      101 on ) , ] ; } or    (<and_tail> ::= ε)
+  <rel_expr>
+      107 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<rel_expr> ::= <add_expr> <rel_tail>)
+  <eq_tail>
+      103 on == !=    (<eq_tail> ::= <eq_op> <rel_expr>)
+      104 on ) , ] ; } or and    (<eq_tail> ::= ε)
+  <eq_op>
+      105 on ==    (<eq_op> ::= "==")
+      106 on !=    (<eq_op> ::= "!=")
+  <add_expr>
+      114 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<add_expr> ::= <mul_expr> <add_tail>)
+  <rel_tail>
+      108 on < <= > >=    (<rel_tail> ::= <rel_op> <add_expr>)
+      109 on ) , ] ; } or and == !=    (<rel_tail> ::= ε)
+  <rel_op>
+      110 on <    (<rel_op> ::= "<")
+      111 on <=    (<rel_op> ::= "<=")
+      112 on >    (<rel_op> ::= ">")
+      113 on >=    (<rel_op> ::= ">=")
+  <mul_expr>
+      119 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<mul_expr> ::= <unary_expr> <mul_tail>)
+  <add_tail>
+      115 on - +    (<add_tail> ::= <add_op> <mul_expr> <add_tail>)
+      116 on ) , ] ; } or and == != < <= > >=    (<add_tail> ::= ε)
+  <add_op>
+      117 on +    (<add_op> ::= "+")
+      118 on -    (<add_op> ::= "-")
+  <unary_expr>
+      125 on -    (<unary_expr> ::= "-" <unary_expr>)
+      126 on not    (<unary_expr> ::= "not" <unary_expr>)
+      127 on ( rpm fuel car IDENT INT_LIT CHAR_LIT FLOAT_LIT STRING_LIT on off    (<unary_expr> ::= <primary>)
+  <mul_tail>
+      120 on * / %    (<mul_tail> ::= <mul_op> <unary_expr> <mul_tail>)
+      121 on ) , ] ; } - or and == != < <= > >= +    (<mul_tail> ::= ε)
+  <mul_op>
+      122 on *    (<mul_op> ::= "*")
+      123 on /    (<mul_op> ::= "/")
+      124 on %    (<mul_op> ::= "%")
+  <primary>
+      128 on IDENT    (<primary> ::= IDENT <ident_suffix>)
+      129 on rpm fuel car    (<primary> ::= <cast_type> "(" <expr> ")")
+      130 on (    (<primary> ::= "(" <expr> ")")
+      131 on INT_LIT CHAR_LIT FLOAT_LIT STRING_LIT on off    (<primary> ::= <literal>)
+  <ident_suffix>
+      132 on [    (<ident_suffix> ::= "[" <expr> "]")
+      133 on (    (<ident_suffix> ::= "(" <args> ")")
+      134 on ) , ] ; } - or and == != < <= > >= + * / %    (<ident_suffix> ::= ε)
+  <cast_type>
+      135 on rpm    (<cast_type> ::= "rpm")
+      136 on fuel    (<cast_type> ::= "fuel")
+      137 on car    (<cast_type> ::= "car")
+  <literal>
+      138 on INT_LIT    (<literal> ::= INT_LIT)
+      139 on FLOAT_LIT    (<literal> ::= FLOAT_LIT)
+      140 on CHAR_LIT    (<literal> ::= CHAR_LIT)
+      141 on STRING_LIT    (<literal> ::= STRING_LIT)
+      142 on on    (<literal> ::= "on")
+      143 on off    (<literal> ::= "off")
+  0 conflicts: the grammar is LL(1)
+

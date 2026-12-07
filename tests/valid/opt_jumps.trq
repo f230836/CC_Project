@@ -1,0 +1,16 @@
+# Phase 6: jump optimization: a jump to a jump goes straight to the final
+# target, a jump to the next instruction is removed, and labels that no
+# jump uses are dropped.
+engine neutral ignite() {
+    rpm n;
+    refuel(n);
+    laps (rpm i = 0; i < n; i += 1) {
+        steer (i == 2) {
+            bypass;
+        }
+        steer (i > 3) {
+            brake;
+        }
+        honk(i);
+    }
+}

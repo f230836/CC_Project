@@ -1,0 +1,277 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 0                  2  1: calls = 0
+     1  STG     [g+0], R0              2  2: call ignite$, 0
+     2  CALL    ignite$, 0             2  
+     3  RET                            1  3: return
+  register allocation (value -> registers it was given):
+    calls -> R0
+  loads 1, stores 1, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 7 before peephole, 7 after (4 -> 4 instructions)
+
+function f$r  (1 param, 2 frame slots: 1 for variables + 1 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDG     R0, [g+0]              2  1: calls = calls + 1
+     1  ADDI    R1, R0, #1             2  
+     2  LD      R0, [fp+0]             2  2: t1 = x * 2
+     3  ADD     R2, R0, R0             1  
+     4  STG     [g+0], R1              2  3: return t1
+     5  RET     R2                     1  
+  register allocation (value -> registers it was given):
+    calls -> R0, R1
+    x -> R0
+    t1 -> R2
+  loads 2, stores 1, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization):
+    strength reduction: MULI    R2, R0, #2  ->  ADD     R2, R0, R0
+  cost: 12 before peephole, 10 after (6 -> 6 instructions)
+
+function sum12$rrrrrrrrrrrr  (12 params, 34 frame slots: 12 for variables + 22 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+1]             2  1: t1 = 2 * b
+     1  ADD     R1, R0, R0             1  
+     2  LD      R2, [fp+0]             2  2: t2 = a + t1
+     3  ADD     R3, R2, R1             1  
+     4  LD      R4, [fp+2]             2  3: t3 = 3 * c
+     5  MULI    R5, R4, #3             3  
+     6  ADD     R6, R3, R5             1  4: t4 = t2 + t3
+     7  LD      R7, [fp+3]             2  5: t5 = 4 * d
+     8  MULI    R0, R7, #4             3  
+     9  ADD     R0, R6, R0             1  6: t6 = t4 + t5
+    10  LD      R1, [fp+4]             2  7: t7 = 5 * e
+    11  MULI    R1, R1, #5             3  
+    12  ADD     R0, R0, R1             1  8: t8 = t6 + t7
+    13  LD      R1, [fp+5]             2  9: t9 = 6 * f1
+    14  MULI    R1, R1, #6             3  
+    15  ADD     R0, R0, R1             1  10: t10 = t8 + t9
+    16  LD      R1, [fp+6]             2  11: t11 = 7 * g
+    17  MULI    R1, R1, #7             3  
+    18  ADD     R0, R0, R1             1  12: t12 = t10 + t11
+    19  LD      R1, [fp+7]             2  13: t13 = 8 * h
+    20  MULI    R1, R1, #8             3  
+    21  ADD     R0, R0, R1             1  14: t14 = t12 + t13
+    22  LD      R1, [fp+8]             2  15: t15 = 9 * i
+    23  MULI    R1, R1, #9             3  
+    24  ADD     R0, R0, R1             1  16: t16 = t14 + t15
+    25  LD      R1, [fp+9]             2  17: t17 = 10 * j
+    26  MULI    R1, R1, #10            3  
+    27  ADD     R0, R0, R1             1  18: t18 = t16 + t17
+    28  LD      R1, [fp+10]            2  19: t19 = 11 * k
+    29  MULI    R1, R1, #11            3  
+    30  ADD     R0, R0, R1             1  20: t20 = t18 + t19
+    31  LD      R1, [fp+11]            2  21: t21 = 12 * l
+    32  MULI    R1, R1, #12            3  
+    33  ADD     R0, R0, R1             1  22: t22 = t20 + t21
+    34  RET     R0                     1  23: return t22
+  register allocation (value -> registers it was given):
+    b -> R0
+    a -> R2
+    c -> R4
+    d -> R7
+    e -> R1
+    f1 -> R1
+    g -> R1
+    h -> R1
+    i -> R1
+    j -> R1
+    k -> R1
+    l -> R1
+    t1 -> R1
+    t2 -> R3
+    t3 -> R5
+    t4 -> R6
+    t5 -> R0
+    t6 -> R0
+    t7 -> R1
+    t8 -> R0
+    t9 -> R1
+    t10 -> R0
+    t11 -> R1
+    t12 -> R0
+    t13 -> R1
+    t14 -> R0
+    t15 -> R1
+    t16 -> R0
+    t17 -> R1
+    t18 -> R0
+    t19 -> R1
+    t20 -> R0
+    t21 -> R1
+    t22 -> R0
+  loads 12, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 1 expression tree, 0 reordered
+  peephole (machine-dependent optimization):
+    strength reduction: MULI    R1, R0, #2  ->  ADD     R1, R0, R0
+  cost: 69 before peephole, 67 after (35 -> 35 instructions)
+
+function half$f  (1 param, 2 frame slots: 1 for variables + 1 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: t1 = v / 2.0
+     1  LDC     R1, 2.0                2  
+     2  FDIV    R2, R0, R1             4  
+     3  RET     R2                     1  2: return t1
+  register allocation (value -> registers it was given):
+    v -> R0
+    t1 -> R2
+  loads 2, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 9 before peephole, 9 after (4 -> 4 instructions)
+
+function ignite$  (0 params, 28 frame slots: 9 for variables + 19 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 1                  2  1: param 1
+     1  ARG     R0                     1  
+     2  CALL    R0, f$r, 1             2  2: t1 = call f$r, 1
+     3  LDC     R1, 2                  2  3: param 2
+     4  ARG     R1                     1  
+     5  ST      [fp+9], R0             2  4: t2 = call f$r, 1
+     6  CALL    R0, f$r, 1             2  
+     7  LDC     R1, 4                  2  5: param 4
+     8  ARG     R1                     1  
+     9  ST      [fp+10], R0            2  6: t3 = call f$r, 1
+    10  CALL    R0, f$r, 1             2  
+    11  ADDI    R1, R0, #3             2  7: t4 = 3 + t3
+    12  LD      R2, [fp+10]            2  8: t5 = t2 * t4
+    13  MUL     R3, R2, R1             2  
+    14  LD      R4, [fp+9]             2  9: t6 = t1 + t5
+    15  ADD     R5, R4, R3             1  
+    16  PRINT   R5                     1  10: print t6
+    17  PRINTLN                        1  11: println
+    18  LDG     R6, [g+0]              2  12: print calls
+    19  PRINT   R6                     1  
+    20  PRINTLN                        1  13: println
+    21  LDC     R7, 1                  2  14: param 1
+    22  ARG     R7                     1  
+    23  ARG     R7                     1  15: param 1
+    24  ARG     R7                     1  16: param 1
+    25  ARG     R7                     1  17: param 1
+    26  ARG     R7                     1  18: param 1
+    27  ARG     R7                     1  19: param 1
+    28  ARG     R7                     1  20: param 1
+    29  ARG     R7                     1  21: param 1
+    30  ARG     R7                     1  22: param 1
+    31  ARG     R7                     1  23: param 1
+    32  ARG     R7                     1  24: param 1
+    33  ARG     R7                     1  25: param 1
+    34  CALL    R0, sum12$rrrrrrrrrrrr, 12   2  26: t7 = call sum12$rrrrrrrrrrrr, 12
+    35  PRINT   R0                     1  27: print t7
+    36  PRINTLN                        1  28: println
+    37  LDC     R1, 1                  2  29: param 1
+    38  ARG     R1                     1  
+    39  CALL    R0, f$r, 1             2  30: t8 = call f$r, 1
+    40  LDC     R1, 2                  2  31: param 2
+    41  ARG     R1                     1  
+    42  ST      [fp+16], R0            2  32: t9 = call f$r, 1
+    43  CALL    R0, f$r, 1             2  
+    44  LDC     R1, 3                  2  33: param 3
+    45  ARG     R1                     1  
+    46  ST      [fp+17], R0            2  34: t10 = call f$r, 1
+    47  CALL    R0, f$r, 1             2  
+    48  LDC     R1, 4                  2  35: param 4
+    49  ARG     R1                     1  
+    50  ST      [fp+18], R0            2  36: t11 = call f$r, 1
+    51  CALL    R0, f$r, 1             2  
+    52  LDC     R1, 1                  2  37: param 1
+    53  ARG     R1                     1  
+    54  LDC     R2, 2                  2  38: param 2
+    55  ARG     R2                     1  
+    56  LDC     R3, 3                  2  39: param 3
+    57  ARG     R3                     1  
+    58  LDC     R4, 4                  2  40: param 4
+    59  ARG     R4                     1  
+    60  LD      R5, [fp+16]            2  41: param t8
+    61  ARG     R5                     1  
+    62  LD      R6, [fp+17]            2  42: param t9
+    63  ARG     R6                     1  
+    64  LD      R7, [fp+18]            2  43: param t10
+    65  ARG     R7                     1  
+    66  ARG     R0                     1  44: param t11
+    67  ARG     R1                     1  45: param 1
+    68  ARG     R2                     1  46: param 2
+    69  ARG     R3                     1  47: param 3
+    70  ARG     R4                     1  48: param 4
+    71  CALL    R0, sum12$rrrrrrrrrrrr, 12   2  49: t12 = call sum12$rrrrrrrrrrrr, 12
+    72  PRINT   R0                     1  50: print t12
+    73  PRINTLN                        1  51: println
+    74  LDC     R1, 3.0                2  52: param 3.0
+    75  ARG     R1                     1  
+    76  CALL    R0, half$f, 1          2  53: t13 = call half$f, 1
+    77  LDC     R1, 3.0                2  54: param 3.0
+    78  ARG     R1                     1  
+    79  ST      [fp+21], R0            2  55: t14 = call half$f, 1
+    80  CALL    R0, half$f, 1          2  
+    81  ARG     R0                     1  56: param t14
+    82  CALL    R0, half$f, 1          2  57: t15 = call half$f, 1
+    83  LD      R1, [fp+21]            2  58: r = t13 + t15
+    84  FADD    R2, R1, R0             1  
+    85  PRINT   R2                     1  59: print r
+    86  LDC     R3, " "                2  60: print " "
+    87  PRINT   R3                     1  
+    88  LDC     R4, 'Q'                2  61: print 'Q'
+    89  PRINT   R4                     1  
+    90  PRINT   R3                     1  62: print " "
+    91  LDC     R5, on                 2  63: print on
+    92  PRINT   R5                     1  
+    93  PRINT   R3                     1  64: print " "
+    94  LDC     R6, "ok"               2  65: print "ok"
+    95  PRINT   R6                     1  
+    96  PRINT   R3                     1  66: print " "
+    97  LDC     R7, 3.0                2  67: print 3.0
+    98  PRINT   R7                     1  
+    99  PRINTLN                        1  68: println
+   100  LDC     R0, 1                  2  69: param 1
+   101  ARG     R0                     1  
+   102  CALL    R0, f$r, 1             2  70: t16 = call f$r, 1
+   103  ARG     R0                     1  71: param t16
+   104  CALL    R0, f$r, 1             2  72: t17 = call f$r, 1
+   105  ARG     R0                     1  73: param t17
+   106  CALL    R0, f$r, 1             2  74: t18 = call f$r, 1
+   107  ARG     R0                     1  75: param t18
+   108  CALL    R0, f$r, 1             2  76: t19 = call f$r, 1
+   109  PRINT   R0                     1  77: print t19
+   110  LDC     R1, " "                2  78: print " "
+   111  PRINT   R1                     1  
+   112  LDG     R2, [g+0]              2  79: print calls
+   113  PRINT   R2                     1  
+   114  PRINTLN                        1  80: println
+   115  RET                            1  81: return
+  register allocation (value -> registers it was given):
+    calls -> R2, R6
+    r -> R2
+    t1 -> R0, R4
+    t2 -> R0, R2
+    t3 -> R0
+    t4 -> R1
+    t5 -> R3
+    t6 -> R5
+    t7 -> R0
+    t8 -> R0, R5
+    t9 -> R0, R6
+    t10 -> R0, R7
+    t11 -> R0
+    t12 -> R0
+    t13 -> R0, R1
+    t14 -> R0
+    t15 -> R0
+    t16 -> R0
+    t17 -> R0
+    t18 -> R0
+    t19 -> R0
+  loads 29, stores 6, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 1 expression tree, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 169 before peephole, 169 after (116 -> 116 instructions)
+
+program cost: 266 before peephole, 262 after

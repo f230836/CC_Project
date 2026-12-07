@@ -1,0 +1,143 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function factorial$r: 3 basic blocks
+  B1  (instructions 1-1)  entry
+       1  if n > 1 goto L1
+    predecessors: -
+    successors:   B3, B2
+  B2  (instructions 2-2)
+       2  return 1
+    predecessors: B1
+    successors:   - exit
+  B3  (instructions 3-8)
+       3  L1:
+       4  t1 = n - 1
+       5  param t1
+       6  t2 = call factorial$r, 1
+       7  t3 = n * t2
+       8  return t3
+    predecessors: B1
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B3
+    B1 -->|fall| B2
+    B2 --> exit
+    B3 --> exit
+
+function average$rr: 1 basic block
+  B1  (instructions 1-4)  entry
+       1  t1 = a + b
+       2  t2 = i2f t1
+       3  t3 = t2 / 2.0
+       4  return t3
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function average$ff: 1 basic block
+  B1  (instructions 1-3)  entry
+       1  t1 = a + b
+       2  t2 = t1 / 2.0
+       3  return t2
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 10 basic blocks
+  B1  (instructions 1-18)  entry
+       1  SIZE = 3
+       2  grade = 'A'
+       3  started = on
+       4  param 5
+       5  t1 = call factorial$r, 1
+       6  print t1
+       7  println
+       8  param 7
+       9  param 8
+      10  t2 = call average$rr, 2
+      11  print t2
+      12  println
+      13  param 5.56
+      14  param 7.62
+      15  t3 = call average$ff, 2
+      16  print t3
+      17  println
+      18  if grade == 'A' goto L4
+    predecessors: -
+    successors:   B4, B2
+  B2  (instructions 19-19)
+      19  if grade == 'B' goto L5
+    predecessors: B1
+    successors:   B5, B3
+  B3  (instructions 20-20)
+      20  goto L3
+    predecessors: B2
+    successors:   B6
+  B4  (instructions 21-24)
+      21  L4:
+      22  print "Expert"
+      23  println
+      24  goto L2
+    predecessors: B1
+    successors:   B7
+  B5  (instructions 25-28)
+      25  L5:
+      26  print "Racer"
+      27  println
+      28  goto L2
+    predecessors: B2
+    successors:   B7
+  B6  (instructions 29-31)
+      29  L3:
+      30  print "Rookie"
+      31  println
+    predecessors: B3
+    successors:   B7
+  B7  (instructions 32-33)
+      32  L2:
+      33  ifFalse started goto L6
+    predecessors: B4, B5, B6
+    successors:   B10, B8
+  B8  (instructions 34-34)
+      34  if SIZE > 5 goto L6
+    predecessors: B7
+    successors:   B10, B9
+  B9  (instructions 35-36)
+      35  print "Ready"
+      36  println
+    predecessors: B8
+    successors:   B10
+  B10  (instructions 37-38)
+      37  L6:
+      38  return
+    predecessors: B7, B8, B9
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B4
+    B1 -->|fall| B2
+    B2 -->|jump| B5
+    B2 -->|fall| B3
+    B3 --> B6
+    B4 --> B7
+    B5 --> B7
+    B6 --> B7
+    B7 -->|jump| B10
+    B7 -->|fall| B8
+    B8 -->|jump| B10
+    B8 -->|fall| B9
+    B9 --> B10
+    B10 --> exit

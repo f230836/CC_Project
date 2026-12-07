@@ -1,0 +1,2 @@
+255
+tests/invalid/run_car_range.trq:6:10: error[RUN]: car(256) is out of range (0..255)

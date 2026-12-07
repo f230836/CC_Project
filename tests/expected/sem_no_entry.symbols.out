@@ -1,0 +1,2 @@
+tests/invalid/sem_no_entry.trq:1:1: error[SEM]: the program has no entry point 'engine neutral ignite()'
+trqc: 1 error; stopped after semantic analysis

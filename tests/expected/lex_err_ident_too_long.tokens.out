@@ -1,0 +1,9 @@
+tests/invalid/lex_err_ident_too_long.trq:1:1: error[LEX]: identifier too long (32 characters, maximum is 31)
+1:1       IDENT           abcdefghijklmnopqrstuvwxyzABCDEF
+tests/invalid/lex_err_ident_too_long.trq:2:1: error[LEX]: identifier too long (63 characters, maximum is 31)
+2:1       IDENT           a_very_long_identifier_name_that_goes_on_and_on_for_sixty_chars
+2:65      ASSIGN          =
+2:67      INT_LIT         1  = 1
+2:68      SEMICOLON       ;
+3:1       EOF
+trqc: 2 errors; stopped after lexical analysis

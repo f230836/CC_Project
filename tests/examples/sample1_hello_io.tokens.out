@@ -1,0 +1,28 @@
+3:1       KW_ENGINE       engine
+3:8       KW_NEUTRAL      neutral
+3:16      KW_IGNITE       ignite
+3:22      LPAREN          (
+3:23      RPAREN          )
+3:25      LBRACE          {
+4:5       KW_CONVOY       convoy
+4:12      IDENT           name
+4:16      SEMICOLON       ;
+5:5       KW_HONK         honk
+5:9       LPAREN          (
+5:10      STRING_LIT      "Enter your name:"  (length 16)
+5:28      RPAREN          )
+5:29      SEMICOLON       ;
+6:5       KW_REFUEL       refuel
+6:11      LPAREN          (
+6:12      IDENT           name
+6:16      RPAREN          )
+6:17      SEMICOLON       ;
+7:5       KW_HONK         honk
+7:9       LPAREN          (
+7:10      STRING_LIT      "Welcome to the track, "  (length 22)
+7:34      COMMA           ,
+7:36      IDENT           name
+7:40      RPAREN          )
+7:41      SEMICOLON       ;
+8:1       RBRACE          }
+14:1      EOF

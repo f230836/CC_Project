@@ -1,0 +1,14 @@
+Three-address code (quadruples: op, arg1, arg2, result)
+
+function $start  (sets the globals, then calls ignite)
+     1  call ignite$, 0                    (call, ignite$, 0, -)
+     2  return                             (return, -, -, -)
+
+function ignite$  (0 params, 1 frame slot, 0 temporaries)
+     1  print "Enter your name:"           (print, "Enter your name:", -, -)
+     2  println                            (println, -, -, -)
+     3  name = read convoy                 (read, -, -, name)
+     4  print "Welcome to the track, "     (print, "Welcome to the track, ", -, -)
+     5  print name                         (print, name, -, -)
+     6  println                            (println, -, -, -)
+     7  return                             (return, -, -, -)

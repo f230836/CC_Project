@@ -1,0 +1,22 @@
+# Phase 5: TAC for FOR, WHILE and DO-WHILE loops, with brake (break) and
+# bypass (continue). laps: bypass jumps to the step; cruise and rev: bypass
+# jumps to the condition; brake jumps past the loop.
+engine neutral ignite() {
+    rpm total = 0;
+    laps (rpm i = 0; i < 10; i += 1) {
+        steer (i % 2 == 0) { bypass; }
+        steer (i > 7) { brake; }
+        total += i;
+    }
+    rpm n = 3;
+    cruise (n > 0) {
+        n -= 1;
+        steer (n == 1) { bypass; }
+        total += 100;
+    }
+    rev {
+        n += 1;
+        steer (n == 2) { brake; }
+    } cruise (n < 5);
+    honk(total, " ", n);
+}

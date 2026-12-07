@@ -1,0 +1,13 @@
+# Phase 3 recovery: cases that once produced a second, false error.
+# Each line marked "error" must give exactly one message.
+engine neutral ignite() {
+    rpm a = {1};              # error 1: an initializer list needs an array (line 4)
+    rpm x = convoy(1);          # error 2: 'convoy' is not a cast type (line 5)
+    x = ignition(0);              # error 3: 'ignition' is not a cast type (line 6)
+    { honk(1); }                # error 4: a bare block is not a statement (line 7)
+    honk(x);                    # still parsed: the function did not end at line 7
+}
+
+engine neutral later() {
+    honk(2);
+}

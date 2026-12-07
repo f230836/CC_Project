@@ -1,0 +1,85 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function classify$f  (1 param, 1 frame slot: 1 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: if size >= 7.62 goto L3
+     1  LDC     R1, 7.62               2  
+     2  BGE     R0, R1, 4              2  
+     3  JMP     10                     2  2: goto L2
+  L3:
+     4  LD      R0, [fp+0]             2  4: print size
+     5  PRINT   R0                     1  
+     6  LDC     R1, ": truck"          2  5: print ": truck"
+     7  PRINT   R1                     1  
+     8  PRINTLN                        1  6: println
+     9  JMP     25                     2  7: goto L1
+  L2:
+    10  LD      R0, [fp+0]             2  9: if size >= 5.56 goto L6
+    11  LDC     R1, 5.56               2  
+    12  BGE     R0, R1, 14             2  
+    13  JMP     20                     2  10: goto L5
+  L6:
+    14  LD      R0, [fp+0]             2  12: print size
+    15  PRINT   R0                     1  
+    16  LDC     R1, ": sedan"          2  13: print ": sedan"
+    17  PRINT   R1                     1  
+    18  PRINTLN                        1  14: println
+    19  JMP     25                     2  15: goto L4
+  L5:
+    20  LD      R0, [fp+0]             2  17: print size
+    21  PRINT   R0                     1  
+    22  LDC     R1, ": scooter"        2  18: print ": scooter"
+    23  PRINT   R1                     1  
+    24  PRINTLN                        1  19: println
+  L1:
+  L4:
+    25  RET                            1  22: return
+  register allocation (value -> registers it was given):
+    size -> R0
+  loads 10, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 42 before peephole, 42 after (26 -> 26 instructions)
+
+function ignite$  (0 params, 2 frame slots: 2 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "Ready to drive"   2  1: print "Ready to drive"
+     1  PRINT   R0                     1  
+     2  PRINTLN                        1  2: println
+     3  LDC     R1, "Low fuel"         2  3: print "Low fuel"
+     4  PRINT   R1                     1  
+     5  PRINTLN                        1  4: println
+     6  LDC     R2, 7.62               2  5: param 7.62
+     7  ARG     R2                     1  
+     8  CALL    classify$f, 1          2  6: call classify$f, 1
+     9  LDC     R0, 5.56               2  7: param 5.56
+    10  ARG     R0                     1  
+    11  CALL    classify$f, 1          2  8: call classify$f, 1
+    12  LDC     R0, 4.6                2  9: param 4.6
+    13  ARG     R0                     1  
+    14  CALL    classify$f, 1          2  10: call classify$f, 1
+    15  LDC     R0, "Started, fuelled, refuel..."   2  11: print "Started, fuelled, refuel..."
+    16  PRINT   R0                     1  
+    17  PRINTLN                        1  12: println
+    18  RET                            1  13: return
+  register allocation (value -> registers it was given): none
+  loads 6, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 28 before peephole, 28 after (19 -> 19 instructions)
+
+program cost: 73 before peephole, 73 after

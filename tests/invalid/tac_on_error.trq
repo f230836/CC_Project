@@ -1,0 +1,6 @@
+# Phase 5 adversarial: --tac on a program with semantic errors must report
+# the errors and print NO three-address code (exit code 1).
+engine neutral ignite() {
+    rpm a = "text";
+    honk(missing);
+}

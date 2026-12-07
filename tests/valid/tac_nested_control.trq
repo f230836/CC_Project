@@ -1,0 +1,25 @@
+# Phase 5 adversarial: brake and bypass always leave the INNERMOST loop; a
+# gearbox inside a gearbox and inside nested loops; short-circuit
+# conditions nested three levels deep; a loop whose body is empty.
+engine neutral ignite() {
+    laps (rpm i = 0; i < 3; i += 1) {
+        rpm j = 0;
+        cruise (on) {
+            j += 1;
+            steer (j == 2) { bypass; }
+            steer (j > 3) { brake; }
+            gearbox (i) {
+                gear 0:
+                    gearbox (j) {
+                        gear 1: honk("i0 j1");
+                        idle:   honk("i0 j", j);
+                    }
+                gear 2: brake;
+            }
+        }
+        steer (not (i == 1 or (j > 2 and not (i > 0)))) {
+            honk("outer ", i);
+        }
+    }
+    cruise (off) { }
+}

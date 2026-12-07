@@ -1,0 +1,35 @@
+# Mandatory construct: INPUT / OUTPUT — refuel (read) and honk (print)
+# Run with:  trqc examples/11_input_output.trq --run < examples/11_input_output.in
+engine neutral ignite() {
+    convoy name;
+    rpm tank;
+    fuel size;
+    car grade;
+    ignition started;
+    rpm tanks[2];
+
+    honk("Name?");
+    refuel(name);                 # convoy: the rest of the line
+    honk("Tank?");
+    refuel(tank);
+    honk("Engine size?");
+    refuel(size);
+    honk("Grade?");
+    refuel(grade);
+    honk("Started (on/off)?");
+    refuel(started);
+    refuel(tanks[1]);              # array elements can be refuelled too
+
+    honk(name, " has ", tank, " litres, engine ", size, ", grade ", grade, ", started: ", started);
+    honk("tanks[1] = ", tanks[1]);
+}
+
+# Standard input: 11_input_output.in
+# Expected output:
+# Name?
+# Tank?
+# Engine size?
+# Grade?
+# Started (on/off)?
+# Viper Six has 30 litres, engine 5.56, grade A, started: on
+# tanks[1] = 15

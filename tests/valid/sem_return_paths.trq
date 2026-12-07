@@ -1,0 +1,37 @@
+# Phase 4: return-path analysis (LANGUAGE_SPEC.md §8). Every function
+# below returns on every path, so the program is accepted.
+engine rpm sign(rpm v) {
+    steer (v > 0) {
+        exhaust 1;
+    } detour steer (v < 0) {
+        exhaust -1;
+    } detour {
+        exhaust 0;                  # a final detour: every branch returns
+    }
+}
+
+engine car grade(rpm points) {
+    gearbox (points) {
+        gear 3: exhaust 'A';
+        gear 2: exhaust 'B';
+        idle:   exhaust 'C';        # idle present and every clause returns
+    }
+}
+
+engine rpm loop_then_return(rpm n) {
+    cruise (n > 0) {
+        exhaust n;                  # a loop never counts as always returning ...
+    }
+    exhaust 0;                      # ... so this exhaust is required
+}
+
+engine neutral nothing() {
+    honk("neutral functions return at their closing brace");
+}
+
+engine neutral ignite() {
+    honk(sign(5), sign(-5), sign(0));
+    honk(grade(3), grade(2), grade(9));
+    honk(loop_then_return(4));
+    nothing();
+}

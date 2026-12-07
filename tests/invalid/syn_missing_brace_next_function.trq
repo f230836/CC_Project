@@ -1,0 +1,10 @@
+# A function whose '}' is missing: the error is reported once, where the
+# next function starts, not once per open block.
+engine neutral first() {
+    steer (on) {
+        cruise (on) {
+            honk(1);
+
+engine neutral ignite() {
+    honk(2);
+}

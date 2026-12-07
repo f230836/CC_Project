@@ -1,0 +1,24 @@
+# Phase 3 recovery: 'gear'/'idle' outside a gearbox, and a statement
+# inside a gearbox body but outside any clause. Each mistake must give
+# exactly ONE error (no "expected '}'" from every enclosing block).
+engine neutral ignite() {
+    rpm x = 1;
+    cruise (on) {
+        steer (x > 0) {
+            idle: brake;          # error 1: 'idle' clause outside a gearbox (line 8)
+        }
+    }
+    steer (on) {
+        gear 1: honk(1);        # error 2: 'gear' clause outside a gearbox (line 12)
+    }
+    gearbox (x) {
+        honk(2);                # error 3: expected 'gear', 'idle' or '}' (line 15)
+        gear 1: honk(3);
+    }
+    honk(4);
+}
+
+engine neutral more() {
+    steer (on) { idle brake; }      # error 4: 'idle' clause outside a gearbox; 'brake;' still parsed (line 22)
+    gear 1 honk(5);             # error 5: 'gear' clause outside a gearbox; 'honk(5);' still parsed (line 23)
+}

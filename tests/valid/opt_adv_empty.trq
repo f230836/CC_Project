@@ -1,0 +1,26 @@
+# Phase 6/7 adversarial: empty bodies, functions with nothing to optimize,
+# loops with empty bodies, and a function whose only statement is a return.
+engine neutral nothing() {
+}
+
+engine rpm one() {
+    exhaust 1;
+}
+
+engine neutral ignite() {
+    nothing();
+    laps (rpm i = 0; i < 3; i += 1) {
+    }
+    rpm n = 0;
+    cruise (n < 1000) {
+        n += 1;
+    }
+    steer (n == 1000) {
+    } detour {
+    }
+    gearbox (n) {
+        gear 1: n += 0;
+        idle:   n += 0;
+    }
+    honk(one() + n);                  # 1001
+}

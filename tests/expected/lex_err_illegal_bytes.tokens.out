@@ -1,0 +1,8 @@
+1:1       IDENT           a
+tests/invalid/lex_err_illegal_bytes.trq:1:3: error[LEX]: illegal character (byte 0x00)
+1:5       IDENT           b
+tests/invalid/lex_err_illegal_bytes.trq:1:7: error[LEX]: illegal character (byte 0xFF)
+1:9       IDENT           c
+tests/invalid/lex_err_illegal_bytes.trq:1:11: error[LEX]: illegal character (byte 0x01)
+2:1       EOF
+trqc: 3 errors; stopped after lexical analysis

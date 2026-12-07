@@ -1,0 +1,607 @@
+// ============================================================================
+//  grammar.bnf — TORQUE v1.0 context-free grammar
+// ============================================================================
+//  Notation
+//    <name>        non-terminal
+//    "text"        terminal written literally (keyword, operator, separator)
+//    IDENT INT_LIT FLOAT_LIT CHAR_LIT STRING_LIT   token classes from the lexer
+//                  (LANGUAGE_SPEC.md §2.7); keywords such as "steer" are also
+//                  tokens, never IDENT
+//    ε             the empty string
+//    |             alternative; a line starting with | continues the rule above
+//    //            comment
+//  Start symbol: <program>.  End-of-input marker in FIRST/FOLLOW tables: $
+//
+//  Contents
+//    PART A  Original grammar (natural form: left-recursive, not left-factored)
+//    PART B  Transformations, step by step (left recursion elimination, left factoring)
+//    PART C  LL(1) grammar: the one the recursive-descent parser implements
+//    PART D  LL(1) verification (FIRST/FOLLOW of the decision points)
+//  The ambiguity discussion (expression precedence, dangling-else) is in
+//  docs/phase1_design.md §2.
+// ============================================================================
+
+
+// ============================================================================
+//  PART A — ORIGINAL GRAMMAR
+//  This is the grammar as we first wrote it from the spec. It is unambiguous:
+//  expressions are already layered into precedence levels (phase1_design.md
+//  §2.1), but it is NOT LL(1). It has left recursion (lists, binary operators)
+//  and common prefixes (marked "common prefix").
+//  The BEGIN/END ORIGINAL marker lines let tools/grammar_lab read this part
+//  alone (grammar_lab docs/grammar.bnf --section ORIGINAL --ll1).
+// ============================================================================
+
+// BEGIN ORIGINAL
+// ---- Program structure -----------------------------------------------------
+<program>         ::= <top_list>
+<top_list>        ::= <top_list> <top_item> | ε                       // left-recursive
+<top_item>        ::= <func_def> | <var_decl>
+
+// ---- Functions ---------------------------------------------------------------
+<func_def>        ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>
+<ret_type>        ::= <type> | "neutral"
+<type>            ::= "rpm" | "fuel" | "car" | "convoy" | "ignition"
+<func_name>       ::= IDENT | "ignite"
+<params>          ::= <param_list> | ε
+<param_list>      ::= <param_list> "," <param> | <param>              // left-recursive
+<param>           ::= <type> IDENT | <type> IDENT "[" "]"             // common prefix
+
+// ---- Declarations ------------------------------------------------------------
+<var_decl>        ::= <type> <declarator_list> ";"
+                    | "bolted" <type> <declarator_list> ";"
+<declarator_list> ::= <declarator_list> "," <declarator> | <declarator> // left-recursive
+<declarator>      ::= IDENT                                           // common prefix IDENT
+                    | IDENT "=" <expr>
+                    | IDENT "[" INT_LIT "]"
+                    | IDENT "[" INT_LIT "]" "=" "{" <expr_list> "}"
+
+// ---- Statements --------------------------------------------------------------
+<block>           ::= "{" <stmt_list> "}"
+<stmt_list>       ::= <stmt_list> <stmt> | ε                          // left-recursive
+<stmt>            ::= <var_decl>
+                    | <assign_stmt> ";"                               // both start with IDENT
+                    | <call_stmt>                                     //   (common prefix)
+                    | <if_stmt>
+                    | <switch_stmt>
+                    | <for_stmt>
+                    | <while_stmt>
+                    | <do_while_stmt>
+                    | <break_stmt>
+                    | <continue_stmt>
+                    | <return_stmt>
+                    | <output_stmt>
+                    | <input_stmt>
+<assign_stmt>     ::= <lvalue> <assign_op> <expr>
+<lvalue>          ::= IDENT | IDENT "[" <expr> "]"                    // common prefix
+<assign_op>       ::= "=" | "+=" | "-=" | "*=" | "/=" | "%="
+<call_stmt>       ::= IDENT "(" <args> ")" ";"
+<if_stmt>         ::= "steer" "(" <expr> ")" <block>                    // common prefix
+                    | "steer" "(" <expr> ")" <block> "detour" <block>
+                    | "steer" "(" <expr> ")" <block> "detour" <if_stmt>
+<switch_stmt>     ::= "gearbox" "(" <expr> ")" "{" <gear_list> <idle_opt> "}"
+<gear_list>       ::= <gear_list> <gear_clause> | ε                   // left-recursive
+<gear_clause>     ::= "gear" <label> ":" <stmt> <stmt_list>
+<label>           ::= INT_LIT | "-" INT_LIT | CHAR_LIT
+<idle_opt>        ::= "idle" ":" <stmt> <stmt_list> | ε
+<for_stmt>        ::= "laps" "(" <for_init> ";" <expr> ";" <assign_stmt> ")" <block>
+<for_init>        ::= <type> IDENT                                    // common prefix
+                    | <type> IDENT "=" <expr>
+                    | <assign_stmt>
+<while_stmt>      ::= "cruise" "(" <expr> ")" <block>
+<do_while_stmt>   ::= "rev" <block> "cruise" "(" <expr> ")" ";"
+<break_stmt>      ::= "brake" ";"
+<continue_stmt>   ::= "bypass" ";"
+<return_stmt>     ::= "exhaust" <expr> ";" | "exhaust" ";"              // common prefix
+<output_stmt>     ::= "honk" "(" <expr_list> ")" ";"
+<input_stmt>      ::= "refuel" "(" <lvalue> ")" ";"
+
+// ---- Expressions (precedence levels 8 → 1, LANGUAGE_SPEC.md §4.1) ----------
+<args>            ::= <expr_list> | ε
+<expr_list>       ::= <expr_list> "," <expr> | <expr>                 // left-recursive
+<expr>            ::= <or_expr>
+<or_expr>         ::= <or_expr> "or" <and_expr> | <and_expr>          // level 8, left-assoc
+<and_expr>        ::= <and_expr> "and" <eq_expr> | <eq_expr>          // level 7, left-assoc
+<eq_expr>         ::= <rel_expr> <eq_op> <rel_expr> | <rel_expr>      // level 6, non-assoc; common prefix
+<eq_op>           ::= "==" | "!="
+<rel_expr>        ::= <add_expr> <rel_op> <add_expr> | <add_expr>     // level 5, non-assoc; common prefix
+<rel_op>          ::= "<" | "<=" | ">" | ">="
+<add_expr>        ::= <add_expr> <add_op> <mul_expr> | <mul_expr>     // level 4, left-assoc
+<add_op>          ::= "+" | "-"
+<mul_expr>        ::= <mul_expr> <mul_op> <unary_expr> | <unary_expr> // level 3, left-assoc
+<mul_op>          ::= "*" | "/" | "%"
+<unary_expr>      ::= "-" <unary_expr> | "not" <unary_expr> | <primary> // level 2, right-assoc
+<primary>         ::= IDENT                                           // level 1; common prefix IDENT
+                    | IDENT "[" <expr> "]"
+                    | IDENT "(" <args> ")"
+                    | <cast_type> "(" <expr> ")"
+                    | "(" <expr> ")"
+                    | <literal>
+<cast_type>       ::= "rpm" | "fuel" | "car"
+<literal>         ::= INT_LIT | FLOAT_LIT | CHAR_LIT | STRING_LIT | "on" | "off"
+// END ORIGINAL
+
+
+// ============================================================================
+//  PART B — TRANSFORMATIONS TO LL(1), STEP BY STEP
+// ============================================================================
+//
+//  B.1  Immediate left recursion elimination
+//  -----------------------------------------
+//  Rule:   A ::= A α | β          becomes      A  ::= β A'
+//                                              A' ::= α A' | ε
+//  This produces the same strings. The parse tree now grows to the right, so
+//  left associativity is restored by the parser's semantic actions (it builds
+//  the AST left-deep with a loop; see phase1_design.md §2.2).
+//
+//  (1) <top_list> ::= <top_list> <top_item> | ε          (α = <top_item>, β = ε)
+//      ⇒ <top_list> ::= <top_item> <top_list> | ε        (A' merged with A, since β = ε)
+//
+//  (2) <param_list> ::= <param_list> "," <param> | <param>
+//      ⇒ <param_list> ::= <param> <param_tail>
+//        <param_tail> ::= "," <param> <param_tail> | ε
+//      Then <params> ::= <param_list> | ε is inlined:
+//      ⇒ <params> ::= <param> <param_tail> | ε
+//
+//  (3) <declarator_list> ::= <declarator_list> "," <declarator> | <declarator>
+//      ⇒ <declarator_list> ::= <declarator> <decl_tail>
+//        <decl_tail>       ::= "," <declarator> <decl_tail> | ε
+//
+//  (4) <stmt_list> ::= <stmt_list> <stmt> | ε
+//      ⇒ <stmt_list> ::= <stmt> <stmt_list> | ε
+//
+//  (5) <gear_list> ::= <gear_list> <gear_clause> | ε
+//      ⇒ <gear_list> ::= <gear_clause> <gear_list> | ε
+//
+//  (6) <expr_list> ::= <expr_list> "," <expr> | <expr>
+//      ⇒ <expr_list> ::= <expr> <expr_tail>
+//        <expr_tail> ::= "," <expr> <expr_tail> | ε
+//
+//  (7) <or_expr> ::= <or_expr> "or" <and_expr> | <and_expr>
+//      ⇒ <or_expr> ::= <and_expr> <or_tail>
+//        <or_tail> ::= "or" <and_expr> <or_tail> | ε
+//
+//  (8) <and_expr> ::= <and_expr> "and" <eq_expr> | <eq_expr>
+//      ⇒ <and_expr> ::= <eq_expr> <and_tail>
+//        <and_tail> ::= "and" <eq_expr> <and_tail> | ε
+//
+//  (9) <add_expr> ::= <add_expr> <add_op> <mul_expr> | <mul_expr>
+//      ⇒ <add_expr> ::= <mul_expr> <add_tail>
+//        <add_tail> ::= <add_op> <mul_expr> <add_tail> | ε
+//
+//  (10) <mul_expr> ::= <mul_expr> <mul_op> <unary_expr> | <unary_expr>
+//      ⇒ <mul_expr> ::= <unary_expr> <mul_tail>
+//        <mul_tail> ::= <mul_op> <unary_expr> <mul_tail> | ε
+//
+//  The grammar has no indirect left recursion. Every other non-terminal's
+//  rules start with a terminal or with a non-terminal that comes lower in the
+//  order program → … → primary and never derives the original non-terminal
+//  first. For example <unary_expr> starts with "-", "not" or <primary>, and
+//  <primary> starts with a terminal or <cast_type>/<literal>.
+//
+//  B.2  Left factoring
+//  -------------------
+//  Rule:   A ::= α β1 | α β2      becomes      A  ::= α A'
+//                                              A' ::= β1 | β2
+//
+//  (11) <param> ::= <type> IDENT | <type> IDENT "[" "]"
+//      ⇒ <param>        ::= <type> IDENT <param_suffix>
+//        <param_suffix> ::= "[" "]" | ε
+//
+//  (12) <declarator> ::= IDENT | IDENT "=" <expr> | IDENT "[" INT_LIT "]"
+//                      | IDENT "[" INT_LIT "]" "=" "{" <expr_list> "}"
+//      step 1 (factor IDENT):
+//        <declarator>  ::= IDENT <decl_suffix>
+//        <decl_suffix> ::= ε | "=" <expr> | "[" INT_LIT "]" | "[" INT_LIT "]" "=" "{" <expr_list> "}"
+//      step 2 (factor "[" INT_LIT "]" inside <decl_suffix>):
+//        <decl_suffix> ::= "=" <expr> | "[" INT_LIT "]" <array_init> | ε
+//        <array_init>  ::= "=" "{" <expr_list> "}" | ε
+//
+//  (13) <lvalue> ::= IDENT | IDENT "[" <expr> "]"
+//      ⇒ <lvalue>    ::= IDENT <index_opt>
+//        <index_opt> ::= "[" <expr> "]" | ε
+//      and <assign_stmt> ::= <lvalue> <assign_op> <expr> becomes (inlining <lvalue>)
+//        <assign_stmt> ::= IDENT <index_opt> <assign_op> <expr>
+//
+//  (14) Statement starting with IDENT. In <stmt> the alternatives
+//         <assign_stmt> ";"   ⇒* IDENT …          and      <call_stmt> ⇒ IDENT "(" …
+//       share the hidden prefix IDENT. Substitute both, then factor:
+//         <stmt> ::= … | IDENT <index_opt> <assign_op> <expr> ";" | IDENT "(" <args> ")" ";" | …
+//      ⇒ <stmt>       ::= … | <ident_stmt> | …
+//        <ident_stmt> ::= IDENT <ident_tail> ";"
+//        <ident_tail> ::= "(" <args> ")" | <index_opt> <assign_op> <expr>
+//      (<call_stmt> is no longer needed. <assign_stmt> stays for the laps header.)
+//
+//  (15) <if_stmt> ::= "steer" "(" <expr> ")" <block>
+//                   | "steer" "(" <expr> ")" <block> "detour" <block>
+//                   | "steer" "(" <expr> ")" <block> "detour" <if_stmt>
+//      step 1 (factor "steer" "(" <expr> ")" <block>):
+//        <if_stmt>   ::= "steer" "(" <expr> ")" <block> <else_part>
+//        <else_part> ::= ε | "detour" <block> | "detour" <if_stmt>
+//      step 2 (factor "detour"):
+//        <else_part> ::= "detour" <else_tail> | ε
+//        <else_tail> ::= <block> | <if_stmt>
+//
+//  (16) <for_init> ::= <type> IDENT | <type> IDENT "=" <expr> | <assign_stmt>
+//      ⇒ <for_init> ::= <type> IDENT <init_opt> | <assign_stmt>
+//        <init_opt> ::= "=" <expr> | ε
+//
+//  (17) <return_stmt> ::= "exhaust" <expr> ";" | "exhaust" ";"
+//      ⇒ <return_stmt>  ::= "exhaust" <return_value> ";"
+//        <return_value> ::= <expr> | ε
+//
+//  (18) <eq_expr> ::= <rel_expr> <eq_op> <rel_expr> | <rel_expr>
+//      ⇒ <eq_expr> ::= <rel_expr> <eq_tail>
+//        <eq_tail> ::= <eq_op> <rel_expr> | ε
+//      (<eq_tail> is NOT recursive, so at most one "==" / "!=" is allowed:
+//       this is what makes the level non-associative.)
+//
+//  (19) <rel_expr> ::= <add_expr> <rel_op> <add_expr> | <add_expr>
+//      ⇒ <rel_expr> ::= <add_expr> <rel_tail>
+//        <rel_tail> ::= <rel_op> <add_expr> | ε
+//
+//  (20) <primary> ::= IDENT | IDENT "[" <expr> "]" | IDENT "(" <args> ")" | …
+//      ⇒ <primary>      ::= IDENT <ident_suffix> | …
+//        <ident_suffix> ::= "[" <expr> "]" | "(" <args> ")" | ε
+//
+//  All the other rules are unchanged from PART A.
+
+
+// ============================================================================
+//  PART C — LL(1) GRAMMAR  (implemented one function per non-terminal by the
+//  recursive-descent parser in Phase 3; read by tools/grammar_lab)
+// ============================================================================
+// BEGIN LL1
+<program>         ::= <top_list>
+<top_list>        ::= <top_item> <top_list> | ε
+<top_item>        ::= <func_def> | <var_decl>
+<func_def>        ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>
+<ret_type>        ::= <type> | "neutral"
+<type>            ::= "rpm" | "fuel" | "car" | "convoy" | "ignition"
+<func_name>       ::= IDENT | "ignite"
+<params>          ::= <param> <param_tail> | ε
+<param_tail>      ::= "," <param> <param_tail> | ε
+<param>           ::= <type> IDENT <param_suffix>
+<param_suffix>    ::= "[" "]" | ε
+<var_decl>        ::= "bolted" <type> <declarator_list> ";"
+                    | <type> <declarator_list> ";"
+<declarator_list> ::= <declarator> <decl_tail>
+<decl_tail>       ::= "," <declarator> <decl_tail> | ε
+<declarator>      ::= IDENT <decl_suffix>
+<decl_suffix>     ::= "=" <expr> | "[" INT_LIT "]" <array_init> | ε
+<array_init>      ::= "=" "{" <expr_list> "}" | ε
+<block>           ::= "{" <stmt_list> "}"
+<stmt_list>       ::= <stmt> <stmt_list> | ε
+<stmt>            ::= <var_decl> | <ident_stmt> | <if_stmt> | <switch_stmt>
+                    | <for_stmt> | <while_stmt> | <do_while_stmt> | <break_stmt>
+                    | <continue_stmt> | <return_stmt> | <output_stmt> | <input_stmt>
+<ident_stmt>      ::= IDENT <ident_tail> ";"
+<ident_tail>      ::= "(" <args> ")" | <index_opt> <assign_op> <expr>
+<assign_stmt>     ::= IDENT <index_opt> <assign_op> <expr>
+<lvalue>          ::= IDENT <index_opt>
+<index_opt>       ::= "[" <expr> "]" | ε
+<assign_op>       ::= "=" | "+=" | "-=" | "*=" | "/=" | "%="
+<if_stmt>         ::= "steer" "(" <expr> ")" <block> <else_part>
+<else_part>       ::= "detour" <else_tail> | ε
+<else_tail>       ::= <block> | <if_stmt>
+<switch_stmt>     ::= "gearbox" "(" <expr> ")" "{" <gear_list> <idle_opt> "}"
+<gear_list>       ::= <gear_clause> <gear_list> | ε
+<gear_clause>     ::= "gear" <label> ":" <stmt> <stmt_list>
+<label>           ::= INT_LIT | "-" INT_LIT | CHAR_LIT
+<idle_opt>        ::= "idle" ":" <stmt> <stmt_list> | ε
+<for_stmt>        ::= "laps" "(" <for_init> ";" <expr> ";" <assign_stmt> ")" <block>
+<for_init>        ::= <type> IDENT <init_opt> | <assign_stmt>
+<init_opt>        ::= "=" <expr> | ε
+<while_stmt>      ::= "cruise" "(" <expr> ")" <block>
+<do_while_stmt>   ::= "rev" <block> "cruise" "(" <expr> ")" ";"
+<break_stmt>      ::= "brake" ";"
+<continue_stmt>   ::= "bypass" ";"
+<return_stmt>     ::= "exhaust" <return_value> ";"
+<return_value>    ::= <expr> | ε
+<output_stmt>     ::= "honk" "(" <expr_list> ")" ";"
+<input_stmt>      ::= "refuel" "(" <lvalue> ")" ";"
+<args>            ::= <expr_list> | ε
+<expr_list>       ::= <expr> <expr_tail>
+<expr_tail>       ::= "," <expr> <expr_tail> | ε
+<expr>            ::= <or_expr>
+<or_expr>         ::= <and_expr> <or_tail>
+<or_tail>         ::= "or" <and_expr> <or_tail> | ε
+<and_expr>        ::= <eq_expr> <and_tail>
+<and_tail>        ::= "and" <eq_expr> <and_tail> | ε
+<eq_expr>         ::= <rel_expr> <eq_tail>
+<eq_tail>         ::= <eq_op> <rel_expr> | ε
+<eq_op>           ::= "==" | "!="
+<rel_expr>        ::= <add_expr> <rel_tail>
+<rel_tail>        ::= <rel_op> <add_expr> | ε
+<rel_op>          ::= "<" | "<=" | ">" | ">="
+<add_expr>        ::= <mul_expr> <add_tail>
+<add_tail>        ::= <add_op> <mul_expr> <add_tail> | ε
+<add_op>          ::= "+" | "-"
+<mul_expr>        ::= <unary_expr> <mul_tail>
+<mul_tail>        ::= <mul_op> <unary_expr> <mul_tail> | ε
+<mul_op>          ::= "*" | "/" | "%"
+<unary_expr>      ::= "-" <unary_expr> | "not" <unary_expr> | <primary>
+<primary>         ::= IDENT <ident_suffix> | <cast_type> "(" <expr> ")"
+                    | "(" <expr> ")" | <literal>
+<ident_suffix>    ::= "[" <expr> "]" | "(" <args> ")" | ε
+<cast_type>       ::= "rpm" | "fuel" | "car"
+<literal>         ::= INT_LIT | FLOAT_LIT | CHAR_LIT | STRING_LIT | "on" | "off"
+// END LL1
+
+
+// ============================================================================
+//  PART D — LL(1) VERIFICATION
+// ============================================================================
+//  A grammar is LL(1) iff, for every non-terminal A with alternatives
+//  A ::= α1 | α2 | …:
+//    (i)  FIRST(αi) ∩ FIRST(αj) = ∅ for i ≠ j, and
+//    (ii) if αj ⇒* ε, then FIRST(αi) ∩ FOLLOW(A) = ∅ for every other i.
+//  The table below lists every non-terminal that has more than one
+//  alternative, with the predict set of each alternative
+//  (FIRST(α), plus FOLLOW(A) when α ⇒* ε).
+//
+//  Output of a FIRST/FOLLOW/predict-set computation over PART C (run 2026-12-04).
+//  It is cross-checked by hand in phase1_design.md §3. tools/grammar_lab
+//  recomputes it in Phase 3.
+//
+//  Non-terminals: 70   Productions: 143
+//  
+//  PREDICT SETS (non-terminals with 2+ alternatives)
+//    <top_list> ::= <top_item> <top_list>
+//        PREDICT = { "convoy", "fuel", "bolted", "rpm", "ignition", "car", "engine" }
+//    <top_list> ::= ε
+//        PREDICT = { $ }
+//    <top_item> ::= <func_def>
+//        PREDICT = { "engine" }
+//    <top_item> ::= <var_decl>
+//        PREDICT = { "convoy", "fuel", "bolted", "rpm", "ignition", "car" }
+//    <ret_type> ::= <type>
+//        PREDICT = { "convoy", "fuel", "rpm", "ignition", "car" }
+//    <ret_type> ::= "neutral"
+//        PREDICT = { "neutral" }
+//    <type> ::= "rpm"
+//        PREDICT = { "rpm" }
+//    <type> ::= "fuel"
+//        PREDICT = { "fuel" }
+//    <type> ::= "car"
+//        PREDICT = { "car" }
+//    <type> ::= "convoy"
+//        PREDICT = { "convoy" }
+//    <type> ::= "ignition"
+//        PREDICT = { "ignition" }
+//    <func_name> ::= IDENT
+//        PREDICT = { IDENT }
+//    <func_name> ::= "ignite"
+//        PREDICT = { "ignite" }
+//    <params> ::= <param> <param_tail>
+//        PREDICT = { "convoy", "fuel", "rpm", "ignition", "car" }
+//    <params> ::= ε
+//        PREDICT = { ")" }
+//    <param_tail> ::= "," <param> <param_tail>
+//        PREDICT = { "," }
+//    <param_tail> ::= ε
+//        PREDICT = { ")" }
+//    <param_suffix> ::= "[" "]"
+//        PREDICT = { "[" }
+//    <param_suffix> ::= ε
+//        PREDICT = { ")", "," }
+//    <var_decl> ::= "bolted" <type> <declarator_list> ";"
+//        PREDICT = { "bolted" }
+//    <var_decl> ::= <type> <declarator_list> ";"
+//        PREDICT = { "convoy", "fuel", "rpm", "ignition", "car" }
+//    <decl_tail> ::= "," <declarator> <decl_tail>
+//        PREDICT = { "," }
+//    <decl_tail> ::= ε
+//        PREDICT = { ";" }
+//    <decl_suffix> ::= "=" <expr>
+//        PREDICT = { "=" }
+//    <decl_suffix> ::= "[" INT_LIT "]" <array_init>
+//        PREDICT = { "[" }
+//    <decl_suffix> ::= ε
+//        PREDICT = { ",", ";" }
+//    <array_init> ::= "=" "{" <expr_list> "}"
+//        PREDICT = { "=" }
+//    <array_init> ::= ε
+//        PREDICT = { ",", ";" }
+//    <stmt_list> ::= <stmt> <stmt_list>
+//        PREDICT = { "steer", "cruise", "convoy", "laps", "fuel", "bypass", "honk", "brake", "refuel", "bolted", "rev", "exhaust", "rpm", "ignition", "gearbox", "car", IDENT }
+//    <stmt_list> ::= ε
+//        PREDICT = { "gear", "idle", "}" }
+//    <stmt> ::= <var_decl>
+//        PREDICT = { "convoy", "fuel", "bolted", "rpm", "ignition", "car" }
+//    <stmt> ::= <ident_stmt>
+//        PREDICT = { IDENT }
+//    <stmt> ::= <if_stmt>
+//        PREDICT = { "steer" }
+//    <stmt> ::= <switch_stmt>
+//        PREDICT = { "gearbox" }
+//    <stmt> ::= <for_stmt>
+//        PREDICT = { "laps" }
+//    <stmt> ::= <while_stmt>
+//        PREDICT = { "cruise" }
+//    <stmt> ::= <do_while_stmt>
+//        PREDICT = { "rev" }
+//    <stmt> ::= <break_stmt>
+//        PREDICT = { "brake" }
+//    <stmt> ::= <continue_stmt>
+//        PREDICT = { "bypass" }
+//    <stmt> ::= <return_stmt>
+//        PREDICT = { "exhaust" }
+//    <stmt> ::= <output_stmt>
+//        PREDICT = { "honk" }
+//    <stmt> ::= <input_stmt>
+//        PREDICT = { "refuel" }
+//    <ident_tail> ::= "(" <args> ")"
+//        PREDICT = { "(" }
+//    <ident_tail> ::= <index_opt> <assign_op> <expr>
+//        PREDICT = { "%=", "*=", "+=", "-=", "/=", "=", "[" }
+//    <index_opt> ::= "[" <expr> "]"
+//        PREDICT = { "[" }
+//    <index_opt> ::= ε
+//        PREDICT = { "%=", ")", "*=", "+=", "-=", "/=", "=" }
+//    <assign_op> ::= "="
+//        PREDICT = { "=" }
+//    <assign_op> ::= "+="
+//        PREDICT = { "+=" }
+//    <assign_op> ::= "-="
+//        PREDICT = { "-=" }
+//    <assign_op> ::= "*="
+//        PREDICT = { "*=" }
+//    <assign_op> ::= "/="
+//        PREDICT = { "/=" }
+//    <assign_op> ::= "%="
+//        PREDICT = { "%=" }
+//    <else_part> ::= "detour" <else_tail>
+//        PREDICT = { "detour" }
+//    <else_part> ::= ε
+//        PREDICT = { "steer", "cruise", "convoy", "laps", "fuel", "bypass", "honk", "brake", "refuel", "bolted", "gear", "rev", "exhaust", "rpm", "idle", "ignition", "gearbox", "car", "}", IDENT }
+//    <else_tail> ::= <block>
+//        PREDICT = { "{" }
+//    <else_tail> ::= <if_stmt>
+//        PREDICT = { "steer" }
+//    <gear_list> ::= <gear_clause> <gear_list>
+//        PREDICT = { "gear" }
+//    <gear_list> ::= ε
+//        PREDICT = { "idle", "}" }
+//    <label> ::= INT_LIT
+//        PREDICT = { INT_LIT }
+//    <label> ::= "-" INT_LIT
+//        PREDICT = { "-" }
+//    <label> ::= CHAR_LIT
+//        PREDICT = { CHAR_LIT }
+//    <idle_opt> ::= "idle" ":" <stmt> <stmt_list>
+//        PREDICT = { "idle" }
+//    <idle_opt> ::= ε
+//        PREDICT = { "}" }
+//    <for_init> ::= <type> IDENT <init_opt>
+//        PREDICT = { "convoy", "fuel", "rpm", "ignition", "car" }
+//    <for_init> ::= <assign_stmt>
+//        PREDICT = { IDENT }
+//    <init_opt> ::= "=" <expr>
+//        PREDICT = { "=" }
+//    <init_opt> ::= ε
+//        PREDICT = { ";" }
+//    <return_value> ::= <expr>
+//        PREDICT = { "(", "-", "fuel", "not", "off", "on", "rpm", "car", CHAR_LIT, FLOAT_LIT, IDENT, INT_LIT, STRING_LIT }
+//    <return_value> ::= ε
+//        PREDICT = { ";" }
+//    <args> ::= <expr_list>
+//        PREDICT = { "(", "-", "fuel", "not", "off", "on", "rpm", "car", CHAR_LIT, FLOAT_LIT, IDENT, INT_LIT, STRING_LIT }
+//    <args> ::= ε
+//        PREDICT = { ")" }
+//    <expr_tail> ::= "," <expr> <expr_tail>
+//        PREDICT = { "," }
+//    <expr_tail> ::= ε
+//        PREDICT = { ")", "}" }
+//    <or_tail> ::= "or" <and_expr> <or_tail>
+//        PREDICT = { "or" }
+//    <or_tail> ::= ε
+//        PREDICT = { ")", ",", ";", "]", "}" }
+//    <and_tail> ::= "and" <eq_expr> <and_tail>
+//        PREDICT = { "and" }
+//    <and_tail> ::= ε
+//        PREDICT = { ")", ",", ";", "]", "or", "}" }
+//    <eq_tail> ::= <eq_op> <rel_expr>
+//        PREDICT = { "!=", "==" }
+//    <eq_tail> ::= ε
+//        PREDICT = { ")", ",", ";", "]", "and", "or", "}" }
+//    <eq_op> ::= "=="
+//        PREDICT = { "==" }
+//    <eq_op> ::= "!="
+//        PREDICT = { "!=" }
+//    <rel_tail> ::= <rel_op> <add_expr>
+//        PREDICT = { "<", "<=", ">", ">=" }
+//    <rel_tail> ::= ε
+//        PREDICT = { "!=", ")", ",", ";", "==", "]", "and", "or", "}" }
+//    <rel_op> ::= "<"
+//        PREDICT = { "<" }
+//    <rel_op> ::= "<="
+//        PREDICT = { "<=" }
+//    <rel_op> ::= ">"
+//        PREDICT = { ">" }
+//    <rel_op> ::= ">="
+//        PREDICT = { ">=" }
+//    <add_tail> ::= <add_op> <mul_expr> <add_tail>
+//        PREDICT = { "+", "-" }
+//    <add_tail> ::= ε
+//        PREDICT = { "!=", ")", ",", ";", "<", "<=", "==", ">", ">=", "]", "and", "or", "}" }
+//    <add_op> ::= "+"
+//        PREDICT = { "+" }
+//    <add_op> ::= "-"
+//        PREDICT = { "-" }
+//    <mul_tail> ::= <mul_op> <unary_expr> <mul_tail>
+//        PREDICT = { "%", "*", "/" }
+//    <mul_tail> ::= ε
+//        PREDICT = { "!=", ")", "+", ",", "-", ";", "<", "<=", "==", ">", ">=", "]", "and", "or", "}" }
+//    <mul_op> ::= "*"
+//        PREDICT = { "*" }
+//    <mul_op> ::= "/"
+//        PREDICT = { "/" }
+//    <mul_op> ::= "%"
+//        PREDICT = { "%" }
+//    <unary_expr> ::= "-" <unary_expr>
+//        PREDICT = { "-" }
+//    <unary_expr> ::= "not" <unary_expr>
+//        PREDICT = { "not" }
+//    <unary_expr> ::= <primary>
+//        PREDICT = { "(", "fuel", "off", "on", "rpm", "car", CHAR_LIT, FLOAT_LIT, IDENT, INT_LIT, STRING_LIT }
+//    <primary> ::= IDENT <ident_suffix>
+//        PREDICT = { IDENT }
+//    <primary> ::= <cast_type> "(" <expr> ")"
+//        PREDICT = { "fuel", "rpm", "car" }
+//    <primary> ::= "(" <expr> ")"
+//        PREDICT = { "(" }
+//    <primary> ::= <literal>
+//        PREDICT = { "off", "on", CHAR_LIT, FLOAT_LIT, INT_LIT, STRING_LIT }
+//    <ident_suffix> ::= "[" <expr> "]"
+//        PREDICT = { "[" }
+//    <ident_suffix> ::= "(" <args> ")"
+//        PREDICT = { "(" }
+//    <ident_suffix> ::= ε
+//        PREDICT = { "!=", "%", ")", "*", "+", ",", "-", "/", ";", "<", "<=", "==", ">", ">=", "]", "and", "or", "}" }
+//    <cast_type> ::= "rpm"
+//        PREDICT = { "rpm" }
+//    <cast_type> ::= "fuel"
+//        PREDICT = { "fuel" }
+//    <cast_type> ::= "car"
+//        PREDICT = { "car" }
+//    <literal> ::= INT_LIT
+//        PREDICT = { INT_LIT }
+//    <literal> ::= FLOAT_LIT
+//        PREDICT = { FLOAT_LIT }
+//    <literal> ::= CHAR_LIT
+//        PREDICT = { CHAR_LIT }
+//    <literal> ::= STRING_LIT
+//        PREDICT = { STRING_LIT }
+//    <literal> ::= "on"
+//        PREDICT = { "on" }
+//    <literal> ::= "off"
+//        PREDICT = { "off" }
+//  
+//  FOLLOW sets of nullable non-terminals
+//    FOLLOW(<program>) = { $ }
+//    FOLLOW(<top_list>) = { $ }
+//    FOLLOW(<params>) = { ")" }
+//    FOLLOW(<param_tail>) = { ")" }
+//    FOLLOW(<param_suffix>) = { ")", "," }
+//    FOLLOW(<decl_tail>) = { ";" }
+//    FOLLOW(<decl_suffix>) = { ",", ";" }
+//    FOLLOW(<array_init>) = { ",", ";" }
+//    FOLLOW(<stmt_list>) = { "gear", "idle", "}" }
+//    FOLLOW(<index_opt>) = { "%=", ")", "*=", "+=", "-=", "/=", "=" }
+//    FOLLOW(<else_part>) = { "steer", "cruise", "convoy", "laps", "fuel", "bypass", "honk", "brake", "refuel", "bolted", "gear", "rev", "exhaust", "rpm", "idle", "ignition", "gearbox", "car", "}", IDENT }
+//    FOLLOW(<gear_list>) = { "idle", "}" }
+//    FOLLOW(<idle_opt>) = { "}" }
+//    FOLLOW(<init_opt>) = { ";" }
+//    FOLLOW(<return_value>) = { ";" }
+//    FOLLOW(<args>) = { ")" }
+//    FOLLOW(<expr_tail>) = { ")", "}" }
+//    FOLLOW(<or_tail>) = { ")", ",", ";", "]", "}" }
+//    FOLLOW(<and_tail>) = { ")", ",", ";", "]", "or", "}" }
+//    FOLLOW(<eq_tail>) = { ")", ",", ";", "]", "and", "or", "}" }
+//    FOLLOW(<rel_tail>) = { "!=", ")", ",", ";", "==", "]", "and", "or", "}" }
+//    FOLLOW(<add_tail>) = { "!=", ")", ",", ";", "<", "<=", "==", ">", ">=", "]", "and", "or", "}" }
+//    FOLLOW(<mul_tail>) = { "!=", ")", "+", ",", "-", ";", "<", "<=", "==", ">", ">=", "]", "and", "or", "}" }
+//    FOLLOW(<ident_suffix>) = { "!=", "%", ")", "*", "+", ",", "-", "/", ";", "<", "<=", "==", ">", ">=", "]", "and", "or", "}" }
+//  
+//  LL(1) CONFLICTS: 0

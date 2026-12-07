@@ -1,0 +1,13 @@
+# Sample 1 (LANGUAGE_SPEC.md §11): hello and I/O
+# Run with:  trqc examples/sample1_hello_io.trq --run < examples/sample1_hello_io.in
+engine neutral ignite() {
+    convoy name;
+    honk("Enter your name:");
+    refuel(name);
+    honk("Welcome to the track, ", name);
+}
+
+# Standard input: sample1_hello_io.in
+# Expected output:
+# Enter your name:
+# Welcome to the track, Ghost

@@ -1,0 +1,206 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function inspect$v: 1 basic block
+  B1  (instructions 1-5)  entry
+       1  print "  inspect("
+       2  print who
+       3  print ") called"
+       4  println
+       5  return on
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 24 basic blocks
+  B1  (instructions 1-3)  entry
+       1  started = on
+       2  stalled = off
+       3  ifFalse started goto L1
+    predecessors: -
+    successors:   B4, B2
+  B2  (instructions 4-4)
+       4  ifFalse stalled goto L1
+    predecessors: B1
+    successors:   B4, B3
+  B3  (instructions 5-6)
+       5  t1 = on
+       6  goto L2
+    predecessors: B2
+    successors:   B5
+  B4  (instructions 7-8)
+       7  L1:
+       8  t1 = off
+    predecessors: B1, B2
+    successors:   B5
+  B5  (instructions 9-13)
+       9  L2:
+      10  print "started and stalled = "
+      11  print t1
+      12  println
+      13  if started goto L5
+    predecessors: B3, B4
+    successors:   B7, B6
+  B6  (instructions 14-14)
+      14  ifFalse stalled goto L3
+    predecessors: B5
+    successors:   B8, B7
+  B7  (instructions 15-17)
+      15  L5:
+      16  t2 = on
+      17  goto L4
+    predecessors: B5, B6
+    successors:   B9
+  B8  (instructions 18-19)
+      18  L3:
+      19  t2 = off
+    predecessors: B6
+    successors:   B9
+  B9  (instructions 20-28)
+      20  L4:
+      21  print "started or stalled = "
+      22  print t2
+      23  println
+      24  t3 = not stalled
+      25  print "not stalled = "
+      26  print t3
+      27  println
+      28  ifFalse started goto L6
+    predecessors: B7, B8
+    successors:   B12, B10
+  B10  (instructions 29-29)
+      29  ifFalse stalled goto L6
+    predecessors: B9
+    successors:   B12, B11
+  B11  (instructions 30-31)
+      30  t4 = on
+      31  goto L7
+    predecessors: B10
+    successors:   B13
+  B12  (instructions 32-33)
+      32  L6:
+      33  t4 = off
+    predecessors: B9, B10
+    successors:   B13
+  B13  (instructions 34-39)
+      34  L7:
+      35  t5 = not t4
+      36  print "not (started and stalled..."
+      37  print t5
+      38  println
+      39  goto L8
+    predecessors: B11, B12
+    successors:   B16
+  B14  (instructions 40-42)  UNREACHABLE
+      40  param "A"
+      41  t7 = call inspect$v, 1
+      42  ifFalse t7 goto L8
+    predecessors: -
+    successors:   B16, B15
+  B15  (instructions 43-44)  UNREACHABLE
+      43  t6 = on
+      44  goto L9
+    predecessors: B14
+    successors:   B17
+  B16  (instructions 45-46)
+      45  L8:
+      46  t6 = off
+    predecessors: B13, B14
+    successors:   B17
+  B17  (instructions 47-51)
+      47  L9:
+      48  print "off and inspect = "
+      49  print t6
+      50  println
+      51  goto L12
+    predecessors: B15, B16
+    successors:   B19
+  B18  (instructions 52-54)  UNREACHABLE
+      52  param "B"
+      53  t9 = call inspect$v, 1
+      54  ifFalse t9 goto L10
+    predecessors: -
+    successors:   B20, B19
+  B19  (instructions 55-57)
+      55  L12:
+      56  t8 = on
+      57  goto L11
+    predecessors: B17, B18
+    successors:   B21
+  B20  (instructions 58-59)  UNREACHABLE
+      58  L10:
+      59  t8 = off
+    predecessors: B18
+    successors:   B21
+  B21  (instructions 60-66)
+      60  L11:
+      61  print "on or inspect = "
+      62  print t8
+      63  println
+      64  param "C"
+      65  t11 = call inspect$v, 1
+      66  ifFalse t11 goto L13
+    predecessors: B19, B20
+    successors:   B23, B22
+  B22  (instructions 67-68)
+      67  t10 = on
+      68  goto L14
+    predecessors: B21
+    successors:   B24
+  B23  (instructions 69-70)
+      69  L13:
+      70  t10 = off
+    predecessors: B21
+    successors:   B24
+  B24  (instructions 71-75)
+      71  L14:
+      72  print "on and inspect = "
+      73  print t10
+      74  println
+      75  return
+    predecessors: B22, B23
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 -->|jump| B4
+    B1 -->|fall| B2
+    B2 -->|jump| B4
+    B2 -->|fall| B3
+    B3 --> B5
+    B4 --> B5
+    B5 -->|jump| B7
+    B5 -->|fall| B6
+    B6 -->|jump| B8
+    B6 -->|fall| B7
+    B7 --> B9
+    B8 --> B9
+    B9 -->|jump| B12
+    B9 -->|fall| B10
+    B10 -->|jump| B12
+    B10 -->|fall| B11
+    B11 --> B13
+    B12 --> B13
+    B13 --> B16
+    B14 -->|jump| B16
+    B14 -->|fall| B15
+    B15 --> B17
+    B16 --> B17
+    B17 --> B19
+    B18 -->|jump| B20
+    B18 -->|fall| B19
+    B19 --> B21
+    B20 --> B21
+    B21 -->|jump| B23
+    B21 -->|fall| B22
+    B22 --> B24
+    B23 --> B24
+    B24 --> exit

@@ -1,0 +1,8 @@
+# Phase 7 run-time error: a negative index on a store.
+engine neutral ignite() {
+    convoy names[2];
+    rpm at = 1;
+    names[at] = "ok";
+    at -= 2;
+    names[at] = "bad";
+}

@@ -1,0 +1,23 @@
+3:1       IDENT           round
+3:7       IDENT           caliber
+3:15      IDENT           shell
+3:21      IDENT           belt
+3:26      IDENT           safety
+3:33      IDENT           blank
+3:39      IDENT           locked
+3:46      IDENT           trigger
+3:54      IDENT           recoil
+3:61      IDENT           engage
+3:68      IDENT           aim
+4:1       IDENT           miss
+4:6       IDENT           selector
+4:15      IDENT           mode
+4:20      IDENT           safe
+4:25      IDENT           burst
+4:31      IDENT           auto
+4:36      IDENT           prime
+4:42      IDENT           jam
+4:46      IDENT           cycle
+4:52      IDENT           fire
+4:57      IDENT           load
+5:1       EOF

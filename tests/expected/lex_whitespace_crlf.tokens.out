@@ -1,0 +1,13 @@
+1:1       KW_ENGINE       engine
+1:8       KW_NEUTRAL      neutral
+1:16      KW_IGNITE       ignite
+1:22      LPAREN          (
+1:23      RPAREN          )
+1:25      LBRACE          {
+2:2       KW_HONK         honk
+2:6       LPAREN          (
+2:7       STRING_LIT      "crlf"  (length 4)
+2:13      RPAREN          )
+2:14      SEMICOLON       ;
+3:1       RBRACE          }
+4:1       EOF

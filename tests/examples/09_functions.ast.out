@@ -1,0 +1,93 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @3:16
+    body: Block @3:25
+      Honk @4:5
+        arg: StringLit "5! = " : convoy @4:10
+        arg: Call factorial : rpm [factorial$r] @4:19
+          arg: IntLit 5 : rpm = 5 @4:29
+      Honk @5:5
+        arg: StringLit "power(2, 10) = " : convoy @5:10
+        arg: Call power : rpm [power$rr] @5:29
+          arg: IntLit 2 : rpm = 2 @5:35
+          arg: IntLit 10 : rpm = 10 @5:38
+      Honk @6:5
+        arg: StringLit "average(7, 8) = " : convoy @6:10
+        arg: Call average : fuel [average$rr] @6:30
+          arg: IntLit 7 : rpm = 7 @6:38
+          arg: IntLit 8 : rpm = 8 @6:41
+      Honk @7:5
+        arg: StringLit "average(5.56, 7.62) = " : convoy @7:10
+        arg: Call average : fuel [average$ff] @7:36
+          arg: FloatLit 5.56 : fuel = 5.56 @7:44
+          arg: FloatLit 7.62 : fuel = 7.62 @7:50
+      CallStmt @8:5
+        Call greet : neutral [greet$v] @8:5
+          arg: StringLit "Viper" : convoy @8:11
+  FuncDef factorial -> rpm [factorial$r] @11:12
+    param: Param rpm n [param 0] @11:26
+    body: Block @11:29
+      If @12:5
+        condition: Binary <= : ignition @12:14
+          left: VarRef n : rpm [param 0] @12:12
+          right: IntLit 1 : rpm = 1 @12:17
+        then: Block @12:20
+          Return @13:9
+            value: IntLit 1 : rpm = 1 @13:17
+      Return @15:5
+        value: Binary * : rpm @15:15
+          left: VarRef n : rpm [param 0] @15:13
+          right: Call factorial : rpm [factorial$r] @15:17
+            arg: Binary - : rpm @15:29
+              left: VarRef n : rpm [param 0] @15:27
+              right: IntLit 1 : rpm = 1 @15:31
+  FuncDef power -> rpm [power$rr] @18:12
+    param: Param rpm base [param 0] @18:22
+    param: Param rpm times [param 1] @18:32
+    body: Block @18:39
+      VarDecl rpm @19:5
+        Declarator result [local 2] @19:9
+          init: IntLit 1 : rpm = 1 @19:18
+      For @20:5
+        init: VarDecl rpm @20:11
+          Declarator i [local 3] @20:15
+            init: IntLit 0 : rpm = 0 @20:19
+        condition: Binary < : ignition @20:24
+          left: VarRef i : rpm [local 3] @20:22
+          right: VarRef times : rpm [param 1] @20:26
+        step: Assign += @20:35
+          target: VarRef i : rpm [local 3] @20:33
+          value: IntLit 1 : rpm = 1 @20:38
+        body: Block @20:41
+          Assign *= @21:16
+            target: VarRef result : rpm [local 2] @21:9
+            value: VarRef base : rpm [param 0] @21:19
+      Return @23:5
+        value: VarRef result : rpm [local 2] @23:13
+  FuncDef average -> fuel [average$rr] @26:13
+    param: Param rpm a [param 0] @26:25
+    param: Param rpm b [param 1] @26:32
+    body: Block @26:35
+      Return @27:5
+        value: Binary / : fuel @27:21
+          left: Widen rpm -> fuel : fuel @27:16
+            Binary + : rpm @27:16
+              left: VarRef a : rpm [param 0] @27:14
+              right: VarRef b : rpm [param 1] @27:18
+          right: FloatLit 2.0 : fuel = 2.0 @27:23
+  FuncDef average -> fuel [average$ff] @30:13
+    param: Param fuel a [param 0] @30:26
+    param: Param fuel b [param 1] @30:34
+    body: Block @30:37
+      Return @31:5
+        value: Binary / : fuel @31:21
+          left: Binary + : fuel @31:16
+            left: VarRef a : fuel [param 0] @31:14
+            right: VarRef b : fuel [param 1] @31:18
+          right: FloatLit 2.0 : fuel = 2.0 @31:23
+  FuncDef greet -> neutral [greet$v] @34:16
+    param: Param convoy name [param 0] @34:29
+    body: Block @34:35
+      Honk @35:5
+        arg: StringLit "Welcome, " : convoy @35:10
+        arg: VarRef name : convoy [param 0] @35:23
+      Return @36:5

@@ -1,0 +1,12 @@
+tests/invalid/lex_err_bad_escape.trq:1:2: error[LEX]: invalid escape sequence '\q'
+1:1       CHAR_LIT        '\q'  = 0
+tests/invalid/lex_err_bad_escape.trq:1:8: error[LEX]: invalid escape sequence '\q'
+1:6       STRING_LIT      "a\qb"  (length 3)
+tests/invalid/lex_err_bad_escape.trq:1:14: error[LEX]: invalid escape sequence '\''
+1:13      STRING_LIT      "\'"  (length 1)
+tests/invalid/lex_err_bad_escape.trq:1:19: error[LEX]: invalid escape sequence '\"'
+1:18      CHAR_LIT        '\"'  = 0
+tests/invalid/lex_err_bad_escape.trq:1:23: error[LEX]: multi-character character literal
+1:23      CHAR_LIT        'ok'  = 0
+2:1       EOF
+trqc: 5 errors; stopped after lexical analysis

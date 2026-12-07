@@ -1,0 +1,86 @@
+# Phase 6/7: programs that a wrong optimization would break. Each line's
+# expected value is in the comment; optimized and unoptimized runs must agree.
+rpm counter = 0;
+rpm table[3] = {1, 2, 3};
+
+engine rpm bump() {
+    counter += 1;
+    exhaust counter;
+}
+
+engine neutral poke(rpm values[]) {
+    values[0] = values[0] + 100;
+}
+
+engine neutral ignite() {
+    # 1. a global read in a loop is not loop-invariant when the loop calls a
+    #    function that changes it: 0+1+2+3 = 6, then counter = 3
+    rpm sum = 0;
+    laps (rpm i = 0; i < 3; i += 1) {
+        sum += counter;
+        bump();
+    }
+    sum += counter;
+    honk(sum, " ", counter);                      # 6 3
+
+    # 2. a common subexpression is not common across a call that changes it
+    rpm first = counter * 2;
+    bump();
+    rpm second = counter * 2;
+    honk(first, " ", second);                     # 6 8
+
+    # 3. an array element changed by a callee (array passed by reference)
+    rpm before = table[0] + 1;
+    poke(table);
+    rpm after = table[0] + 1;
+    honk(before, " ", after);                     # 2 102
+
+    # 4. a division by zero in a loop that never runs must not be hoisted
+    rpm zero = 0;
+    rpm result = 7;
+    laps (rpm i = 0; i < zero; i += 1) {
+        result = 100 / zero;
+    }
+    honk(result);                                 # 7
+
+    # 5. constant propagation through a loop: x changes inside the loop
+    rpm x = 1;
+    rpm steps = 0;
+    cruise (x < 50) {
+        x = x * 3;
+        steps += 1;
+    }
+    honk(x, " ", steps);                          # 81 4
+
+    # 6. copy propagation must stop when the source changes
+    rpm a = 5;
+    rpm b = a;
+    a = 9;
+    honk(b, " ", a);                              # 5 9
+
+    # 7. a value computed before a branch and used after the join
+    rpm chosen = 0;
+    rpm base = sum * 10;
+    steer (base > 50) {
+        chosen = base + 1;
+    } detour {
+        chosen = base - 1;
+    }
+    honk(chosen, " ", base);                      # 61 60
+
+    # 8. loop-invariant code that IS safe to move still gives the same result
+    rpm total = 0;
+    rpm k = 4;
+    laps (rpm i = 0; i < 5; i += 1) {
+        rpm invariant = k * k + 1;
+        total += invariant + i;
+    }
+    honk(total);                                  # 5*17 + 10 = 95
+
+    # 9. a do-while whose body runs once though the condition is false
+    rpm runs = 0;
+    rev {
+        runs += 1;
+    } cruise (runs > 10);
+    honk(runs);                                   # 1
+}

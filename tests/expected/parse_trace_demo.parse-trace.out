@@ -1,0 +1,113 @@
+<program> ::= <top_list>    [next 'engine' 2:1]
+  <top_list> ::= <top_item> <top_list>    [next 'engine' 2:1]
+    <top_item> ::= <func_def>    [next 'engine' 2:1]
+      <func_def> ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>    [next 'engine' 2:1]
+        match KW_ENGINE 'engine' 2:1
+        <ret_type> ::= "neutral"    [next 'neutral' 2:8]
+        match KW_NEUTRAL 'neutral' 2:8
+        <func_name> ::= "ignite"    [next 'ignite' 2:16]
+        match KW_IGNITE 'ignite' 2:16
+        match LPAREN '(' 2:22
+        <params> ::= ε    [next ')' 2:23]
+        match RPAREN ')' 2:23
+        <block> ::= "{" <stmt_list> "}"    [next '{' 2:25]
+          match LBRACE '{' 2:25
+          <stmt_list> ::= <stmt> <stmt_list>    [next 'rpm' 3:5]
+            <stmt> ::= <var_decl>    [next 'rpm' 3:5]
+              <var_decl> ::= <type> <declarator_list> ";"    [next 'rpm' 3:5]
+                <type> ::= "rpm"    [next 'rpm' 3:5]
+                match KW_RPM 'rpm' 3:5
+                <declarator_list> ::= <declarator> <decl_tail>    [next 'x' 3:9]
+                  <declarator> ::= IDENT <decl_suffix>    [next 'x' 3:9]
+                    match IDENT 'x' 3:9
+                    <decl_suffix> ::= "=" <expr>    [next '=' 3:11]
+                      match ASSIGN '=' 3:11
+                      <expr> ::= <or_expr>   (precedence climbing)    [next '2' 3:13]
+                        climb: operand, then operators of level >= 1    [next '2' 3:13]
+                          <unary_expr> ::= <primary>    [next '2' 3:13]
+                            <primary> ::= <literal>    [next '2' 3:13]
+                              <literal> ::= INT_LIT    [next '2' 3:13]
+                              match INT_LIT '2' 3:13
+                          match PLUS '+' 3:15
+                          operator '+' (level 5, left-associative): its right operand needs level >= 6
+                          climb: operand, then operators of level >= 6    [next '3' 3:17]
+                            <unary_expr> ::= <primary>    [next '3' 3:17]
+                              <primary> ::= <literal>    [next '3' 3:17]
+                                <literal> ::= INT_LIT    [next '3' 3:17]
+                                match INT_LIT '3' 3:17
+                            match STAR '*' 3:19
+                            operator '*' (level 6, left-associative): its right operand needs level >= 7
+                            climb: operand, then operators of level >= 7    [next '4' 3:21]
+                              <unary_expr> ::= <primary>    [next '4' 3:21]
+                                <primary> ::= <literal>    [next '4' 3:21]
+                                  <literal> ::= INT_LIT    [next '4' 3:21]
+                                  match INT_LIT '4' 3:21
+                            build Binary '*'
+                          build Binary '+'
+                  <decl_tail> ::= ε    [next ';' 3:22]
+                match SEMICOLON ';' 3:22
+          <stmt_list> ::= <stmt> <stmt_list>    [next 'steer' 4:5]
+            <stmt> ::= <if_stmt>    [next 'steer' 4:5]
+              <if_stmt> ::= "steer" "(" <expr> ")" <block> <else_part>    [next 'steer' 4:5]
+                match KW_STEER 'steer' 4:5
+                match LPAREN '(' 4:11
+                <expr> ::= <or_expr>   (precedence climbing)    [next 'x' 4:12]
+                  climb: operand, then operators of level >= 1    [next 'x' 4:12]
+                    <unary_expr> ::= <primary>    [next 'x' 4:12]
+                      <primary> ::= IDENT <ident_suffix>    [next 'x' 4:12]
+                        match IDENT 'x' 4:12
+                        <ident_suffix> ::= ε    [next '>' 4:14]
+                    match GT '>' 4:14
+                    operator '>' (level 4, non-associative): its right operand needs level >= 5
+                    climb: operand, then operators of level >= 5    [next '1' 4:16]
+                      <unary_expr> ::= <primary>    [next '1' 4:16]
+                        <primary> ::= <literal>    [next '1' 4:16]
+                          <literal> ::= INT_LIT    [next '1' 4:16]
+                          match INT_LIT '1' 4:16
+                    build Binary '>'
+                match RPAREN ')' 4:17
+                <block> ::= "{" <stmt_list> "}"    [next '{' 4:19]
+                  match LBRACE '{' 4:19
+                  <stmt_list> ::= <stmt> <stmt_list>    [next 'honk' 5:9]
+                    <stmt> ::= <output_stmt>    [next 'honk' 5:9]
+                      <output_stmt> ::= "honk" "(" <expr_list> ")" ";"    [next 'honk' 5:9]
+                        match KW_HONK 'honk' 5:9
+                        match LPAREN '(' 5:13
+                        <expr_list> ::= <expr> <expr_tail>    [next 'x' 5:14]
+                          <expr> ::= <or_expr>   (precedence climbing)    [next 'x' 5:14]
+                            climb: operand, then operators of level >= 1    [next 'x' 5:14]
+                              <unary_expr> ::= <primary>    [next 'x' 5:14]
+                                <primary> ::= IDENT <ident_suffix>    [next 'x' 5:14]
+                                  match IDENT 'x' 5:14
+                                  <ident_suffix> ::= ε    [next ')' 5:15]
+                          <expr_tail> ::= ε    [next ')' 5:15]
+                        match RPAREN ')' 5:15
+                        match SEMICOLON ';' 5:16
+                  <stmt_list> ::= ε    [next '}' 6:5]
+                  match RBRACE '}' 6:5
+                <else_part> ::= "detour" <else_tail>    [next 'detour' 6:7]
+                  match KW_DETOUR 'detour' 6:7
+                  <else_tail> ::= <block>    [next '{' 6:14]
+                    <block> ::= "{" <stmt_list> "}"    [next '{' 6:14]
+                      match LBRACE '{' 6:14
+                      <stmt_list> ::= <stmt> <stmt_list>    [next 'x' 7:9]
+                        <stmt> ::= <ident_stmt>    [next 'x' 7:9]
+                          <ident_stmt> ::= IDENT <ident_tail> ";"    [next 'x' 7:9]
+                            match IDENT 'x' 7:9
+                            <ident_tail> ::= <index_opt> <assign_op> <expr>    [next '-=' 7:11]
+                              <index_opt> ::= ε    [next '-=' 7:11]
+                              <assign_op> ::= "-="    [next '-=' 7:11]
+                              match MINUS_ASSIGN '-=' 7:11
+                              <expr> ::= <or_expr>   (precedence climbing)    [next '1' 7:14]
+                                climb: operand, then operators of level >= 1    [next '1' 7:14]
+                                  <unary_expr> ::= <primary>    [next '1' 7:14]
+                                    <primary> ::= <literal>    [next '1' 7:14]
+                                      <literal> ::= INT_LIT    [next '1' 7:14]
+                                      match INT_LIT '1' 7:14
+                            match SEMICOLON ';' 7:15
+                      <stmt_list> ::= ε    [next '}' 8:5]
+                      match RBRACE '}' 8:5
+          <stmt_list> ::= ε    [next '}' 9:1]
+          match RBRACE '}' 9:1
+  <top_list> ::= ε    [next end of file 10:1]
+accept

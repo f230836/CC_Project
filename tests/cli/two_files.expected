@@ -1,0 +1,2 @@
+trqc: error: only one source file is allowed; extra file 'examples/02_variables.trq'
+Try 'trqc --help' for usage.

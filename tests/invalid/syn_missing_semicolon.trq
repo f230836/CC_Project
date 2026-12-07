@@ -1,0 +1,11 @@
+# A missing ';' at the end of a line (or before '}') is reported after the
+# previous token and then treated as present (phrase-level recovery), so
+# the following statements are still parsed and checked.
+engine neutral ignite() {
+    rpm x = 5
+    rpm y = 3;
+    x += y
+    honk(x) }
+engine neutral other() {
+    honk("a") honk("b");
+}

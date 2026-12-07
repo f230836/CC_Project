@@ -1,0 +1,113 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function factorial$r: 8 -> 8 instructions
+  original TAC                                   | optimized TAC
+     1  if n > 1 goto L1                         |    1  if n > 1 goto L1
+     2  return 1                                 |    2  return 1
+     3  L1:                                      |    3  L1:
+     4  t1 = n - 1                               |    4  t1 = n - 1
+     5  param t1                                 |    5  param t1
+     6  t2 = call factorial$r, 1                 |    6  t2 = call factorial$r, 1
+     7  t3 = n * t2                              |    7  t3 = n * t2
+     8  return t3                                |    8  return t3
+  changes:
+    (none)
+
+function average$rr: 4 -> 4 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a + b                               |    1  t1 = a + b
+     2  t2 = i2f t1                              |    2  t2 = i2f t1
+     3  t3 = t2 / 2.0                            |    3  t3 = t2 / 2.0
+     4  return t3                                |    4  return t3
+  changes:
+    (none)
+
+function average$ff: 3 -> 3 instructions
+  original TAC                                   | optimized TAC
+     1  t1 = a + b                               |    1  t1 = a + b
+     2  t2 = t1 / 2.0                            |    2  t2 = t1 / 2.0
+     3  return t2                                |    3  return t2
+  changes:
+    (none)
+
+function ignite$: 38 -> 19 instructions
+  original TAC                                   | optimized TAC
+     1  SIZE = 3                                 |    1  param 5
+     2  grade = 'A'                              |    2  t1 = call factorial$r, 1
+     3  started = on                             |    3  print t1
+     4  param 5                                  |    4  println
+     5  t1 = call factorial$r, 1                 |    5  param 7
+     6  print t1                                 |    6  param 8
+     7  println                                  |    7  t2 = call average$rr, 2
+     8  param 7                                  |    8  print t2
+     9  param 8                                  |    9  println
+    10  t2 = call average$rr, 2                  |   10  param 5.56
+    11  print t2                                 |   11  param 7.62
+    12  println                                  |   12  t3 = call average$ff, 2
+    13  param 5.56                               |   13  print t3
+    14  param 7.62                               |   14  println
+    15  t3 = call average$ff, 2                  |   15  print "Expert"
+    16  print t3                                 |   16  println
+    17  println                                  |   17  print "Ready"
+    18  if grade == 'A' goto L4                  |   18  println
+    19  if grade == 'B' goto L5                  |   19  return
+    20  goto L3
+    21  L4:
+    22  print "Expert"
+    23  println
+    24  goto L2
+    25  L5:
+    26  print "Racer"
+    27  println
+    28  goto L2
+    29  L3:
+    30  print "Rookie"
+    31  println
+    32  L2:
+    33  ifFalse started goto L6
+    34  if SIZE > 5 goto L6
+    35  print "Ready"
+    36  println
+    37  L6:
+    38  return
+  changes:
+    [constprop] line 27: grade is always 'A' here  =>  if 'A' == 'A' goto L4
+    [constprop] line 28: grade is always 'A' here  =>  if 'A' == 'B' goto L5
+    [constprop] line 32: started is always on here  =>  ifFalse on goto L6
+    [constprop] line 32: SIZE is always 3 here  =>  if 3 > 5 goto L6
+    [dce] line 20: started = on  =>  removed (started is never used afterwards)
+    [dce] line 19: grade = 'A'  =>  removed (grade is never used afterwards)
+    [dce] line 18: SIZE = 3  =>  removed (SIZE is never used afterwards)
+    [fold] line 27: if 'A' == 'A' goto L4  =>  goto L4 (condition always on)
+    [fold] line 28: if 'A' == 'B' goto L5  =>  removed (condition always off)
+    [fold] line 32: ifFalse on goto L6  =>  removed (never jumps)
+    [fold] line 32: if 3 > 5 goto L6  =>  removed (condition always off)
+    [dce] line 26: unreachable block (instructions 16-16) removed: 1 instruction
+    [dce] line 28: unreachable block (instructions 21-24) removed: 4 instructions
+    [dce] line 29: unreachable block (instructions 25-27) removed: 3 instructions
+    [jumps] line 27: goto L4  =>  removed (jumps to the next instruction)
+    [jumps] line 27: goto L2  =>  removed (jumps to the next instruction)
+    [jumps] line 27: L4:  =>  removed (no jump uses this label)
+    [jumps] line 26: L2:  =>  removed (no jump uses this label)
+    [jumps] line 32: L6:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      4                      3
+  constant propagation                  4                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 6                     11
+  loop-invariant code motion            0                      0
+  jump optimization                     5                      5
+  total                                19                     19
+instructions: 55 -> 36 (34% fewer)

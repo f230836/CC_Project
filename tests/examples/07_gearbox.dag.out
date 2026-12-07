@@ -1,0 +1,273 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function rank @4:15
+  gearbox @5:5
+    n1   grade
+    root: gearbox value n1
+    1 tree node -> 1 DAG node
+  exhaust @6:19
+    n1   "Expert"
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+  exhaust @7:19
+    n1   "Racer"
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+  exhaust @8:19
+    n1   "Rookie"
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+
+function ignite @12:16
+  honk @13:5
+    n1   'A'
+    n2   call rank    n1
+    root: honk n2
+    2 tree nodes -> 2 DAG nodes
+  honk @14:5
+    n1   'B'
+    n2   call rank    n1
+    root: honk n2
+    2 tree nodes -> 2 DAG nodes
+  honk @15:5
+    n1   'Z'
+    n2   call rank    n1
+    root: honk n2
+    2 tree nodes -> 2 DAG nodes
+  declaration @17:5
+    n1   1
+    n2   neg          n1
+    n3   0
+    n4   15
+    n5   30
+    root: tanks[0] = n2; tanks[1] = n3; tanks[2] = n4; tanks[3] = n5
+    5 tree nodes -> 5 DAG nodes
+  declaration @18:11
+    n1   0
+    root: i = n1
+    1 tree node -> 1 DAG node
+  laps condition @18:5
+    n1   i
+    n2   4
+    n3   <            n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  gearbox @19:9
+    n1   tanks
+    n2   i
+    n3   []           n1, n2
+    root: gearbox value n3
+    2 tree nodes -> 3 DAG nodes
+  honk @20:22
+    n1   tanks
+    n2   i
+    n3   []           n1, n2
+    n4   ": stalled"
+    root: honk n3, n4
+    3 tree nodes -> 4 DAG nodes
+  honk @21:22
+    n1   tanks
+    n2   i
+    n3   []           n1, n2
+    n4   ": empty"
+    root: honk n3, n4
+    3 tree nodes -> 4 DAG nodes
+  honk @22:22
+    n1   tanks
+    n2   i
+    n3   []           n1, n2
+    n4   ": full"
+    root: honk n3, n4
+    3 tree nodes -> 4 DAG nodes
+  honk @23:22
+    n1   "   (no fall-through after this clause)"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @24:22
+    n1   tanks
+    n2   i
+    n3   []           n1, n2
+    n4   ": partial"
+    root: honk n3, n4
+    3 tree nodes -> 4 DAG nodes
+  assignment @18:31
+    n1   1
+    root: i += n1
+    1 tree node -> 1 DAG node
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function rank$c
+  B1 (TAC 1-1)
+    n1   grade0
+    n2   'A'
+    effects, in order:
+      if== n1, n2 goto L3
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 2-2)
+    n1   grade0
+    n2   'B'
+    effects, in order:
+      if== n1, n2 goto L4
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 3-3)
+    effects, in order:
+      goto L2
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B4 (TAC 4-5)
+    n1   "Expert"
+    effects, in order:
+      return n1
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B5 (TAC 6-6)
+    effects, in order:
+      goto L1
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B6 (TAC 7-8)
+    n1   "Racer"
+    effects, in order:
+      return n1
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B7 (TAC 9-9)
+    effects, in order:
+      goto L1
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B8 (TAC 10-11)
+    n1   "Rookie"
+    effects, in order:
+      return n1
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B9 (TAC 12-12)
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-19)
+    n1   'A'
+    n2   call rank$c              <- t1
+    n3   'B'
+    n4   call rank$c              <- t2
+    n5   'Z'
+    n6   call rank$c              <- t3
+    n7   1
+    n8   minus n7                 <- t4
+    n9   0                        <- i
+    n10  tanks0
+    n11  15
+    n12  2
+    n13  30
+    n14  3
+    effects, in order:
+      param n1
+      n2 = call rank$c
+      print n2
+      println
+      param n3
+      n4 = call rank$c
+      print n4
+      println
+      param n5
+      n6 = call rank$c
+      print n6
+      println
+      array tanks[4]
+      n10[n9] = n8
+      n10[n7] = n9
+      n10[n12] = n11
+      n10[n14] = n13
+    19 instructions -> 1 operator node (0 common subexpressions reused)
+  B2 (TAC 20-21)
+    n1   i0
+    n2   4
+    effects, in order:
+      if>= n1, n2 goto L7
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 22-23)
+    n1   tanks0
+    n2   i0
+    n3   =[] n1 n2                <- t5
+    n4   -1
+    effects, in order:
+      if== n3, n4 goto L10
+    2 instructions -> 1 operator node (0 common subexpressions reused)
+  B4 (TAC 24-24)
+    n1   t50
+    n2   0
+    effects, in order:
+      if== n1, n2 goto L11
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B5 (TAC 25-25)
+    n1   t50
+    n2   30
+    effects, in order:
+      if== n1, n2 goto L12
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B6 (TAC 26-26)
+    effects, in order:
+      goto L9
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B7 (TAC 27-32)
+    n1   tanks0
+    n2   i0
+    n3   =[] n1 n2                <- t6
+    n4   ": stalled"
+    effects, in order:
+      print n3
+      print n4
+      println
+      goto L8
+    6 instructions -> 1 operator node (0 common subexpressions reused)
+  B8 (TAC 33-38)
+    n1   tanks0
+    n2   i0
+    n3   =[] n1 n2                <- t7
+    n4   ": empty"
+    effects, in order:
+      print n3
+      print n4
+      println
+      goto L8
+    6 instructions -> 1 operator node (0 common subexpressions reused)
+  B9 (TAC 39-46)
+    n1   tanks0
+    n2   i0
+    n3   =[] n1 n2                <- t8
+    n4   ": full"
+    n5   "   (no fall-through afte..."
+    effects, in order:
+      print n3
+      print n4
+      println
+      print n5
+      println
+      goto L8
+    8 instructions -> 1 operator node (0 common subexpressions reused)
+  B10 (TAC 47-51)
+    n1   tanks0
+    n2   i0
+    n3   =[] n1 n2                <- t9
+    n4   ": partial"
+    effects, in order:
+      print n3
+      print n4
+      println
+    5 instructions -> 1 operator node (0 common subexpressions reused)
+  B11 (TAC 52-55)
+    n1   i0
+    n2   1
+    n3   + n1 n2                  <- i
+    effects, in order:
+      goto L5
+    4 instructions -> 1 operator node (0 common subexpressions reused)
+  B12 (TAC 56-57)
+    effects, in order:
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)

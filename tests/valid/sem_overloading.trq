@@ -1,0 +1,41 @@
+# Phase 4: overloading and overload resolution (LANGUAGE_SPEC.md §8).
+# The --ast output shows the chosen overload [name$codes] on every call.
+engine fuel scale(fuel v) {
+    exhaust v * 2.0;
+}
+
+engine rpm scale(rpm v) {
+    exhaust v * 2;
+}
+
+engine neutral describe(rpm v) {
+    honk("rpm ", v);
+}
+
+engine neutral describe(convoy text) {
+    honk("convoy ", text);
+}
+
+engine rpm first(rpm values[]) {
+    exhaust values[0];
+}
+
+engine fuel first(fuel values[]) {
+    exhaust values[0];
+}
+
+engine fuel mix(fuel a, fuel b) {
+    exhaust a + b;
+}
+
+engine neutral ignite() {
+    rpm counts[2] = {5, 6};
+    fuel sizes[2] = {1.5, 2.5};
+    honk(scale(3));            # scale$r: exact match (cost 0) beats widening (cost 1)
+    honk(scale(3.5));          # scale$c
+    describe(4);               # describe$r
+    describe("four");          # describe$b
+    honk(first(counts));       # first$R: array of rpm
+    honk(first(sizes));        # first$C: array of fuel
+    honk(mix(1, 2));           # mix$cc: both arguments widened (cost 2), the only candidate
+}

@@ -1,0 +1,154 @@
+4:1       KW_ENGINE       engine
+4:8       KW_NEUTRAL      neutral
+4:16      KW_IGNITE       ignite
+4:22      LPAREN          (
+4:23      RPAREN          )
+4:25      LBRACE          {
+5:5       KW_LAPS         laps
+5:10      LPAREN          (
+5:11      KW_RPM          rpm
+5:15      IDENT           i
+5:17      ASSIGN          =
+5:19      INT_LIT         1  = 1
+5:20      SEMICOLON       ;
+5:22      IDENT           i
+5:24      LE              <=
+5:27      INT_LIT         3  = 3
+5:28      SEMICOLON       ;
+5:30      IDENT           i
+5:32      PLUS_ASSIGN     +=
+5:35      INT_LIT         1  = 1
+5:36      RPAREN          )
+5:38      LBRACE          {
+6:9       KW_HONK         honk
+6:13      LPAREN          (
+6:14      STRING_LIT      "lap "  (length 4)
+6:20      COMMA           ,
+6:22      IDENT           i
+6:23      RPAREN          )
+6:24      SEMICOLON       ;
+7:5       RBRACE          }
+9:5       KW_RPM          rpm
+9:9       IDENT           tank
+9:14      ASSIGN          =
+9:16      INT_LIT         3  = 3
+9:17      SEMICOLON       ;
+10:5      KW_CRUISE       cruise
+10:12     LPAREN          (
+10:13     IDENT           tank
+10:18     GT              >
+10:20     INT_LIT         0  = 0
+10:21     RPAREN          )
+10:23     LBRACE          {
+11:9      KW_HONK         honk
+11:13     LPAREN          (
+11:14     STRING_LIT      "cruise: tank "  (length 13)
+11:29     COMMA           ,
+11:31     IDENT           tank
+11:35     RPAREN          )
+11:36     SEMICOLON       ;
+12:9      IDENT           tank
+12:14     MINUS_ASSIGN    -=
+12:17     INT_LIT         1  = 1
+12:18     SEMICOLON       ;
+13:5      RBRACE          }
+14:5      KW_CRUISE       cruise
+14:12     LPAREN          (
+14:13     IDENT           tank
+14:18     GT              >
+14:20     INT_LIT         0  = 0
+14:21     RPAREN          )
+14:23     LBRACE          {
+15:9      KW_HONK         honk
+15:13     LPAREN          (
+15:14     STRING_LIT      "never printed"  (length 13)
+15:29     RPAREN          )
+15:30     SEMICOLON       ;
+16:5      RBRACE          }
+18:5      KW_RPM          rpm
+18:9      IDENT           lap_count
+18:19     ASSIGN          =
+18:21     INT_LIT         0  = 0
+18:22     SEMICOLON       ;
+19:5      KW_REV          rev
+19:9      LBRACE          {
+20:9      IDENT           lap_count
+20:19     PLUS_ASSIGN     +=
+20:22     INT_LIT         1  = 1
+20:23     SEMICOLON       ;
+21:9      KW_HONK         honk
+21:13     LPAREN          (
+21:14     STRING_LIT      "rev: lap "  (length 9)
+21:25     COMMA           ,
+21:27     IDENT           lap_count
+21:36     RPAREN          )
+21:37     SEMICOLON       ;
+22:5      RBRACE          }
+22:7      KW_CRUISE       cruise
+22:14     LPAREN          (
+22:15     IDENT           lap_count
+22:25     LT              <
+22:27     INT_LIT         2  = 2
+22:28     RPAREN          )
+22:29     SEMICOLON       ;
+23:5      KW_REV          rev
+23:9      LBRACE          {
+24:9      KW_HONK         honk
+24:13     LPAREN          (
+24:14     STRING_LIT      "rev runs once even though the condition is off"  (length 46)
+24:62     RPAREN          )
+24:63     SEMICOLON       ;
+25:5      RBRACE          }
+25:7      KW_CRUISE       cruise
+25:14     LPAREN          (
+25:15     KW_OFF          off
+25:18     RPAREN          )
+25:19     SEMICOLON       ;
+27:5      KW_LAPS         laps
+27:10     LPAREN          (
+27:11     KW_RPM          rpm
+27:15     IDENT           n
+27:17     ASSIGN          =
+27:19     INT_LIT         1  = 1
+27:20     SEMICOLON       ;
+27:22     IDENT           n
+27:24     LE              <=
+27:27     INT_LIT         10  = 10
+27:29     SEMICOLON       ;
+27:31     IDENT           n
+27:33     PLUS_ASSIGN     +=
+27:36     INT_LIT         1  = 1
+27:37     RPAREN          )
+27:39     LBRACE          {
+28:9      KW_STEER        steer
+28:15     LPAREN          (
+28:16     IDENT           n
+28:18     PERCENT         %
+28:20     INT_LIT         2  = 2
+28:22     EQ              ==
+28:25     INT_LIT         0  = 0
+28:26     RPAREN          )
+28:28     LBRACE          {
+29:13     KW_BYPASS       bypass
+29:19     SEMICOLON       ;
+30:9      RBRACE          }
+31:9      KW_STEER        steer
+31:15     LPAREN          (
+31:16     IDENT           n
+31:18     GT              >
+31:20     INT_LIT         5  = 5
+31:21     RPAREN          )
+31:23     LBRACE          {
+32:13     KW_BRAKE        brake
+32:18     SEMICOLON       ;
+33:9      RBRACE          }
+34:9      KW_HONK         honk
+34:13     LPAREN          (
+34:14     STRING_LIT      "odd "  (length 4)
+34:20     COMMA           ,
+34:22     IDENT           n
+34:23     RPAREN          )
+34:24     SEMICOLON       ;
+35:5      RBRACE          }
+36:1      RBRACE          }
+51:1      EOF

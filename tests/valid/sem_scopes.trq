@@ -1,0 +1,34 @@
+# Phase 4: scope management (LANGUAGE_SPEC.md §6.4), shown with --symbols.
+#  - globals and functions are visible everywhere, even before their declaration;
+#  - every block, gear/idle clause and laps header opens a scope;
+#  - an inner scope may shadow an outer name;
+#  - a local is visible only after its declaration.
+engine neutral show() {
+    honk(late, " ", helper(1));    # global and function declared further down
+}
+
+engine neutral ignite() {
+    honk(x);                       # the global x (7): the local x is not declared yet
+    rpm x = 1;
+    honk(x);                       # the local x (1)
+    steer (x > 0) {
+        fuel x = 2.5;           # shadows the local x
+        honk(x);
+    }
+    gearbox (x) {
+        gear 1: rpm tmp = 10; honk(tmp);
+        idle:   convoy tmp = "ten"; honk(tmp);   # a different scope: no conflict
+    }
+    laps (rpm i = 0; i < 2; i += 1) {
+        rpm x = i * 3;           # shadows again, inside the loop body
+        honk(x);
+    }
+    show();
+}
+
+rpm x = 7;
+rpm late = 42;
+
+engine rpm helper(rpm v) {
+    exhaust v + 1;
+}

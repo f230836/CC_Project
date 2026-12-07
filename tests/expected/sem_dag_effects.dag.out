@@ -1,0 +1,160 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+global declaration @7:1
+  declaration @7:1
+    n1   0
+    root: g = n1
+    1 tree node -> 1 DAG node
+
+function bump @9:12
+  assignment @10:7
+    n1   g
+    n2   10
+    n3   +            n1, n2
+    root: g = n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @11:15
+    n1   0   (shared: used 2 times)
+    n2   values
+    n3   []           n2, n1
+    n4   1
+    n5   +            n3, n4
+    root: values[n1] = n5
+    5 tree nodes -> 5 DAG nodes
+  exhaust @12:5
+    n1   1
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+
+function ignite @15:16
+  declaration @17:5
+    n1   5
+    root: local = n1
+    1 tree node -> 1 DAG node
+  honk @18:5
+    n1   1.0000001
+    n2   0.5   (shared: used 2 times)
+    n3   +            n1, n2
+    n4   " "
+    n5   1.0000002
+    n6   +            n5, n2
+    root: honk n3, n4, n6
+    7 tree nodes -> 6 DAG nodes
+  honk @19:5
+    n1   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..."
+    n2   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..."
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @21:5
+    n1   g
+    n2   1   (shared: used 2 times)
+    n3   +            n1, n2
+    n4   a
+    n5   call bump    n4
+    n6   g
+    n7   +            n6, n2
+    root: honk n3, n5, n7
+    8 tree nodes -> 7 DAG nodes
+  honk @22:5
+    n1   a   (shared: used 3 times)
+    n2   0   (shared: used 2 times)
+    n3   []           n1, n2
+    n4   local   (shared: used 2 times)
+    n5   *            n3, n4
+    n6   call bump    n1
+    n7   []           n1, n2
+    n8   *            n7, n4
+    root: honk n5, n6, n8
+    10 tree nodes -> 8 DAG nodes
+  honk @23:5
+    n1   local
+    n2   2
+    n3   *            n1, n2   (shared: used 2 times)
+    n4   a
+    n5   call bump    n4
+    root: honk n3, n5, n3
+    8 tree nodes -> 5 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-3)
+    n1   0
+    effects, in order:
+      call ignite$
+      return
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function bump$R
+  B1 (TAC 1-5)
+    n1   g0
+    n2   10
+    n3   + n1 n2                  <- g
+    n4   values0
+    n5   0
+    n6   =[] n4 n5                <- t1
+    n7   1
+    n8   + n6 n7                  <- t2
+    effects, in order:
+      n4[n5] = n8
+      return n7
+    5 instructions -> 3 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-38)
+    n1   5                        <- local
+    n2   1.0000001
+    n3   0.5
+    n4   + n2 n3                  <- t1
+    n5   1.0000002
+    n6   + n5 n3                  <- t2
+    n7   " "
+    n8   "aaaaaaaaaaaaaaaaaaaaaaaa..."
+    n9   "aaaaaaaaaaaaaaaaaaaaaaaa..."
+    n10  g0
+    n11  1
+    n12  + n10 n11                <- t3
+    n13  a0
+    n14  call bump$R              <- t4
+    n15  g1
+    n16  + n15 n11                <- t5
+    n17  0
+    n18  =[] n13 n17              <- t6
+    n19  * n18 n1                 <- t7
+    n20  call bump$R              <- t8
+    n21  =[] n13 n17              <- t9
+    n22  * n21 n1                 <- t10
+    n23  2
+    n24  * n1 n23                 <- t11, t13
+    n25  call bump$R              <- t12
+    effects, in order:
+      array a[2]
+      print n4
+      print n7
+      print n6
+      println
+      print n8
+      print n9
+      println
+      param n13
+      n14 = call bump$R
+      print n12
+      print n14
+      print n16
+      println
+      param n13
+      n20 = call bump$R
+      print n19
+      print n20
+      print n22
+      println
+      param n13
+      n25 = call bump$R
+      print n24
+      print n25
+      print n24
+      println
+      return
+    38 instructions -> 9 operator nodes (1 common subexpression reused)

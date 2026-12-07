@@ -1,0 +1,7 @@
+# several different errors in one program; scanning continues after each
+engine neutral ignite() {
+    rpm 9lives = 2147483648;
+    convoy s = "unterminated;
+    car c = 'xy';
+    honk(s @ c);
+}

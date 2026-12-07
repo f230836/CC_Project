@@ -1,0 +1,160 @@
+3:1       KW_ENGINE       engine
+3:8       KW_NEUTRAL      neutral
+3:16      IDENT           classify
+3:24      LPAREN          (
+3:25      KW_FUEL         fuel
+3:30      IDENT           size
+3:34      RPAREN          )
+3:36      LBRACE          {
+4:5       KW_STEER        steer
+4:11      LPAREN          (
+4:12      IDENT           size
+4:17      GE              >=
+4:20      FLOAT_LIT       7.62  = 7.62
+4:24      RPAREN          )
+4:26      LBRACE          {
+5:9       KW_HONK         honk
+5:13      LPAREN          (
+5:14      IDENT           size
+5:18      COMMA           ,
+5:20      STRING_LIT      ": truck"  (length 7)
+5:29      RPAREN          )
+5:30      SEMICOLON       ;
+6:5       RBRACE          }
+6:7       KW_DETOUR       detour
+6:14      KW_STEER        steer
+6:20      LPAREN          (
+6:21      IDENT           size
+6:26      GE              >=
+6:29      FLOAT_LIT       5.56  = 5.56
+6:33      RPAREN          )
+6:35      LBRACE          {
+7:9       KW_HONK         honk
+7:13      LPAREN          (
+7:14      IDENT           size
+7:18      COMMA           ,
+7:20      STRING_LIT      ": sedan"  (length 7)
+7:29      RPAREN          )
+7:30      SEMICOLON       ;
+8:5       RBRACE          }
+8:7       KW_DETOUR       detour
+8:14      LBRACE          {
+9:9       KW_HONK         honk
+9:13      LPAREN          (
+9:14      IDENT           size
+9:18      COMMA           ,
+9:20      STRING_LIT      ": scooter"  (length 9)
+9:31      RPAREN          )
+9:32      SEMICOLON       ;
+10:5      RBRACE          }
+11:1      RBRACE          }
+13:1      KW_ENGINE       engine
+13:8      KW_NEUTRAL      neutral
+13:16     KW_IGNITE       ignite
+13:22     LPAREN          (
+13:23     RPAREN          )
+13:25     LBRACE          {
+14:5      KW_RPM          rpm
+14:9      IDENT           tank
+14:14     ASSIGN          =
+14:16     INT_LIT         4  = 4
+14:17     SEMICOLON       ;
+16:5      KW_STEER        steer
+16:11     LPAREN          (
+16:12     IDENT           tank
+16:17     GT              >
+16:19     INT_LIT         0  = 0
+16:20     RPAREN          )
+16:22     LBRACE          {
+17:9      KW_HONK         honk
+17:13     LPAREN          (
+17:14     STRING_LIT      "Ready to drive"  (length 14)
+17:30     RPAREN          )
+17:31     SEMICOLON       ;
+18:5      RBRACE          }
+20:5      KW_STEER        steer
+20:11     LPAREN          (
+20:12     IDENT           tank
+20:17     GT              >
+20:19     INT_LIT         10  = 10
+20:21     RPAREN          )
+20:23     LBRACE          {
+21:9      KW_HONK         honk
+21:13     LPAREN          (
+21:14     STRING_LIT      "Plenty of fuel"  (length 14)
+21:30     RPAREN          )
+21:31     SEMICOLON       ;
+22:5      RBRACE          }
+22:7      KW_DETOUR       detour
+22:14     LBRACE          {
+23:9      KW_HONK         honk
+23:13     LPAREN          (
+23:14     STRING_LIT      "Low fuel"  (length 8)
+23:24     RPAREN          )
+23:25     SEMICOLON       ;
+24:5      RBRACE          }
+26:5      IDENT           classify
+26:13     LPAREN          (
+26:14     FLOAT_LIT       7.62  = 7.62
+26:18     RPAREN          )
+26:19     SEMICOLON       ;
+27:5      IDENT           classify
+27:13     LPAREN          (
+27:14     FLOAT_LIT       5.56  = 5.56
+27:18     RPAREN          )
+27:19     SEMICOLON       ;
+28:5      IDENT           classify
+28:13     LPAREN          (
+28:14     FLOAT_LIT       4.6  = 4.6
+28:17     RPAREN          )
+28:18     SEMICOLON       ;
+30:5      KW_IGNITION     ignition
+30:14     IDENT           started
+30:22     ASSIGN          =
+30:24     KW_ON           on
+30:26     SEMICOLON       ;
+31:5      KW_STEER        steer
+31:11     LPAREN          (
+31:12     IDENT           started
+31:19     RPAREN          )
+31:21     LBRACE          {
+32:9      KW_STEER        steer
+32:15     LPAREN          (
+32:16     IDENT           tank
+32:21     GT              >
+32:23     INT_LIT         0  = 0
+32:24     RPAREN          )
+32:26     LBRACE          {
+33:13     KW_STEER        steer
+33:19     LPAREN          (
+33:20     IDENT           tank
+33:25     LT              <
+33:27     INT_LIT         5  = 5
+33:28     RPAREN          )
+33:30     LBRACE          {
+34:17     KW_HONK         honk
+34:21     LPAREN          (
+34:22     STRING_LIT      "Started, fuelled, refuel soon"  (length 29)
+34:53     RPAREN          )
+34:54     SEMICOLON       ;
+35:13     RBRACE          }
+35:15     KW_DETOUR       detour
+35:22     LBRACE          {
+36:17     KW_HONK         honk
+36:21     LPAREN          (
+36:22     STRING_LIT      "Started and fuelled"  (length 19)
+36:43     RPAREN          )
+36:44     SEMICOLON       ;
+37:13     RBRACE          }
+38:9      RBRACE          }
+39:5      RBRACE          }
+39:7      KW_DETOUR       detour
+39:14     LBRACE          {
+40:9      KW_HONK         honk
+40:13     LPAREN          (
+40:14     STRING_LIT      "Ignition off"  (length 12)
+40:28     RPAREN          )
+40:29     SEMICOLON       ;
+41:5      RBRACE          }
+42:1      RBRACE          }
+51:1      EOF

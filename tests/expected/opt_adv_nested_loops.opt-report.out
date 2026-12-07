@@ -1,0 +1,86 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 44 -> 35 instructions
+  original TAC                                   | optimized TAC
+     1  total = 0                                |    1  total = 0
+     2  k = 3                                    |    2  i = 0
+     3  i = 0                                    |    3  L1:
+     4  L1:                                      |    4  if i >= 4 goto L3
+     5  if i >= 4 goto L3                        |    5  j = 0
+     6  outer = k * k                            |    6  L4:
+     7  j = 0                                    |    7  if j >= 3 goto L6
+     8  L4:                                      |    8  middle = i * 10
+     9  if j >= 3 goto L6                        |    9  if j == 1 goto L5
+    10  middle = i * 10                          |   10  m = 0
+    11  if j != 1 goto L7                        |   11  t1 = middle + 9
+    12  goto L5                                  |   12  L8:
+    13  L7:                                      |   13  if m >= 2 goto L9
+    14  m = 0                                    |   14  total = total + t1
+    15  L8:                                      |   15  m = m + 1
+    16  if m >= 2 goto L9                        |   16  if i != 3 goto L8
+    17  t1 = middle + outer                      |   17  L9:
+    18  total = total + t1                       |   18  z = 0
+    19  m = m + 1                                |   19  L11:
+    20  if i != 3 goto L10                       |   20  if z >= 0 goto L13
+    21  goto L9                                  |   21  t2 = 100 / z
+    22  L10:                                     |   22  total = total + t2
+    23  goto L8                                  |   23  z = z + 1
+    24  L9:                                      |   24  goto L11
+    25  z = 0                                    |   25  L13:
+    26  L11:                                     |   26  L5:
+    27  if z >= 0 goto L13                       |   27  j = j + 1
+    28  t2 = 100 / z                             |   28  goto L4
+    29  total = total + t2                       |   29  L6:
+    30  L12:                                     |   30  i = i + 1
+    31  z = z + 1                                |   31  goto L1
+    32  goto L11                                 |   32  L3:
+    33  L13:                                     |   33  print total
+    34  L5:                                      |   34  println
+    35  j = j + 1                                |   35  return
+    36  goto L4
+    37  L6:
+    38  L2:
+    39  i = i + 1
+    40  goto L1
+    41  L3:
+    42  print total
+    43  println
+    44  return
+  changes:
+    [constprop] line 8: k is always 3 here  =>  outer = 3 * k
+    [constprop] line 8: k is always 3 here  =>  outer = 3 * 3
+    [dce] line 6: k = 3  =>  removed (k is never used afterwards)
+    [licm] line 16: t1 = middle + outer  =>  moved out of the loop at L8: into preheader L14
+    [jumps] line 11: if j != 1 goto L7; goto L5  =>  if j == 1 goto L5 (condition reversed)
+    [jumps] line 18: if i != 3 goto L10  =>  if i != 3 goto L8 (its target only jumps on)
+    [jumps] line 11: L7:  =>  removed (no jump uses this label)
+    [jumps] line 15: L14:  =>  removed (no jump uses this label)
+    [jumps] line 18: L10:  =>  removed (no jump uses this label)
+    [jumps] line 22: L12:  =>  removed (no jump uses this label)
+    [jumps] line 7: L2:  =>  removed (no jump uses this label)
+    [fold] line 8: outer = 3 * 3  =>  outer = 9
+    [constprop] line 16: outer is always 9 here  =>  t1 = middle + 9
+    [dce] line 15: unreachable block (instructions 19-19) removed: 1 instruction
+    [dce] line 8: outer = 9  =>  removed (outer is never used afterwards)
+    [jumps] line 19: goto L9  =>  removed (jumps to the next instruction)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      1                      0
+  constant propagation                  3                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 3                      3
+  loop-invariant code motion            1                     -1
+  jump optimization                     8                      7
+  total                                16                      9
+instructions: 46 -> 37 (19% fewer)

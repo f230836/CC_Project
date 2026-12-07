@@ -1,0 +1,30 @@
+# Sample 2 (LANGUAGE_SPEC.md §11): loops and arrays
+engine neutral ignite() {
+    rpm tyres[5] = {30, 15, 8, 20, 10};
+    rpm total = 0;
+
+    laps (rpm i = 0; i < 5; i += 1) {
+        steer (tyres[i] == 8) {
+            bypass;
+        }
+        total += tyres[i];
+    }
+    honk("Total pressure: ", total);     # 75
+
+    rpm left = 3;
+    cruise (left > 0) {
+        honk("Laps left: ", left);
+        left -= 1;
+    }
+
+    rev {
+        honk("Revved at least once");
+    } cruise (off);
+}
+
+# Expected output:
+# Total pressure: 75
+# Laps left: 3
+# Laps left: 2
+# Laps left: 1
+# Revved at least once

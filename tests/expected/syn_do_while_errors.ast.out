@@ -1,0 +1,4 @@
+tests/invalid/syn_do_while_errors.trq:6:7: error[SYN]: expected 'cruise', found '('
+tests/invalid/syn_do_while_errors.trq:9:21: error[SYN]: expected ';' after ')'
+tests/invalid/syn_do_while_errors.trq:10:9: error[SYN]: expected '{' after 'rev' (a loop body needs braces)
+trqc: 3 errors; stopped after syntax analysis

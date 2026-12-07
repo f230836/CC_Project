@@ -1,0 +1,4 @@
+tools/grammar_lab/expr.bnf
+--slr
+--clr
+--lalr

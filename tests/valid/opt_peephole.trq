@@ -1,0 +1,12 @@
+# Phase 6/7: machine-dependent optimization (peephole on the VM code, see
+# --asm): x * 2 becomes ADD (strength reduction). With --passes=none,
+# x * 1 becomes a MOV too (otherwise TAC folding already removed it).
+rpm doubled = 0;
+
+engine neutral ignite() {
+    rpm x;
+    refuel(x);
+    doubled = x * 2;
+    rpm same = x * 1;
+    honk(doubled + same);
+}

@@ -1,0 +1,7 @@
+1:1       IDENT           x
+1:3       ASSIGN          =
+tests/invalid/lex_err_char_empty.trq:1:5: error[LEX]: empty character literal
+1:5       CHAR_LIT        ''  = 0
+1:7       SEMICOLON       ;
+2:1       EOF
+trqc: 1 error; stopped after lexical analysis

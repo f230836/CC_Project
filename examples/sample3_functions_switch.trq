@@ -1,0 +1,42 @@
+# Sample 3 (LANGUAGE_SPEC.md §11): functions, recursion, overloading, switch, types
+engine rpm factorial(rpm n) {
+    steer (n <= 1) {
+        exhaust 1;
+    }
+    exhaust n * factorial(n - 1);
+}
+
+engine fuel average(rpm a, rpm b) {
+    exhaust (a + b) / 2.0;              # rpm widened to fuel
+}
+
+engine fuel average(fuel a, fuel b) {    # overload
+    exhaust (a + b) / 2.0;
+}
+
+engine neutral ignite() {
+    bolted rpm SIZE = 3;
+    car grade = 'A';
+    ignition started = on;
+
+    honk(factorial(5));                # 120
+    honk(average(7, 8));               # 7.5
+    honk(average(5.56, 7.62));         # 6.59
+
+    gearbox (grade) {
+        gear 'A': honk("Expert");
+        gear 'B': honk("Racer");
+        idle:     honk("Rookie");
+    }
+
+    steer (started and not (SIZE > 5)) {
+        honk("Ready");
+    }
+}
+
+# Expected output:
+# 120
+# 7.5
+# 6.59
+# Expert
+# Ready

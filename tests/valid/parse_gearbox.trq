@@ -1,0 +1,25 @@
+# SWITCH-CASE: integer, negative and character labels, clauses with
+# several statements, idle (default), a gearbox with only idle, and an
+# empty gearbox.
+engine neutral ignite() {
+    rpm code = -1;
+    car grade = 'B';
+    gearbox (code) {
+        gear 1:  honk("one");
+        gear -1: honk("minus one");
+                 honk("second statement");
+                 code = 0;
+        gear 2147483647: honk("max");
+        idle:    honk("other");
+    }
+    gearbox (grade) {
+        gear 'A': honk("Expert");
+        gear '\n': honk("newline");
+        gear 'B': steer (code == 0) { honk("Racer"); }
+    }
+    gearbox (code) {
+        idle: honk("only default");
+    }
+    gearbox (code) {
+    }
+}

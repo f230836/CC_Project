@@ -1,0 +1,2 @@
+tests/invalid/syn_missing_brace_eof.trq:5:1: error[SYN]: expected '}', found end of file
+trqc: 1 error; stopped after syntax analysis

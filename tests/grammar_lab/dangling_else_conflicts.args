@@ -1,0 +1,7 @@
+tools/grammar_lab/dangling_else.bnf
+--lr0
+--slr
+--clr
+--lalr
+--parse
+steer ( IDENT ) steer ( IDENT ) honk ; detour honk ;

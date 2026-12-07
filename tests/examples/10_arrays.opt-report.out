@@ -1,0 +1,106 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function sum$Rr: 11 -> 10 instructions
+  original TAC                                   | optimized TAC
+     1  total = 0                                |    1  total = 0
+     2  i = 0                                    |    2  i = 0
+     3  L1:                                      |    3  L1:
+     4  if i >= count goto L3                    |    4  if i >= count goto L3
+     5  t1 = values[i]                           |    5  t1 = values[i]
+     6  total = total + t1                       |    6  total = total + t1
+     7  L2:                                      |    7  i = i + 1
+     8  i = i + 1                                |    8  goto L1
+     9  goto L1                                  |    9  L3:
+    10  L3:                                      |   10  return total
+    11  return total
+  changes:
+    [jumps] line 5: L2:  =>  removed (no jump uses this label)
+
+function refill$Rr: 9 -> 8 instructions
+  original TAC                                   | optimized TAC
+     1  i = 0                                    |    1  i = 0
+     2  L4:                                      |    2  L4:
+     3  if i >= count goto L6                    |    3  if i >= count goto L6
+     4  values[i] = 30                           |    4  values[i] = 30
+     5  L5:                                      |    5  i = i + 1
+     6  i = i + 1                                |    6  goto L4
+     7  goto L4                                  |    7  L6:
+     8  L6:                                      |    8  return
+     9  return
+  changes:
+    [jumps] line 12: L5:  =>  removed (no jump uses this label)
+
+function ignite$: 49 -> 48 instructions
+  original TAC                                   | optimized TAC
+     1  array tyres[5]                           |    1  array tyres[5]
+     2  tyres[0] = 30                            |    2  tyres[0] = 30
+     3  tyres[1] = 15                            |    3  tyres[1] = 15
+     4  tyres[2] = 8                             |    4  tyres[2] = 8
+     5  array names[2]                           |    5  array names[2]
+     6  names[0] = "Ace"                         |    6  names[0] = "Ace"
+     7  names[1] = "Viper"                       |    7  names[1] = "Viper"
+     8  t1 = tyres[0]                            |    8  t1 = tyres[0]
+     9  t2 = tyres[2]                            |    9  t2 = tyres[2]
+    10  t3 = t1 - t2                             |   10  t3 = t1 - t2
+    11  tyres[3] = t3                            |   11  tyres[3] = t3
+    12  t4 = tyres[4]                            |   12  t4 = tyres[4]
+    13  t5 = t4 + 5                              |   13  t5 = t4 + 5
+    14  tyres[4] = t5                            |   14  tyres[4] = t5
+    15  i = 0                                    |   15  i = 0
+    16  L7:                                      |   16  L7:
+    17  if i >= 5 goto L9                        |   17  if i >= 5 goto L9
+    18  t6 = tyres[i]                            |   18  t6 = tyres[i]
+    19  print "tyres["                           |   19  print "tyres["
+    20  print i                                  |   20  print i
+    21  print "] = "                             |   21  print "] = "
+    22  print t6                                 |   22  print t6
+    23  println                                  |   23  println
+    24  L8:                                      |   24  i = i + 1
+    25  i = i + 1                                |   25  goto L7
+    26  goto L7                                  |   26  L9:
+    27  L9:                                      |   27  param tyres
+    28  param tyres                              |   28  param 5
+    29  param 5                                  |   29  t7 = call sum$Rr, 2
+    30  t7 = call sum$Rr, 2                      |   30  print "sum = "
+    31  print "sum = "                           |   31  print t7
+    32  print t7                                 |   32  println
+    33  println                                  |   33  param tyres
+    34  param tyres                              |   34  param 5
+    35  param 5                                  |   35  call refill$Rr, 2
+    36  call refill$Rr, 2                        |   36  param tyres
+    37  param tyres                              |   37  param 5
+    38  param 5                                  |   38  t8 = call sum$Rr, 2
+    39  t8 = call sum$Rr, 2                      |   39  print "after refill, sum = "
+    40  print "after refill, sum = "             |   40  print t8
+    41  print t8                                 |   41  println
+    42  println                                  |   42  t9 = names[0]
+    43  t9 = names[0]                            |   43  t10 = names[1]
+    44  t10 = names[1]                           |   44  print t9
+    45  print t9                                 |   45  print " and "
+    46  print " and "                            |   46  print t10
+    47  print t10                                |   47  println
+    48  println                                  |   48  return
+    49  return
+  changes:
+    [jumps] line 25: L8:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 0                      0
+  loop-invariant code motion            0                      0
+  jump optimization                     3                      3
+  total                                 3                      3
+instructions: 71 -> 68 (4% fewer)

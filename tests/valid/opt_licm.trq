@@ -1,0 +1,14 @@
+# Phase 6: loop optimization: loop-invariant code motion. The loop is found
+# from its back edge (dominators); limit * limit and scale + 1 do not change
+# inside the loop, so they are computed once, in a preheader before it.
+engine neutral ignite() {
+    rpm limit;
+    rpm scale;
+    refuel(limit);
+    refuel(scale);
+    rpm total = 0;
+    laps (rpm i = 0; i < limit; i += 1) {
+        total += limit * limit + i * (scale + 1);
+    }
+    honk(total);
+}

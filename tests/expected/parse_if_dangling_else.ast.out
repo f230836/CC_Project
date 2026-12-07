@@ -1,0 +1,58 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @6:16
+    body: Block @6:25
+      VarDecl rpm @7:5
+        Declarator size [local 0] @7:9
+          init: IntLit 7 : rpm = 7 @7:16
+      If @8:5
+        condition: Binary > : ignition @8:17
+          left: VarRef size : rpm [local 0] @8:12
+          right: IntLit 5 : rpm = 5 @8:19
+        then: Block @8:22
+          Honk @9:9
+            arg: StringLit "big" : convoy @9:14
+      If @11:5
+        condition: Binary > : ignition @11:17
+          left: VarRef size : rpm [local 0] @11:12
+          right: IntLit 5 : rpm = 5 @11:19
+        then: Block @11:22
+          If @12:9
+            condition: Binary > : ignition @12:21
+              left: VarRef size : rpm [local 0] @12:16
+              right: IntLit 6 : rpm = 6 @12:23
+            then: Block @12:26
+              Honk @13:13
+                arg: StringLit "very big" : convoy @13:18
+            else: Block @14:18
+              Honk @15:13
+                arg: StringLit "medium" : convoy @15:18
+        else: Block @17:14
+          Honk @18:9
+            arg: StringLit "small" : convoy @18:14
+      If @20:5
+        condition: Binary >= : ignition @20:17
+          left: VarRef size : rpm [local 0] @20:12
+          right: IntLit 9 : rpm = 9 @20:20
+        then: Block @20:23
+          Honk @21:9
+            arg: StringLit "9" : convoy @21:14
+        else: If @22:14
+          condition: Binary >= : ignition @22:26
+            left: VarRef size : rpm [local 0] @22:21
+            right: IntLit 7 : rpm = 7 @22:29
+          then: Block @22:32
+            Honk @23:9
+              arg: StringLit "7" : convoy @23:14
+          else: If @24:14
+            condition: Binary >= : ignition @24:26
+              left: VarRef size : rpm [local 0] @24:21
+              right: IntLit 5 : rpm = 5 @24:29
+            then: Block @24:32
+              Honk @25:9
+                arg: StringLit "5" : convoy @25:14
+            else: Block @26:14
+              Honk @27:9
+                arg: StringLit "other" : convoy @27:14
+      If @29:5
+        condition: BoolLit on : ignition = on @29:12
+        then: Block (empty) @29:16

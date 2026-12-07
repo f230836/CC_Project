@@ -1,0 +1,124 @@
+4:1       KW_BOLTED       bolted
+4:8       KW_RPM          rpm
+4:12      IDENT           TANK_SIZE
+4:22      ASSIGN          =
+4:24      INT_LIT         30  = 30
+4:26      SEMICOLON       ;
+5:1       KW_RPM          rpm
+5:5       IDENT           km_driven
+5:14      SEMICOLON       ;
+7:1       KW_ENGINE       engine
+7:8       KW_NEUTRAL      neutral
+7:16      KW_IGNITE       ignite
+7:22      LPAREN          (
+7:23      RPAREN          )
+7:25      LBRACE          {
+8:5       KW_RPM          rpm
+8:9       IDENT           tank
+8:13      SEMICOLON       ;
+9:5       KW_RPM          rpm
+9:9       IDENT           burned
+9:16      ASSIGN          =
+9:18      INT_LIT         12  = 12
+9:20      SEMICOLON       ;
+10:5      KW_RPM          rpm
+10:9      IDENT           a
+10:11     ASSIGN          =
+10:13     INT_LIT         1  = 1
+10:14     COMMA           ,
+10:16     IDENT           b
+10:18     ASSIGN          =
+10:20     INT_LIT         2  = 2
+10:21     COMMA           ,
+10:23     IDENT           c
+10:24     SEMICOLON       ;
+11:5      KW_FUEL         fuel
+11:10     IDENT           spread
+11:17     ASSIGN          =
+11:19     INT_LIT         2  = 2
+11:20     SEMICOLON       ;
+12:5      KW_CONVOY       convoy
+12:12     IDENT           tag
+12:15     SEMICOLON       ;
+14:5      KW_HONK         honk
+14:9      LPAREN          (
+14:10     STRING_LIT      "defaults: "  (length 10)
+14:22     COMMA           ,
+14:24     IDENT           tank
+14:28     COMMA           ,
+14:30     STRING_LIT      " "  (length 1)
+14:33     COMMA           ,
+14:35     IDENT           c
+14:36     COMMA           ,
+14:38     STRING_LIT      " ["  (length 2)
+14:42     COMMA           ,
+14:44     IDENT           tag
+14:47     COMMA           ,
+14:49     STRING_LIT      "]"  (length 1)
+14:52     RPAREN          )
+14:53     SEMICOLON       ;
+15:5      IDENT           tank
+15:10     ASSIGN          =
+15:12     IDENT           TANK_SIZE
+15:21     SEMICOLON       ;
+16:5      IDENT           tank
+16:10     MINUS_ASSIGN    -=
+16:13     IDENT           burned
+16:19     SEMICOLON       ;
+17:5      IDENT           km_driven
+17:15     PLUS_ASSIGN     +=
+17:18     IDENT           burned
+17:24     SEMICOLON       ;
+18:5      KW_HONK         honk
+18:9      LPAREN          (
+18:10     STRING_LIT      "tank = "  (length 7)
+18:19     COMMA           ,
+18:21     IDENT           tank
+18:25     COMMA           ,
+18:27     STRING_LIT      ", driven = "  (length 11)
+18:40     COMMA           ,
+18:42     IDENT           km_driven
+18:51     RPAREN          )
+18:52     SEMICOLON       ;
+19:5      KW_HONK         honk
+19:9      LPAREN          (
+19:10     STRING_LIT      "a+b+c = "  (length 8)
+19:20     COMMA           ,
+19:22     IDENT           a
+19:24     PLUS            +
+19:26     IDENT           b
+19:28     PLUS            +
+19:30     IDENT           c
+19:31     COMMA           ,
+19:33     STRING_LIT      ", spread = "  (length 11)
+19:46     COMMA           ,
+19:48     IDENT           spread
+19:54     RPAREN          )
+19:55     SEMICOLON       ;
+21:5      KW_STEER        steer
+21:11     LPAREN          (
+21:12     KW_ON           on
+21:14     RPAREN          )
+21:16     LBRACE          {
+22:9      KW_RPM          rpm
+22:13     IDENT           tank
+22:18     ASSIGN          =
+22:20     INT_LIT         5  = 5
+22:21     SEMICOLON       ;
+23:9      KW_HONK         honk
+23:13     LPAREN          (
+23:14     STRING_LIT      "inner tank = "  (length 13)
+23:29     COMMA           ,
+23:31     IDENT           tank
+23:35     RPAREN          )
+23:36     SEMICOLON       ;
+24:5      RBRACE          }
+25:5      KW_HONK         honk
+25:9      LPAREN          (
+25:10     STRING_LIT      "outer tank = "  (length 13)
+25:25     COMMA           ,
+25:27     IDENT           tank
+25:31     RPAREN          )
+25:32     SEMICOLON       ;
+26:1      RBRACE          }
+34:1      EOF

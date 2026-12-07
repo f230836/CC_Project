@@ -1,0 +1,52 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @4:16
+    body: Block @4:25
+      VarDecl rpm @5:5
+        Declarator code [local 0] @5:9
+          init: Unary - : rpm = -1 @5:16
+            IntLit 1 : rpm = 1 @5:17
+      VarDecl car @6:5
+        Declarator grade [local 1] @6:9
+          init: CharLit 'B' (66) : car = 'B' @6:17
+      Gearbox @7:5
+        subject: VarRef code : rpm [local 0] @7:14
+        Gear 1 @8:9
+          Honk @8:18
+            arg: StringLit "one" : convoy @8:23
+        Gear -1 @9:9
+          Honk @9:18
+            arg: StringLit "minus one" : convoy @9:23
+          Honk @10:18
+            arg: StringLit "second statement" : convoy @10:23
+          Assign = @11:23
+            target: VarRef code : rpm [local 0] @11:18
+            value: IntLit 0 : rpm = 0 @11:25
+        Gear 2147483647 @12:9
+          Honk @12:26
+            arg: StringLit "max" : convoy @12:31
+        Idle @13:9
+          Honk @13:18
+            arg: StringLit "other" : convoy @13:23
+      Gearbox @15:5
+        subject: VarRef grade : car [local 1] @15:14
+        Gear 'A' (65) @16:9
+          Honk @16:19
+            arg: StringLit "Expert" : convoy @16:24
+        Gear '\n' (10) @17:9
+          Honk @17:20
+            arg: StringLit "newline" : convoy @17:25
+        Gear 'B' (66) @18:9
+          If @18:19
+            condition: Binary == : ignition @18:31
+              left: VarRef code : rpm [local 0] @18:26
+              right: IntLit 0 : rpm = 0 @18:34
+            then: Block @18:37
+              Honk @18:39
+                arg: StringLit "Racer" : convoy @18:44
+      Gearbox @20:5
+        subject: VarRef code : rpm [local 0] @20:14
+        Idle @21:9
+          Honk @21:15
+            arg: StringLit "only default" : convoy @21:20
+      Gearbox @23:5
+        subject: VarRef code : rpm [local 0] @23:14

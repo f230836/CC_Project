@@ -1,0 +1,90 @@
+Program @1:1
+  FuncDef greet -> neutral [greet$v] @4:16
+    param: Param convoy name [param 0] @4:29
+    body: Block @4:35
+      Honk @5:5
+        arg: StringLit "Hi " : convoy @5:10
+        arg: VarRef name : convoy [param 0] @5:17
+      Return @6:5
+  FuncDef twice -> rpm [twice$r] @9:12
+    param: Param rpm n [param 0] @9:22
+    body: Block @9:25
+      Return @10:5
+        value: Binary * : rpm @10:15
+          left: VarRef n : rpm [param 0] @10:13
+          right: IntLit 2 : rpm = 2 @10:17
+  FuncDef ignite -> neutral [ignite$] @13:16
+    body: Block @13:25
+      VarDecl rpm @14:5
+        Declarator a [local 0] @14:9
+          init: IntLit 1 : rpm = 1 @14:13
+        Declarator b [local 1] @14:16
+        Declarator c [local 2] @14:19
+          init: Binary + : rpm @14:25
+            left: VarRef a : rpm [local 0] @14:23
+            right: IntLit 2 : rpm = 2 @14:27
+      VarDecl rpm @15:5
+        Declarator tyres[4] [local 3] @15:9
+      VarDecl convoy @16:5
+        Declarator who [local 4] @16:12
+          init: StringLit "Viper" : convoy @16:18
+      Assign = @17:7
+        target: VarRef a : rpm [local 0] @17:5
+        value: IntLit 5 : rpm = 5 @17:9
+      Assign += @18:7
+        target: VarRef a : rpm [local 0] @18:5
+        value: IntLit 1 : rpm = 1 @18:10
+      Assign -= @19:7
+        target: VarRef a : rpm [local 0] @19:5
+        value: IntLit 2 : rpm = 2 @19:10
+      Assign *= @20:7
+        target: VarRef a : rpm [local 0] @20:5
+        value: IntLit 3 : rpm = 3 @20:10
+      Assign /= @21:7
+        target: VarRef a : rpm [local 0] @21:5
+        value: IntLit 4 : rpm = 4 @21:10
+      Assign %= @22:7
+        target: VarRef a : rpm [local 0] @22:5
+        value: IntLit 5 : rpm = 5 @22:10
+      Assign = @23:14
+        target: Index tyres : rpm [local 3] @23:5
+          index: IntLit 0 : rpm = 0 @23:11
+        value: IntLit 7 : rpm = 7 @23:16
+      Assign += @24:18
+        target: Index tyres : rpm [local 3] @24:5
+          index: Binary - : rpm @24:13
+            left: VarRef a : rpm [local 0] @24:11
+            right: IntLit 1 : rpm = 1 @24:15
+        value: Call twice : rpm [twice$r] @24:21
+          arg: VarRef a : rpm [local 0] @24:27
+      CallStmt @25:5
+        Call greet : neutral [greet$v] @25:5
+          arg: VarRef who : convoy [local 4] @25:11
+      CallStmt @26:5
+        Call twice : rpm [twice$r] @26:5
+          arg: IntLit 3 : rpm = 3 @26:11
+      Refuel @27:5
+        target: VarRef b : rpm [local 1] @27:12
+      Refuel @28:5
+        target: Index tyres : rpm [local 3] @28:12
+          index: IntLit 2 : rpm = 2 @28:18
+      Honk @29:5
+        arg: VarRef a : rpm [local 0] @29:10
+        arg: StringLit " " : convoy @29:13
+        arg: VarRef b : rpm [local 1] @29:18
+        arg: StringLit " " : convoy @29:21
+        arg: Index tyres : rpm [local 3] @29:26
+          index: IntLit 2 : rpm = 2 @29:32
+      While @30:5
+        condition: BoolLit on : ignition = on @30:13
+        body: Block @30:17
+          If @31:9
+            condition: Binary > : ignition @31:18
+              left: VarRef a : rpm [local 0] @31:16
+              right: IntLit 100 : rpm = 100 @31:20
+            then: Block @31:25
+              Break @31:27
+          Assign += @32:11
+            target: VarRef a : rpm [local 0] @32:9
+            value: IntLit 1 : rpm = 1 @32:14
+          Continue @33:9

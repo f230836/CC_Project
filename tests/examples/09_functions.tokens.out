@@ -1,0 +1,190 @@
+3:1       KW_ENGINE       engine
+3:8       KW_NEUTRAL      neutral
+3:16      KW_IGNITE       ignite
+3:22      LPAREN          (
+3:23      RPAREN          )
+3:25      LBRACE          {
+4:5       KW_HONK         honk
+4:9       LPAREN          (
+4:10      STRING_LIT      "5! = "  (length 5)
+4:17      COMMA           ,
+4:19      IDENT           factorial
+4:28      LPAREN          (
+4:29      INT_LIT         5  = 5
+4:30      RPAREN          )
+4:31      RPAREN          )
+4:32      SEMICOLON       ;
+5:5       KW_HONK         honk
+5:9       LPAREN          (
+5:10      STRING_LIT      "power(2, 10) = "  (length 15)
+5:27      COMMA           ,
+5:29      IDENT           power
+5:34      LPAREN          (
+5:35      INT_LIT         2  = 2
+5:36      COMMA           ,
+5:38      INT_LIT         10  = 10
+5:40      RPAREN          )
+5:41      RPAREN          )
+5:42      SEMICOLON       ;
+6:5       KW_HONK         honk
+6:9       LPAREN          (
+6:10      STRING_LIT      "average(7, 8) = "  (length 16)
+6:28      COMMA           ,
+6:30      IDENT           average
+6:37      LPAREN          (
+6:38      INT_LIT         7  = 7
+6:39      COMMA           ,
+6:41      INT_LIT         8  = 8
+6:42      RPAREN          )
+6:43      RPAREN          )
+6:44      SEMICOLON       ;
+7:5       KW_HONK         honk
+7:9       LPAREN          (
+7:10      STRING_LIT      "average(5.56, 7.62) = "  (length 22)
+7:34      COMMA           ,
+7:36      IDENT           average
+7:43      LPAREN          (
+7:44      FLOAT_LIT       5.56  = 5.56
+7:48      COMMA           ,
+7:50      FLOAT_LIT       7.62  = 7.62
+7:54      RPAREN          )
+7:55      RPAREN          )
+7:56      SEMICOLON       ;
+8:5       IDENT           greet
+8:10      LPAREN          (
+8:11      STRING_LIT      "Viper"  (length 5)
+8:18      RPAREN          )
+8:19      SEMICOLON       ;
+9:1       RBRACE          }
+11:1      KW_ENGINE       engine
+11:8      KW_RPM          rpm
+11:12     IDENT           factorial
+11:21     LPAREN          (
+11:22     KW_RPM          rpm
+11:26     IDENT           n
+11:27     RPAREN          )
+11:29     LBRACE          {
+12:5      KW_STEER        steer
+12:11     LPAREN          (
+12:12     IDENT           n
+12:14     LE              <=
+12:17     INT_LIT         1  = 1
+12:18     RPAREN          )
+12:20     LBRACE          {
+13:9      KW_EXHAUST      exhaust
+13:17     INT_LIT         1  = 1
+13:18     SEMICOLON       ;
+14:5      RBRACE          }
+15:5      KW_EXHAUST      exhaust
+15:13     IDENT           n
+15:15     STAR            *
+15:17     IDENT           factorial
+15:26     LPAREN          (
+15:27     IDENT           n
+15:29     MINUS           -
+15:31     INT_LIT         1  = 1
+15:32     RPAREN          )
+15:33     SEMICOLON       ;
+16:1      RBRACE          }
+18:1      KW_ENGINE       engine
+18:8      KW_RPM          rpm
+18:12     IDENT           power
+18:17     LPAREN          (
+18:18     KW_RPM          rpm
+18:22     IDENT           base
+18:26     COMMA           ,
+18:28     KW_RPM          rpm
+18:32     IDENT           times
+18:37     RPAREN          )
+18:39     LBRACE          {
+19:5      KW_RPM          rpm
+19:9      IDENT           result
+19:16     ASSIGN          =
+19:18     INT_LIT         1  = 1
+19:19     SEMICOLON       ;
+20:5      KW_LAPS         laps
+20:10     LPAREN          (
+20:11     KW_RPM          rpm
+20:15     IDENT           i
+20:17     ASSIGN          =
+20:19     INT_LIT         0  = 0
+20:20     SEMICOLON       ;
+20:22     IDENT           i
+20:24     LT              <
+20:26     IDENT           times
+20:31     SEMICOLON       ;
+20:33     IDENT           i
+20:35     PLUS_ASSIGN     +=
+20:38     INT_LIT         1  = 1
+20:39     RPAREN          )
+20:41     LBRACE          {
+21:9      IDENT           result
+21:16     STAR_ASSIGN     *=
+21:19     IDENT           base
+21:23     SEMICOLON       ;
+22:5      RBRACE          }
+23:5      KW_EXHAUST      exhaust
+23:13     IDENT           result
+23:19     SEMICOLON       ;
+24:1      RBRACE          }
+26:1      KW_ENGINE       engine
+26:8      KW_FUEL         fuel
+26:13     IDENT           average
+26:20     LPAREN          (
+26:21     KW_RPM          rpm
+26:25     IDENT           a
+26:26     COMMA           ,
+26:28     KW_RPM          rpm
+26:32     IDENT           b
+26:33     RPAREN          )
+26:35     LBRACE          {
+27:5      KW_EXHAUST      exhaust
+27:13     LPAREN          (
+27:14     IDENT           a
+27:16     PLUS            +
+27:18     IDENT           b
+27:19     RPAREN          )
+27:21     SLASH           /
+27:23     FLOAT_LIT       2.0  = 2
+27:26     SEMICOLON       ;
+28:1      RBRACE          }
+30:1      KW_ENGINE       engine
+30:8      KW_FUEL         fuel
+30:13     IDENT           average
+30:20     LPAREN          (
+30:21     KW_FUEL         fuel
+30:26     IDENT           a
+30:27     COMMA           ,
+30:29     KW_FUEL         fuel
+30:34     IDENT           b
+30:35     RPAREN          )
+30:37     LBRACE          {
+31:5      KW_EXHAUST      exhaust
+31:13     LPAREN          (
+31:14     IDENT           a
+31:16     PLUS            +
+31:18     IDENT           b
+31:19     RPAREN          )
+31:21     SLASH           /
+31:23     FLOAT_LIT       2.0  = 2
+31:26     SEMICOLON       ;
+32:1      RBRACE          }
+34:1      KW_ENGINE       engine
+34:8      KW_NEUTRAL      neutral
+34:16     IDENT           greet
+34:21     LPAREN          (
+34:22     KW_CONVOY       convoy
+34:29     IDENT           name
+34:33     RPAREN          )
+34:35     LBRACE          {
+35:5      KW_HONK         honk
+35:9      LPAREN          (
+35:10     STRING_LIT      "Welcome, "  (length 9)
+35:21     COMMA           ,
+35:23     IDENT           name
+35:27     RPAREN          )
+35:28     SEMICOLON       ;
+36:5      KW_EXHAUST      exhaust
+36:12     SEMICOLON       ;
+37:1      RBRACE          }
+45:1      EOF

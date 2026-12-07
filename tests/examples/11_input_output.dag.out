@@ -1,0 +1,118 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function ignite @3:16
+  honk @11:5
+    n1   "Name?"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @13:5
+    n1   "Tank?"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @15:5
+    n1   "Engine size?"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @17:5
+    n1   "Grade?"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  honk @19:5
+    n1   "Started (on/off)?"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  refuel @21:5
+    n1   1
+    root: refuel tanks[n1]
+    1 tree node -> 1 DAG node
+  honk @23:5
+    n1   name
+    n2   " has "
+    n3   tank
+    n4   " litres, engine "
+    n5   size
+    n6   ", grade "
+    n7   grade
+    n8   ", started: "
+    n9   started
+    root: honk n1, n2, n3, n4, n5, n6, n7, n8, n9
+    9 tree nodes -> 9 DAG nodes
+  honk @24:5
+    n1   "tanks[1] = "
+    n2   tanks
+    n3   1
+    n4   []           n2, n3
+    root: honk n1, n4
+    3 tree nodes -> 4 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-38)
+    n1   ""
+    n2   0
+    n3   0.0
+    n4   '\0'
+    n5   off
+    n6   "Name?"
+    n7   read convoy              <- name
+    n8   "Tank?"
+    n9   read rpm                 <- tank
+    n10  "Engine size?"
+    n11  read fuel                <- size
+    n12  "Grade?"
+    n13  read car                 <- grade
+    n14  "Started (on/off)?"
+    n15  read ignition            <- started
+    n16  read rpm                 <- t1
+    n17  1
+    n18  tanks0
+    n19  " has "
+    n20  " litres, engine "
+    n21  ", grade "
+    n22  ", started: "
+    n23  =[] n18 n17              <- t2
+    n24  "tanks[1] = "
+    effects, in order:
+      array tanks[2]
+      print n6
+      println
+      n7 = read
+      print n8
+      println
+      n9 = read
+      print n10
+      println
+      n11 = read
+      print n12
+      println
+      n13 = read
+      print n14
+      println
+      n15 = read
+      n16 = read
+      n18[n17] = n16
+      print n7
+      print n19
+      print n9
+      print n20
+      print n11
+      print n21
+      print n13
+      print n22
+      print n15
+      println
+      print n24
+      print n23
+      println
+      return
+    38 instructions -> 1 operator node (0 common subexpressions reused)

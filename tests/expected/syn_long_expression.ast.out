@@ -1,0 +1,2 @@
+tests/invalid/syn_long_expression.trq:6:2004: error[SYN]: nesting too deep (more than 500 levels of blocks, gearboxes, parentheses or operators)
+trqc: 1 error; stopped after syntax analysis

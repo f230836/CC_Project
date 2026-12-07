@@ -1,0 +1,73 @@
+TORQUE compiler: all 7 phases of tests/invalid/syn_missing_semicolon.trq
+
+========================================================================
+PHASE 1: language and grammar: the TORQUE source program
+========================================================================
+(language: docs/LANGUAGE_SPEC.md, grammar: docs/grammar.bnf)
+
+   1 | # A missing ';' at the end of a line (or before '}') is reported after the
+   2 | # previous token and then treated as present (phrase-level recovery), so
+   3 | # the following statements are still parsed and checked.
+   4 | engine neutral ignite() {
+   5 |     rpm x = 5
+   6 |     rpm y = 3;
+   7 |     x += y
+   8 |     honk(x) }
+   9 | engine neutral other() {
+  10 |     honk("a") honk("b");
+  11 | }
+
+========================================================================
+PHASE 2: lexical analysis: the token stream
+(on its own: trqc <file> --tokens)
+========================================================================
+4:1       KW_ENGINE       engine
+4:8       KW_NEUTRAL      neutral
+4:16      KW_IGNITE       ignite
+4:22      LPAREN          (
+4:23      RPAREN          )
+4:25      LBRACE          {
+5:5       KW_RPM          rpm
+5:9       IDENT           x
+5:11      ASSIGN          =
+5:13      INT_LIT         5  = 5
+6:5       KW_RPM          rpm
+6:9       IDENT           y
+6:11      ASSIGN          =
+6:13      INT_LIT         3  = 3
+6:14      SEMICOLON       ;
+7:5       IDENT           x
+7:7       PLUS_ASSIGN     +=
+7:10      IDENT           y
+8:5       KW_HONK         honk
+8:9       LPAREN          (
+8:10      IDENT           x
+8:11      RPAREN          )
+8:13      RBRACE          }
+9:1       KW_ENGINE       engine
+9:8       KW_NEUTRAL      neutral
+9:16      IDENT           other
+9:21      LPAREN          (
+9:22      RPAREN          )
+9:24      LBRACE          {
+10:5      KW_HONK         honk
+10:9      LPAREN          (
+10:10     STRING_LIT      "a"  (length 1)
+10:13     RPAREN          )
+10:15     KW_HONK         honk
+10:19     LPAREN          (
+10:20     STRING_LIT      "b"  (length 1)
+10:23     RPAREN          )
+10:24     SEMICOLON       ;
+11:1      RBRACE          }
+12:1      EOF
+
+========================================================================
+PHASE 3: syntax analysis: the syntax tree built by the parser
+(on its own: trqc <file> --parse-trace, --ast)
+========================================================================
+tests/invalid/syn_missing_semicolon.trq:5:14: error[SYN]: expected ';' after '5'
+tests/invalid/syn_missing_semicolon.trq:7:11: error[SYN]: expected ';' after 'y'
+tests/invalid/syn_missing_semicolon.trq:8:12: error[SYN]: expected ';' after ')'
+tests/invalid/syn_missing_semicolon.trq:10:15: error[SYN]: expected ';', found 'honk'
+trqc: 4 errors; stopped after syntax analysis

@@ -1,0 +1,57 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @2:16
+    body: Block @2:25
+      VarDecl rpm @3:5
+        Declarator tyres[5] [local 0] @3:9
+          element: IntLit 30 : rpm = 30 @3:21
+          element: IntLit 15 : rpm = 15 @3:25
+          element: IntLit 8 : rpm = 8 @3:29
+          element: IntLit 20 : rpm = 20 @3:32
+          element: IntLit 10 : rpm = 10 @3:36
+      VarDecl rpm @4:5
+        Declarator total [local 1] @4:9
+          init: IntLit 0 : rpm = 0 @4:17
+      For @6:5
+        init: VarDecl rpm @6:11
+          Declarator i [local 2] @6:15
+            init: IntLit 0 : rpm = 0 @6:19
+        condition: Binary < : ignition @6:24
+          left: VarRef i : rpm [local 2] @6:22
+          right: IntLit 5 : rpm = 5 @6:26
+        step: Assign += @6:31
+          target: VarRef i : rpm [local 2] @6:29
+          value: IntLit 1 : rpm = 1 @6:34
+        body: Block @6:37
+          If @7:9
+            condition: Binary == : ignition @7:25
+              left: Index tyres : rpm [local 0] @7:16
+                index: VarRef i : rpm [local 2] @7:22
+              right: IntLit 8 : rpm = 8 @7:28
+            then: Block @7:31
+              Continue @8:13
+          Assign += @10:15
+            target: VarRef total : rpm [local 1] @10:9
+            value: Index tyres : rpm [local 0] @10:18
+              index: VarRef i : rpm [local 2] @10:24
+      Honk @12:5
+        arg: StringLit "Total pressure: " : convoy @12:10
+        arg: VarRef total : rpm [local 1] @12:30
+      VarDecl rpm @14:5
+        Declarator left [local 3] @14:9
+          init: IntLit 3 : rpm = 3 @14:16
+      While @15:5
+        condition: Binary > : ignition @15:18
+          left: VarRef left : rpm [local 3] @15:13
+          right: IntLit 0 : rpm = 0 @15:20
+        body: Block @15:23
+          Honk @16:9
+            arg: StringLit "Laps left: " : convoy @16:14
+            arg: VarRef left : rpm [local 3] @16:29
+          Assign -= @17:14
+            target: VarRef left : rpm [local 3] @17:9
+            value: IntLit 1 : rpm = 1 @17:17
+      DoWhile @20:5
+        body: Block @20:9
+          Honk @21:9
+            arg: StringLit "Revved at least once" : convoy @21:14
+        condition: BoolLit off : ignition = off @22:15

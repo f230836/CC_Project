@@ -1,0 +1,42 @@
+Symbol table (12 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  rank             function      (car) -> convoy                  rank$c         4:15  (frame size 1)
+  ignite           function      () -> neutral                    ignite$        12:16  (frame size 2)
+
+scope 1: function rank(car)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  grade            param         car                              frame 0        4:24
+
+scope 2: gear clause @6:9  (level 2, inside scope 1)
+  (no symbols)
+
+scope 3: gear clause @7:9  (level 2, inside scope 1)
+  (no symbols)
+
+scope 4: idle clause @8:9  (level 2, inside scope 1)
+  (no symbols)
+
+scope 5: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  tanks            local var     rpm[4]                           frame 0        17:9
+
+scope 6: laps header @18:5  (level 2, inside scope 5)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 1        18:15
+
+scope 7: laps body @18:37  (level 3, inside scope 6)
+  (no symbols)
+
+scope 8: gear clause @20:13  (level 4, inside scope 7)
+  (no symbols)
+
+scope 9: gear clause @21:13  (level 4, inside scope 7)
+  (no symbols)
+
+scope 10: gear clause @22:13  (level 4, inside scope 7)
+  (no symbols)
+
+scope 11: idle clause @24:13  (level 4, inside scope 7)
+  (no symbols)

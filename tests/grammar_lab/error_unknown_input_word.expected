@@ -1,0 +1,14 @@
+Grammar: tools/grammar_lab/expr.bnf — 3 non-terminals, 7 terminals (+ $), start symbol <expr>
+
+Productions (8, plus the augmented production 0):
+    0  <S'> ::= <expr>
+    1  <expr> ::= <expr> "+" <term>
+    2  <expr> ::= <expr> "-" <term>
+    3  <expr> ::= <term>
+    4  <term> ::= <term> "*" <factor>
+    5  <term> ::= <term> "/" <factor>
+    6  <term> ::= <factor>
+    7  <factor> ::= "(" <expr> ")"
+    8  <factor> ::= IDENT
+
+grammar_lab: error: input word is not a terminal of the grammar: ^

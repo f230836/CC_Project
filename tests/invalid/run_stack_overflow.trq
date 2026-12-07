@@ -1,0 +1,17 @@
+# Phase 7 run-time error: more than 1000 active calls (§10). depth(1000)
+# still works; unbounded recursion is stopped.
+engine rpm depth(rpm n) {
+    steer (n == 1) {
+        exhaust 1;
+    }
+    exhaust 1 + depth(n - 1);
+}
+
+engine rpm forever(rpm n) {
+    exhaust forever(n + 1);
+}
+
+engine neutral ignite() {
+    honk(depth(999));
+    honk(forever(0));
+}

@@ -1,0 +1,30 @@
+# Phase 5: TAC for function definitions and calls. Arguments are evaluated
+# left to right, then passed with one "param" each, then "call f, n". The
+# call names the chosen overload (mangled name). A neutral function returns at
+# its closing brace; an array argument is passed by reference.
+engine rpm power(rpm base, rpm times) {
+    steer (times == 0) {
+        exhaust 1;
+    }
+    exhaust base * power(base, times - 1);
+}
+
+engine fuel half(fuel value) {
+    exhaust value / 2;
+}
+
+engine fuel half(rpm value) {
+    exhaust value / 2.0;
+}
+
+engine neutral fill(rpm values[], rpm with) {
+    values[0] = with;
+}
+
+engine neutral ignite() {
+    rpm data[2];
+    honk(power(2, power(2, 2)));
+    honk(half(3), " ", half(3.0));
+    fill(data, 9);
+    honk(data[0]);
+}

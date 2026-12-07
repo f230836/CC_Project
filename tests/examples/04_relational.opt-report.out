@@ -1,0 +1,110 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 41 -> 28 instructions
+  original TAC                                   | optimized TAC
+     1  a = 7                                    |    1  print "a > b:  "
+     2  b = 9                                    |    2  print off
+     3  c = 7.0                                  |    3  println
+     4  t1 = a > b                               |    4  print "a < b:  "
+     5  print "a > b:  "                         |    5  print on
+     6  print t1                                 |    6  println
+     7  println                                  |    7  print "a >= 7: "
+     8  t2 = a < b                               |    8  print on
+     9  print "a < b:  "                         |    9  println
+    10  print t2                                 |   10  print "a <= 6: "
+    11  println                                  |   11  print off
+    12  t3 = a >= 7                              |   12  println
+    13  print "a >= 7: "                         |   13  print "a == c: "
+    14  print t3                                 |   14  print on
+    15  println                                  |   15  println
+    16  t4 = a <= 6                              |   16  print "a != b: "
+    17  print "a <= 6: "                         |   17  print on
+    18  print t4                                 |   18  println
+    19  println                                  |   19  print "'A' < 'B': "
+    20  t5 = i2f a                               |   20  print on
+    21  t6 = t5 == c                             |   21  println
+    22  print "a == c: "                         |   22  print "convoys equal: "
+    23  print t6                                 |   23  print on
+    24  println                                  |   24  println
+    25  t7 = a != b                              |   25  print "on != off: "
+    26  print "a != b: "                         |   26  print on
+    27  print t7                                 |   27  println
+    28  println                                  |   28  return
+    29  t8 = 'A' < 'B'
+    30  print "'A' < 'B': "
+    31  print t8
+    32  println
+    33  t9 = "gt" == "gt"
+    34  print "convoys equal: "
+    35  print t9
+    36  println
+    37  t10 = on != off
+    38  print "on != off: "
+    39  print t10
+    40  println
+    41  return
+  changes:
+    [fold] line 14: t8 = 'A' < 'B'  =>  t8 = on
+    [fold] line 15: t9 = "gt" == "gt"  =>  t9 = on
+    [fold] line 16: t10 = on != off  =>  t10 = on
+    [constprop] line 8: a is always 7 here  =>  t1 = 7 > b
+    [constprop] line 8: b is always 9 here  =>  t1 = 7 > 9
+    [constprop] line 9: a is always 7 here  =>  t2 = 7 < b
+    [constprop] line 9: b is always 9 here  =>  t2 = 7 < 9
+    [constprop] line 10: a is always 7 here  =>  t3 = 7 >= 7
+    [constprop] line 11: a is always 7 here  =>  t4 = 7 <= 6
+    [constprop] line 12: a is always 7 here  =>  t5 = i2f 7
+    [constprop] line 12: c is always 7.0 here  =>  t6 = t5 == 7.0
+    [constprop] line 13: a is always 7 here  =>  t7 = 7 != b
+    [constprop] line 13: b is always 9 here  =>  t7 = 7 != 9
+    [constprop] line 14: t8 is always on here  =>  print on
+    [constprop] line 15: t9 is always on here  =>  print on
+    [constprop] line 16: t10 is always on here  =>  print on
+    [dce] line 16: t10 = on  =>  removed (t10 is never used afterwards)
+    [dce] line 15: t9 = on  =>  removed (t9 is never used afterwards)
+    [dce] line 14: t8 = on  =>  removed (t8 is never used afterwards)
+    [dce] line 6: c = 7.0  =>  removed (c is never used afterwards)
+    [dce] line 5: b = 9  =>  removed (b is never used afterwards)
+    [dce] line 4: a = 7  =>  removed (a is never used afterwards)
+    [fold] line 8: t1 = 7 > 9  =>  t1 = off
+    [fold] line 9: t2 = 7 < 9  =>  t2 = on
+    [fold] line 10: t3 = 7 >= 7  =>  t3 = on
+    [fold] line 11: t4 = 7 <= 6  =>  t4 = off
+    [fold] line 12: t5 = i2f 7  =>  t5 = 7.0
+    [fold] line 13: t7 = 7 != 9  =>  t7 = on
+    [constprop] line 8: t1 is always off here  =>  print off
+    [constprop] line 9: t2 is always on here  =>  print on
+    [constprop] line 10: t3 is always on here  =>  print on
+    [constprop] line 11: t4 is always off here  =>  print off
+    [constprop] line 12: t5 is always 7.0 here  =>  t6 = 7.0 == 7.0
+    [constprop] line 13: t7 is always on here  =>  print on
+    [dce] line 13: t7 = on  =>  removed (t7 is never used afterwards)
+    [dce] line 12: t5 = 7.0  =>  removed (t5 is never used afterwards)
+    [dce] line 11: t4 = off  =>  removed (t4 is never used afterwards)
+    [dce] line 10: t3 = on  =>  removed (t3 is never used afterwards)
+    [dce] line 9: t2 = on  =>  removed (t2 is never used afterwards)
+    [dce] line 8: t1 = off  =>  removed (t1 is never used afterwards)
+    [fold] line 12: t6 = 7.0 == 7.0  =>  t6 = on
+    [constprop] line 12: t6 is always on here  =>  print on
+    [dce] line 12: t6 = on  =>  removed (t6 is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                     10                      0
+  constant propagation                 20                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                13                     13
+  loop-invariant code motion            0                      0
+  jump optimization                     0                      0
+  total                                43                     13
+instructions: 43 -> 30 (30% fewer)

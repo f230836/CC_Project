@@ -1,0 +1,29 @@
+# Phase 4: implicit widening rpm -> fuel (every place of LANGUAGE_SPEC
+# §5.1 gets an explicit Widen node), explicit casts (§5.3), and the
+# synthesized attribute val of constant expressions (shown as "= value").
+fuel global_rate = 2;               # global initializer: widened
+
+engine fuel half(fuel v) {
+    exhaust v / 2;                      # mixed arithmetic: 2 is widened
+}
+
+engine fuel as_fuel(rpm v) {
+    exhaust v;                          # exhaust: v is widened to the return type
+}
+
+engine neutral ignite() {
+    rpm r = 7;
+    fuel c = 5;                     # initialization: widened
+    fuel list[3] = {1, 2.5, 3};     # array initializer elements: 1 and 3 widened
+    c = r;                             # assignment: widened
+    c += r;                            # compound assignment: r widened
+    honk(half(r));                     # argument passing: widened
+    honk(c > r, r == c);               # mixed comparison: widened
+    honk(rpm(7.9), rpm(-7.9), rpm('A'));   # casts, folded: 7, -7, 65
+    honk(fuel(r), car(66), car('x'));
+    honk((2 + 3) * 4, 7 / 2, -7 / 2, -7 % 2);    # folded: 20, 3, -3, -1
+    honk(1.5 * 2, 10 / 4.0, 1 < 2 and not off); # folded: 3.0, 2.5, on
+    honk(2147483647 + 1);              # folded with wrap-around: -2147483648
+    honk(r / 0 == 1);                  # not folded: division by zero is a runtime error
+    honk(global_rate, as_fuel(r), list[0]);
+}

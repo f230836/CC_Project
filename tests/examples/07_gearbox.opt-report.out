@@ -1,0 +1,106 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function rank$c: 12 -> 9 instructions
+  original TAC                                   | optimized TAC
+     1  if grade == 'A' goto L3                  |    1  if grade == 'A' goto L3
+     2  if grade == 'B' goto L4                  |    2  if grade == 'B' goto L4
+     3  goto L2                                  |    3  goto L2
+     4  L3:                                      |    4  L3:
+     5  return "Expert"                          |    5  return "Expert"
+     6  goto L1                                  |    6  L4:
+     7  L4:                                      |    7  return "Racer"
+     8  return "Racer"                           |    8  L2:
+     9  goto L1                                  |    9  return "Rookie"
+    10  L2:
+    11  return "Rookie"
+    12  L1:
+  changes:
+    [dce] line 6: unreachable block (instructions 6-6) removed: 1 instruction
+    [dce] line 7: unreachable block (instructions 9-9) removed: 1 instruction
+    [dce] line 5: unreachable block (instructions 12-12) removed: 1 instruction
+
+function ignite$: 57 -> 55 instructions
+  original TAC                                   | optimized TAC
+     1  param 'A'                                |    1  param 'A'
+     2  t1 = call rank$c, 1                      |    2  t1 = call rank$c, 1
+     3  print t1                                 |    3  print t1
+     4  println                                  |    4  println
+     5  param 'B'                                |    5  param 'B'
+     6  t2 = call rank$c, 1                      |    6  t2 = call rank$c, 1
+     7  print t2                                 |    7  print t2
+     8  println                                  |    8  println
+     9  param 'Z'                                |    9  param 'Z'
+    10  t3 = call rank$c, 1                      |   10  t3 = call rank$c, 1
+    11  print t3                                 |   11  print t3
+    12  println                                  |   12  println
+    13  array tanks[4]                           |   13  array tanks[4]
+    14  t4 = - 1                                 |   14  tanks[0] = -1
+    15  tanks[0] = t4                            |   15  tanks[1] = 0
+    16  tanks[1] = 0                             |   16  tanks[2] = 15
+    17  tanks[2] = 15                            |   17  tanks[3] = 30
+    18  tanks[3] = 30                            |   18  i = 0
+    19  i = 0                                    |   19  L5:
+    20  L5:                                      |   20  if i >= 4 goto L7
+    21  if i >= 4 goto L7                        |   21  t5 = tanks[i]
+    22  t5 = tanks[i]                            |   22  if t5 == -1 goto L10
+    23  if t5 == -1 goto L10                     |   23  if t5 == 0 goto L11
+    24  if t5 == 0 goto L11                      |   24  if t5 == 30 goto L12
+    25  if t5 == 30 goto L12                     |   25  goto L9
+    26  goto L9                                  |   26  L10:
+    27  L10:                                     |   27  t6 = tanks[i]
+    28  t6 = tanks[i]                            |   28  print t6
+    29  print t6                                 |   29  print ": stalled"
+    30  print ": stalled"                        |   30  println
+    31  println                                  |   31  goto L8
+    32  goto L8                                  |   32  L11:
+    33  L11:                                     |   33  t7 = tanks[i]
+    34  t7 = tanks[i]                            |   34  print t7
+    35  print t7                                 |   35  print ": empty"
+    36  print ": empty"                          |   36  println
+    37  println                                  |   37  goto L8
+    38  goto L8                                  |   38  L12:
+    39  L12:                                     |   39  t8 = tanks[i]
+    40  t8 = tanks[i]                            |   40  print t8
+    41  print t8                                 |   41  print ": full"
+    42  print ": full"                           |   42  println
+    43  println                                  |   43  print "   (no fall-through afte..."
+    44  print "   (no fall-through afte..."      |   44  println
+    45  println                                  |   45  goto L8
+    46  goto L8                                  |   46  L9:
+    47  L9:                                      |   47  t9 = tanks[i]
+    48  t9 = tanks[i]                            |   48  print t9
+    49  print t9                                 |   49  print ": partial"
+    50  print ": partial"                        |   50  println
+    51  println                                  |   51  L8:
+    52  L8:                                      |   52  i = i + 1
+    53  L6:                                      |   53  goto L5
+    54  i = i + 1                                |   54  L7:
+    55  goto L5                                  |   55  return
+    56  L7:
+    57  return
+  changes:
+    [fold] line 17: t4 = - 1  =>  t4 = -1
+    [constprop] line 17: t4 is always -1 here  =>  tanks[0] = -1
+    [dce] line 17: t4 = -1  =>  removed (t4 is never used afterwards)
+    [jumps] line 18: L6:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      1                      0
+  constant propagation                  1                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 4                      4
+  loop-invariant code motion            0                      0
+  jump optimization                     1                      1
+  total                                 7                      5
+instructions: 71 -> 66 (7% fewer)

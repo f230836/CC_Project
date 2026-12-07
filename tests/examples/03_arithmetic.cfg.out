@@ -1,0 +1,87 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 1 basic block
+  B1  (instructions 1-70)  entry
+       1  a = 17
+       2  b = 5
+       3  x = 7.5
+       4  t1 = a + b
+       5  print "a + b = "
+       6  print t1
+       7  println
+       8  t2 = a - b
+       9  print "a - b = "
+      10  print t2
+      11  println
+      12  t3 = a * b
+      13  print "a * b = "
+      14  print t3
+      15  println
+      16  t4 = a / b
+      17  print "a / b = "
+      18  print t4
+      19  println
+      20  t5 = a % b
+      21  print "a % b = "
+      22  print t5
+      23  println
+      24  t6 = - a
+      25  t7 = t6 / b
+      26  print "-a / b = "
+      27  print t7
+      28  println
+      29  t8 = - a
+      30  t9 = t8 % b
+      31  print "-a % b = "
+      32  print t9
+      33  println
+      34  t10 = i2f 2
+      35  t11 = x / t10
+      36  print "x / 2 = "
+      37  print t11
+      38  println
+      39  t12 = i2f a
+      40  t13 = t12 + x
+      41  print "a + x = "
+      42  print t13
+      43  println
+      44  t14 = 3 * 4
+      45  t15 = 2 + t14
+      46  print "2 + 3 * 4 = "
+      47  print t15
+      48  println
+      49  t16 = 2 + 3
+      50  t17 = t16 * 4
+      51  print "(2 + 3) * 4 = "
+      52  print t17
+      53  println
+      54  t18 = 10 - 4
+      55  t19 = t18 - 3
+      56  print "10 - 4 - 3 = "
+      57  print t19
+      58  println
+      59  t20 = f2i x
+      60  print "rpm(x) = "
+      61  print t20
+      62  println
+      63  t21 = i2f a
+      64  print "fuel(a) = "
+      65  print t21
+      66  println
+      67  gear_name = "Full " concat "throttle"
+      68  print gear_name
+      69  println
+      70  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit

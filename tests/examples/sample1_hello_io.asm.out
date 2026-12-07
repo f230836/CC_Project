@@ -1,0 +1,34 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function ignite$  (0 params, 1 frame slot: 1 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "Enter your name:"   2  1: print "Enter your name:"
+     1  PRINT   R0                     1  
+     2  PRINTLN                        1  2: println
+     3  READ    R1, convoy             2  3: name = read convoy
+     4  LDC     R2, "Welcome to the track, "   2  4: print "Welcome to the track, "
+     5  PRINT   R2                     1  
+     6  PRINT   R1                     1  5: print name
+     7  PRINTLN                        1  6: println
+     8  RET                            1  7: return
+  register allocation (value -> registers it was given):
+    name -> R1
+  loads 2, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 12 before peephole, 12 after (9 -> 9 instructions)
+
+program cost: 15 before peephole, 15 after

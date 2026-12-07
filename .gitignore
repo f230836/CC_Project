@@ -1,0 +1,7 @@
+# build output (recreated by `make`)
+build/
+*.exe
+*.o
+*.d
+# local editor / agent settings
+.claude/settings.local.json

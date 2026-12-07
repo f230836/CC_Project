@@ -1,0 +1,186 @@
+Symbol table (46 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  is_even          function      (rpm) -> ignition                is_even$r      4:17  (frame size 1)
+  is_odd           function      (rpm) -> ignition                is_odd$r       9:17  (frame size 1)
+  ignite           function      () -> neutral                    ignite$        14:16  (frame size 42)
+
+scope 1: function is_even(rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  n                param         rpm                              frame 0        4:29
+
+scope 2: steer block @5:20  (level 2, inside scope 1)
+  (no symbols)
+
+scope 3: function is_odd(rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  n                param         rpm                              frame 0        9:28
+
+scope 4: steer block @10:20  (level 2, inside scope 3)
+  (no symbols)
+
+scope 5: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 0        15:9
+  total            local var     fuel                             frame 41       58:10
+
+scope 6: steer block @16:16  (level 2, inside scope 5)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 1        16:22
+
+scope 7: steer block @17:20  (level 3, inside scope 6)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 2        17:27
+
+scope 8: steer block @18:24  (level 4, inside scope 7)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 3        18:30
+
+scope 9: steer block @19:28  (level 5, inside scope 8)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 4        19:35
+
+scope 10: steer block @20:32  (level 6, inside scope 9)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 5        20:38
+
+scope 11: steer block @21:36  (level 7, inside scope 10)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 6        21:43
+
+scope 12: steer block @22:40  (level 8, inside scope 11)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 7        22:46
+
+scope 13: steer block @23:44  (level 9, inside scope 12)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 8        23:51
+
+scope 14: steer block @24:48  (level 10, inside scope 13)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 9        24:54
+
+scope 15: steer block @25:52  (level 11, inside scope 14)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 10       25:59
+
+scope 16: steer block @26:56  (level 12, inside scope 15)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 11       26:62
+
+scope 17: steer block @27:60  (level 13, inside scope 16)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 12       27:67
+
+scope 18: steer block @28:64  (level 14, inside scope 17)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 13       28:70
+
+scope 19: steer block @29:68  (level 15, inside scope 18)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 14       29:75
+
+scope 20: steer block @30:72  (level 16, inside scope 19)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 15       30:78
+
+scope 21: steer block @31:76  (level 17, inside scope 20)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 16       31:83
+
+scope 22: steer block @32:80  (level 18, inside scope 21)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 17       32:86
+
+scope 23: steer block @33:84  (level 19, inside scope 22)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 18       33:91
+
+scope 24: steer block @34:88  (level 20, inside scope 23)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 19       34:94
+
+scope 25: steer block @35:92  (level 21, inside scope 24)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 20       35:99
+
+scope 26: steer block @36:96  (level 22, inside scope 25)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 21       36:102
+
+scope 27: steer block @37:100  (level 23, inside scope 26)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 22       37:107
+
+scope 28: steer block @38:104  (level 24, inside scope 27)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 23       38:110
+
+scope 29: steer block @39:108  (level 25, inside scope 28)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 24       39:115
+
+scope 30: steer block @40:112  (level 26, inside scope 29)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 25       40:118
+
+scope 31: steer block @41:116  (level 27, inside scope 30)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 26       41:123
+
+scope 32: steer block @42:120  (level 28, inside scope 31)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 27       42:126
+
+scope 33: steer block @43:124  (level 29, inside scope 32)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 28       43:131
+
+scope 34: steer block @44:128  (level 30, inside scope 33)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 29       44:134
+
+scope 35: steer block @45:132  (level 31, inside scope 34)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 30       45:139
+
+scope 36: steer block @46:136  (level 32, inside scope 35)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 31       46:142
+
+scope 37: steer block @47:140  (level 33, inside scope 36)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 32       47:147
+
+scope 38: steer block @48:144  (level 34, inside scope 37)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 33       48:150
+
+scope 39: steer block @49:148  (level 35, inside scope 38)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 34       49:155
+
+scope 40: steer block @50:152  (level 36, inside scope 39)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 35       50:158
+
+scope 41: steer block @51:156  (level 37, inside scope 40)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 36       51:163
+
+scope 42: steer block @52:160  (level 38, inside scope 41)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 37       52:166
+
+scope 43: steer block @53:164  (level 39, inside scope 42)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 38       53:171
+
+scope 44: steer block @54:168  (level 40, inside scope 43)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 39       54:174
+
+scope 45: steer block @55:172  (level 41, inside scope 44)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 40       55:179

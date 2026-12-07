@@ -1,0 +1,28 @@
+# Mandatory construct: RELATIONAL operators — > < >= <= == !=
+# Every comparison produces a ignition value (on / off).
+engine neutral ignite() {
+    rpm a = 7;
+    rpm b = 9;
+    fuel c = 7.0;
+
+    honk("a > b:  ", a > b);
+    honk("a < b:  ", a < b);
+    honk("a >= 7: ", a >= 7);
+    honk("a <= 6: ", a <= 6);
+    honk("a == c: ", a == c);               # a is widened to fuel
+    honk("a != b: ", a != b);
+    honk("'A' < 'B': ", 'A' < 'B');         # cars compare by character code
+    honk("convoys equal: ", "gt" == "gt");
+    honk("on != off: ", on != off);
+}
+
+# Expected output:
+# a > b:  off
+# a < b:  on
+# a >= 7: on
+# a <= 6: off
+# a == c: on
+# a != b: on
+# 'A' < 'B': on
+# convoys equal: on
+# on != off: on

@@ -1,0 +1,17 @@
+# Phase 5: evaluation order (LANGUAGE_SPEC §4.3, §7.9). Operands and
+# arguments are evaluated left to right. A global read before a call that
+# may change it is copied into a temporary first, so the call cannot change
+# the value already read. Expected output: "1 11", "11 10 21", "31".
+rpm g = 1;
+
+engine rpm bump() {
+    g += 10;
+    exhaust 10;
+}
+
+engine neutral ignite() {
+    honk(g, " ", g + bump());
+    honk(g, " ", bump(), " ", g);
+    g += bump();
+    honk(g);
+}

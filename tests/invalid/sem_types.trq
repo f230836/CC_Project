@@ -1,0 +1,28 @@
+# Phase 4: type checking of operators, initializers, assignments and casts
+# (LANGUAGE_SPEC.md §4.2, §5).
+engine neutral ignite() {
+    rpm r = 1;
+    fuel c = 2.5;
+    convoy s = "x";
+    ignition t = on;
+    rpm nums[2];
+    honk("a" + 1);                 # error: convoy + rpm (line 9)
+    honk('a' + 1);                 # error: car + rpm (line 10)
+    honk(on + on);                 # error: ignition + ignition (line 11)
+    honk('a' < 65);                # error: car < rpm (line 12)
+    honk(5 % 2.0);                 # error: % needs rpm (line 13)
+    honk(nums == nums);            # error: whole arrays cannot be compared (line 14)
+    honk(-s);                      # error: unary - on convoy (line 15)
+    honk(not r);                   # error: not on rpm (line 16)
+    rpm bad = 1.5;               # error: fuel does not fit in rpm (line 17)
+    r += 1.5;                      # error: rpm += fuel gives fuel (line 18)
+    r = s;                         # error: convoy assigned to rpm (line 19)
+    t = 1;                         # error: no conversion to ignition (line 20)
+    honk(fuel('a'));            # error: invalid cast (line 21)
+    honk(car(2.5));              # error: invalid cast (line 22)
+    honk(rpm("7"));              # error: invalid cast (line 23)
+    honk(rpm(on));               # error: invalid cast (line 24)
+    s += "!";                      # ok: convoy += convoy
+    c += 1;                        # ok: rpm widened to fuel
+    honk(r, c, s, t);
+}

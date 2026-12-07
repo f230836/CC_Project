@@ -1,0 +1,97 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @4:16
+    body: Block @4:25
+      VarDecl rpm @5:5
+        Declarator a [local 0] @5:9
+          init: IntLit 17 : rpm = 17 @5:13
+      VarDecl rpm @6:5
+        Declarator b [local 1] @6:9
+          init: IntLit 5 : rpm = 5 @6:13
+      VarDecl fuel @7:5
+        Declarator x [local 2] @7:10
+          init: FloatLit 7.5 : fuel = 7.5 @7:14
+      Honk @9:5
+        arg: StringLit "a + b = " : convoy @9:10
+        arg: Binary + : rpm @9:24
+          left: VarRef a : rpm [local 0] @9:22
+          right: VarRef b : rpm [local 1] @9:26
+      Honk @10:5
+        arg: StringLit "a - b = " : convoy @10:10
+        arg: Binary - : rpm @10:24
+          left: VarRef a : rpm [local 0] @10:22
+          right: VarRef b : rpm [local 1] @10:26
+      Honk @11:5
+        arg: StringLit "a * b = " : convoy @11:10
+        arg: Binary * : rpm @11:24
+          left: VarRef a : rpm [local 0] @11:22
+          right: VarRef b : rpm [local 1] @11:26
+      Honk @12:5
+        arg: StringLit "a / b = " : convoy @12:10
+        arg: Binary / : rpm @12:24
+          left: VarRef a : rpm [local 0] @12:22
+          right: VarRef b : rpm [local 1] @12:26
+      Honk @13:5
+        arg: StringLit "a % b = " : convoy @13:10
+        arg: Binary % : rpm @13:24
+          left: VarRef a : rpm [local 0] @13:22
+          right: VarRef b : rpm [local 1] @13:26
+      Honk @14:5
+        arg: StringLit "-a / b = " : convoy @14:10
+        arg: Binary / : rpm @14:26
+          left: Unary - : rpm @14:23
+            VarRef a : rpm [local 0] @14:24
+          right: VarRef b : rpm [local 1] @14:28
+      Honk @15:5
+        arg: StringLit "-a % b = " : convoy @15:10
+        arg: Binary % : rpm @15:26
+          left: Unary - : rpm @15:23
+            VarRef a : rpm [local 0] @15:24
+          right: VarRef b : rpm [local 1] @15:28
+      Honk @16:5
+        arg: StringLit "x / 2 = " : convoy @16:10
+        arg: Binary / : fuel @16:24
+          left: VarRef x : fuel [local 2] @16:22
+          right: Widen rpm -> fuel : fuel = 2.0 @16:26
+            IntLit 2 : rpm = 2 @16:26
+      Honk @17:5
+        arg: StringLit "a + x = " : convoy @17:10
+        arg: Binary + : fuel @17:24
+          left: Widen rpm -> fuel : fuel @17:22
+            VarRef a : rpm [local 0] @17:22
+          right: VarRef x : fuel [local 2] @17:26
+      Honk @18:5
+        arg: StringLit "2 + 3 * 4 = " : convoy @18:10
+        arg: Binary + : rpm = 14 @18:28
+          left: IntLit 2 : rpm = 2 @18:26
+          right: Binary * : rpm = 12 @18:32
+            left: IntLit 3 : rpm = 3 @18:30
+            right: IntLit 4 : rpm = 4 @18:34
+      Honk @19:5
+        arg: StringLit "(2 + 3) * 4 = " : convoy @19:10
+        arg: Binary * : rpm = 20 @19:36
+          left: Binary + : rpm = 5 @19:31
+            left: IntLit 2 : rpm = 2 @19:29
+            right: IntLit 3 : rpm = 3 @19:33
+          right: IntLit 4 : rpm = 4 @19:38
+      Honk @20:5
+        arg: StringLit "10 - 4 - 3 = " : convoy @20:10
+        arg: Binary - : rpm = 3 @20:34
+          left: Binary - : rpm = 6 @20:30
+            left: IntLit 10 : rpm = 10 @20:27
+            right: IntLit 4 : rpm = 4 @20:32
+          right: IntLit 3 : rpm = 3 @20:36
+      Honk @21:5
+        arg: StringLit "rpm(x) = " : convoy @21:10
+        arg: Cast rpm : rpm @21:23
+          VarRef x : fuel [local 2] @21:27
+      Honk @22:5
+        arg: StringLit "fuel(a) = " : convoy @22:10
+        arg: Cast fuel : fuel @22:24
+          VarRef a : rpm [local 0] @22:29
+      VarDecl convoy @23:5
+        Declarator gear_name [local 3] @23:12
+          init: Binary + : convoy @23:32
+            left: StringLit "Full " : convoy @23:24
+            right: StringLit "throttle" : convoy @23:34
+      Honk @24:5
+        arg: VarRef gear_name : convoy [local 3] @24:10

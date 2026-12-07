@@ -1,0 +1,11 @@
+# Phase 7 run-time error: array index out of bounds, checked against the
+# caller's real array size inside a callee (LANGUAGE_SPEC §6.3).
+engine rpm last(rpm values[], rpm count) {
+    exhaust values[count];
+}
+
+engine neutral ignite() {
+    rpm tyres[5] = {1, 2, 3, 4, 5};
+    honk(last(tyres, 4));
+    honk(last(tyres, 5));
+}

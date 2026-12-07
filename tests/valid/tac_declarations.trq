@@ -1,0 +1,19 @@
+# Phase 5: TAC for variable declarations.
+# Globals are set in $start before ignite runs; a local declaration runs
+# every time it is reached (default value when it has no initializer);
+# an array is reset by "array a[N]", then the listed elements are stored.
+rpm lap_count = 3;
+fuel rate = -2.5;
+convoy name;
+ignition ready;
+bolted car GRADE = 'A';
+rpm table[4] = {7, -1};
+
+engine neutral ignite() {
+    rpm count;
+    fuel widened = 5;              # rpm literal widened: i2f
+    convoy text = "ready";
+    rpm a = 1, b = a + 1, c;
+    car letters[3] = {'x'};
+    honk(lap_count, rate, name, ready, GRADE, table[1], count, widened, text, a, b, c, letters[0]);
+}

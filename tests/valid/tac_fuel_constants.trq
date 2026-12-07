@@ -1,0 +1,12 @@
+# Phase 5 regression (gate review MAJOR 1): fuel constants are printed
+# with enough digits to read back as exactly the same double, so the TAC
+# listing shows the values the program really uses.
+engine neutral ignite() {
+    fuel a = 1.0000001;
+    fuel b = 1.0000002;
+    steer (a == b) {
+        honk("same");
+    }
+    fuel pi = 3.14159265;
+    honk(0.1 + 0.2, " ", 123456789.0, " ", 99999999.0 * 99999999.0, " ", pi, " ", 0.5);
+}

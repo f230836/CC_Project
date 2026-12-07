@@ -1,0 +1,7 @@
+# Phase 7 run-time error: end of input before a value (§7.10).
+engine neutral ignite() {
+    convoy line;
+    refuel(line);
+    honk("got: ", line);
+    refuel(line);
+}

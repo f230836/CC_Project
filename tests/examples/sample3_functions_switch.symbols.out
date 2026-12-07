@@ -1,0 +1,43 @@
+Symbol table (10 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  factorial        function      (rpm) -> rpm                     factorial$r    2:12  (frame size 1)
+  average          function      (rpm, rpm) -> fuel               average$rr     9:13  (frame size 2)
+  average          function      (fuel, fuel) -> fuel             average$ff     13:13  (frame size 2)
+  ignite           function      () -> neutral                    ignite$        17:16  (frame size 3)
+
+scope 1: function factorial(rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  n                param         rpm                              frame 0        2:26
+
+scope 2: steer block @3:20  (level 2, inside scope 1)
+  (no symbols)
+
+scope 3: function average(rpm, rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         rpm                              frame 0        9:25
+  b                param         rpm                              frame 1        9:32
+
+scope 4: function average(fuel, fuel)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  a                param         fuel                             frame 0        13:26
+  b                param         fuel                             frame 1        13:34
+
+scope 5: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  SIZE             local const   rpm                              frame 0        18:16
+  grade            local var     car                              frame 1        19:9
+  started          local var     ignition                         frame 2        20:14
+
+scope 6: gear clause @27:9  (level 2, inside scope 5)
+  (no symbols)
+
+scope 7: gear clause @28:9  (level 2, inside scope 5)
+  (no symbols)
+
+scope 8: idle clause @29:9  (level 2, inside scope 5)
+  (no symbols)
+
+scope 9: steer block @32:40  (level 2, inside scope 5)
+  (no symbols)

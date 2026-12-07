@@ -1,0 +1,303 @@
+Grammar: tools/grammar_lab/expr.bnf — 3 non-terminals, 7 terminals (+ $), start symbol <expr>
+
+Productions (8, plus the augmented production 0):
+    0  <S'> ::= <expr>
+    1  <expr> ::= <expr> "+" <term>
+    2  <expr> ::= <expr> "-" <term>
+    3  <expr> ::= <term>
+    4  <term> ::= <term> "*" <factor>
+    5  <term> ::= <term> "/" <factor>
+    6  <term> ::= <factor>
+    7  <factor> ::= "(" <expr> ")"
+    8  <factor> ::= IDENT
+
+SLR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | +       -       *       /       (       )       IDENT   $      | <expr> <term> <factor>
+  0     |                                 s4              s5             | 1      2      3       
+  1     | s6      s7                                              acc    |                       
+  2     | r3      r3      s8      s9              r3              r3     |                       
+  3     | r6      r6      r6      r6              r6              r6     |                       
+  4     |                                 s4              s5             | 10     2      3       
+  5     | r8      r8      r8      r8              r8              r8     |                       
+  6     |                                 s4              s5             |        11     3       
+  7     |                                 s4              s5             |        12     3       
+  8     |                                 s4              s5             |               13      
+  9     |                                 s4              s5             |               14      
+  10    | s6      s7                              s15                    |                       
+  11    | r1      r1      s8      s9              r1              r1     |                       
+  12    | r2      r2      s8      s9              r2              r2     |                       
+  13    | r4      r4      r4      r4              r4              r4     |                       
+  14    | r5      r5      r5      r5              r5              r5     |                       
+  15    | r7      r7      r7      r7              r7              r7     |                       
+  0 conflicts: the grammar is SLR(1)
+
+CLR(1) item sets (canonical LR(1) collection): 30 states
+  I0:
+      <S'> ::= . <expr>    lookaheads [$]
+      <expr> ::= . <expr> "+" <term>    lookaheads [+ - $]
+      <expr> ::= . <expr> "-" <term>    lookaheads [+ - $]
+      <expr> ::= . <term>    lookaheads [+ - $]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / $]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / $]
+      <term> ::= . <factor>    lookaheads [+ - * / $]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / $]
+      <factor> ::= . IDENT    lookaheads [+ - * / $]
+      goto(I0, <expr>) = I1
+      goto(I0, <term>) = I2
+      goto(I0, <factor>) = I3
+      goto(I0, () = I4
+      goto(I0, IDENT) = I5
+  I1:
+      <S'> ::= <expr> .    lookaheads [$]
+      <expr> ::= <expr> . "+" <term>    lookaheads [+ - $]
+      <expr> ::= <expr> . "-" <term>    lookaheads [+ - $]
+      goto(I1, +) = I6
+      goto(I1, -) = I7
+  I2:
+      <expr> ::= <term> .    lookaheads [+ - $]
+      <term> ::= <term> . "*" <factor>    lookaheads [+ - * / $]
+      <term> ::= <term> . "/" <factor>    lookaheads [+ - * / $]
+      goto(I2, *) = I8
+      goto(I2, /) = I9
+  I3:
+      <term> ::= <factor> .    lookaheads [+ - * / $]
+  I4:
+      <expr> ::= . <expr> "+" <term>    lookaheads [+ - )]
+      <expr> ::= . <expr> "-" <term>    lookaheads [+ - )]
+      <expr> ::= . <term>    lookaheads [+ - )]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <factor>    lookaheads [+ - * / )]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= "(" . <expr> ")"    lookaheads [+ - * / $]
+      <factor> ::= . IDENT    lookaheads [+ - * / )]
+      goto(I4, <expr>) = I10
+      goto(I4, <term>) = I11
+      goto(I4, <factor>) = I12
+      goto(I4, () = I13
+      goto(I4, IDENT) = I14
+  I5:
+      <factor> ::= IDENT .    lookaheads [+ - * / $]
+  I6:
+      <expr> ::= <expr> "+" . <term>    lookaheads [+ - $]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / $]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / $]
+      <term> ::= . <factor>    lookaheads [+ - * / $]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / $]
+      <factor> ::= . IDENT    lookaheads [+ - * / $]
+      goto(I6, <term>) = I15
+      goto(I6, <factor>) = I3
+      goto(I6, () = I4
+      goto(I6, IDENT) = I5
+  I7:
+      <expr> ::= <expr> "-" . <term>    lookaheads [+ - $]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / $]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / $]
+      <term> ::= . <factor>    lookaheads [+ - * / $]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / $]
+      <factor> ::= . IDENT    lookaheads [+ - * / $]
+      goto(I7, <term>) = I16
+      goto(I7, <factor>) = I3
+      goto(I7, () = I4
+      goto(I7, IDENT) = I5
+  I8:
+      <term> ::= <term> "*" . <factor>    lookaheads [+ - * / $]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / $]
+      <factor> ::= . IDENT    lookaheads [+ - * / $]
+      goto(I8, <factor>) = I17
+      goto(I8, () = I4
+      goto(I8, IDENT) = I5
+  I9:
+      <term> ::= <term> "/" . <factor>    lookaheads [+ - * / $]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / $]
+      <factor> ::= . IDENT    lookaheads [+ - * / $]
+      goto(I9, <factor>) = I18
+      goto(I9, () = I4
+      goto(I9, IDENT) = I5
+  I10:
+      <expr> ::= <expr> . "+" <term>    lookaheads [+ - )]
+      <expr> ::= <expr> . "-" <term>    lookaheads [+ - )]
+      <factor> ::= "(" <expr> . ")"    lookaheads [+ - * / $]
+      goto(I10, +) = I19
+      goto(I10, -) = I20
+      goto(I10, )) = I21
+  I11:
+      <expr> ::= <term> .    lookaheads [+ - )]
+      <term> ::= <term> . "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= <term> . "/" <factor>    lookaheads [+ - * / )]
+      goto(I11, *) = I22
+      goto(I11, /) = I23
+  I12:
+      <term> ::= <factor> .    lookaheads [+ - * / )]
+  I13:
+      <expr> ::= . <expr> "+" <term>    lookaheads [+ - )]
+      <expr> ::= . <expr> "-" <term>    lookaheads [+ - )]
+      <expr> ::= . <term>    lookaheads [+ - )]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <factor>    lookaheads [+ - * / )]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= "(" . <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= . IDENT    lookaheads [+ - * / )]
+      goto(I13, <expr>) = I24
+      goto(I13, <term>) = I11
+      goto(I13, <factor>) = I12
+      goto(I13, () = I13
+      goto(I13, IDENT) = I14
+  I14:
+      <factor> ::= IDENT .    lookaheads [+ - * / )]
+  I15:
+      <expr> ::= <expr> "+" <term> .    lookaheads [+ - $]
+      <term> ::= <term> . "*" <factor>    lookaheads [+ - * / $]
+      <term> ::= <term> . "/" <factor>    lookaheads [+ - * / $]
+      goto(I15, *) = I8
+      goto(I15, /) = I9
+  I16:
+      <expr> ::= <expr> "-" <term> .    lookaheads [+ - $]
+      <term> ::= <term> . "*" <factor>    lookaheads [+ - * / $]
+      <term> ::= <term> . "/" <factor>    lookaheads [+ - * / $]
+      goto(I16, *) = I8
+      goto(I16, /) = I9
+  I17:
+      <term> ::= <term> "*" <factor> .    lookaheads [+ - * / $]
+  I18:
+      <term> ::= <term> "/" <factor> .    lookaheads [+ - * / $]
+  I19:
+      <expr> ::= <expr> "+" . <term>    lookaheads [+ - )]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <factor>    lookaheads [+ - * / )]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= . IDENT    lookaheads [+ - * / )]
+      goto(I19, <term>) = I25
+      goto(I19, <factor>) = I12
+      goto(I19, () = I13
+      goto(I19, IDENT) = I14
+  I20:
+      <expr> ::= <expr> "-" . <term>    lookaheads [+ - )]
+      <term> ::= . <term> "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <term> "/" <factor>    lookaheads [+ - * / )]
+      <term> ::= . <factor>    lookaheads [+ - * / )]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= . IDENT    lookaheads [+ - * / )]
+      goto(I20, <term>) = I26
+      goto(I20, <factor>) = I12
+      goto(I20, () = I13
+      goto(I20, IDENT) = I14
+  I21:
+      <factor> ::= "(" <expr> ")" .    lookaheads [+ - * / $]
+  I22:
+      <term> ::= <term> "*" . <factor>    lookaheads [+ - * / )]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= . IDENT    lookaheads [+ - * / )]
+      goto(I22, <factor>) = I27
+      goto(I22, () = I13
+      goto(I22, IDENT) = I14
+  I23:
+      <term> ::= <term> "/" . <factor>    lookaheads [+ - * / )]
+      <factor> ::= . "(" <expr> ")"    lookaheads [+ - * / )]
+      <factor> ::= . IDENT    lookaheads [+ - * / )]
+      goto(I23, <factor>) = I28
+      goto(I23, () = I13
+      goto(I23, IDENT) = I14
+  I24:
+      <expr> ::= <expr> . "+" <term>    lookaheads [+ - )]
+      <expr> ::= <expr> . "-" <term>    lookaheads [+ - )]
+      <factor> ::= "(" <expr> . ")"    lookaheads [+ - * / )]
+      goto(I24, +) = I19
+      goto(I24, -) = I20
+      goto(I24, )) = I29
+  I25:
+      <expr> ::= <expr> "+" <term> .    lookaheads [+ - )]
+      <term> ::= <term> . "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= <term> . "/" <factor>    lookaheads [+ - * / )]
+      goto(I25, *) = I22
+      goto(I25, /) = I23
+  I26:
+      <expr> ::= <expr> "-" <term> .    lookaheads [+ - )]
+      <term> ::= <term> . "*" <factor>    lookaheads [+ - * / )]
+      <term> ::= <term> . "/" <factor>    lookaheads [+ - * / )]
+      goto(I26, *) = I22
+      goto(I26, /) = I23
+  I27:
+      <term> ::= <term> "*" <factor> .    lookaheads [+ - * / )]
+  I28:
+      <term> ::= <term> "/" <factor> .    lookaheads [+ - * / )]
+  I29:
+      <factor> ::= "(" <expr> ")" .    lookaheads [+ - * / )]
+
+CLR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | +       -       *       /       (       )       IDENT   $      | <expr> <term> <factor>
+  0     |                                 s4              s5             | 1      2      3       
+  1     | s6      s7                                              acc    |                       
+  2     | r3      r3      s8      s9                              r3     |                       
+  3     | r6      r6      r6      r6                              r6     |                       
+  4     |                                 s13             s14            | 10     11     12      
+  5     | r8      r8      r8      r8                              r8     |                       
+  6     |                                 s4              s5             |        15     3       
+  7     |                                 s4              s5             |        16     3       
+  8     |                                 s4              s5             |               17      
+  9     |                                 s4              s5             |               18      
+  10    | s19     s20                             s21                    |                       
+  11    | r3      r3      s22     s23             r3                     |                       
+  12    | r6      r6      r6      r6              r6                     |                       
+  13    |                                 s13             s14            | 24     11     12      
+  14    | r8      r8      r8      r8              r8                     |                       
+  15    | r1      r1      s8      s9                              r1     |                       
+  16    | r2      r2      s8      s9                              r2     |                       
+  17    | r4      r4      r4      r4                              r4     |                       
+  18    | r5      r5      r5      r5                              r5     |                       
+  19    |                                 s13             s14            |        25     12      
+  20    |                                 s13             s14            |        26     12      
+  21    | r7      r7      r7      r7                              r7     |                       
+  22    |                                 s13             s14            |               27      
+  23    |                                 s13             s14            |               28      
+  24    | s19     s20                             s29                    |                       
+  25    | r1      r1      s22     s23             r1                     |                       
+  26    | r2      r2      s22     s23             r2                     |                       
+  27    | r4      r4      r4      r4              r4                     |                       
+  28    | r5      r5      r5      r5              r5                     |                       
+  29    | r7      r7      r7      r7              r7                     |                       
+  0 conflicts: the grammar is CLR(1)
+
+LALR(1): the 30 CLR(1) states merge into 16 states with distinct cores:
+  L0 = I0
+  L1 = I1
+  L2 = I2 + I11
+  L3 = I3 + I12
+  L4 = I4 + I13
+  L5 = I5 + I14
+  L6 = I6 + I19
+  L7 = I7 + I20
+  L8 = I8 + I22
+  L9 = I9 + I23
+  L10 = I10 + I24
+  L11 = I15 + I25
+  L12 = I16 + I26
+  L13 = I17 + I27
+  L14 = I18 + I28
+  L15 = I21 + I29
+
+LALR(1) parsing table (sN = shift and go to state N, rN = reduce by production N,
+acc = accept; GOTO columns give the state after reducing to that non-terminal)
+  state | +       -       *       /       (       )       IDENT   $      | <expr> <term> <factor>
+  0     |                                 s4              s5             | 1      2      3       
+  1     | s6      s7                                              acc    |                       
+  2     | r3      r3      s8      s9              r3              r3     |                       
+  3     | r6      r6      r6      r6              r6              r6     |                       
+  4     |                                 s4              s5             | 10     2      3       
+  5     | r8      r8      r8      r8              r8              r8     |                       
+  6     |                                 s4              s5             |        11     3       
+  7     |                                 s4              s5             |        12     3       
+  8     |                                 s4              s5             |               13      
+  9     |                                 s4              s5             |               14      
+  10    | s6      s7                              s15                    |                       
+  11    | r1      r1      s8      s9              r1              r1     |                       
+  12    | r2      r2      s8      s9              r2              r2     |                       
+  13    | r4      r4      r4      r4              r4              r4     |                       
+  14    | r5      r5      r5      r5              r5              r5     |                       
+  15    | r7      r7      r7      r7              r7              r7     |                       
+  0 conflicts: the grammar is LALR(1)
+

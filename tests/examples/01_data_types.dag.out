@@ -1,0 +1,90 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function ignite @4:16
+  declaration @5:5
+    n1   30
+    root: tank = n1
+    1 tree node -> 1 DAG node
+  declaration @6:5
+    n1   5.56
+    root: size = n1
+    1 tree node -> 1 DAG node
+  declaration @7:5
+    n1   'A'
+    root: grade = n1
+    1 tree node -> 1 DAG node
+  declaration @8:5
+    n1   "Viper"
+    root: model = n1
+    1 tree node -> 1 DAG node
+  declaration @9:5
+    n1   on
+    root: started = n1
+    1 tree node -> 1 DAG node
+  honk @11:5
+    n1   "rpm:      "
+    n2   tank
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @12:5
+    n1   "fuel:     "
+    n2   size
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @13:5
+    n1   "car:      "
+    n2   grade
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @14:5
+    n1   "convoy:   "
+    n2   model
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  honk @15:5
+    n1   "ignition: "
+    n2   started
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-21)
+    n1   30                       <- tank
+    n2   5.56                     <- size
+    n3   'A'                      <- grade
+    n4   "Viper"                  <- model
+    n5   on                       <- started
+    n6   "rpm:      "
+    n7   "fuel:     "
+    n8   "car:      "
+    n9   "convoy:   "
+    n10  "ignition: "
+    effects, in order:
+      print n6
+      print n1
+      println
+      print n7
+      print n2
+      println
+      print n8
+      print n3
+      println
+      print n9
+      print n4
+      println
+      print n10
+      print n5
+      println
+      return
+    21 instructions -> 0 operator nodes (0 common subexpressions reused)

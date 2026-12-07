@@ -1,0 +1,82 @@
+Program @1:1
+  FuncDef factorial -> rpm [factorial$r] @2:12
+    param: Param rpm n [param 0] @2:26
+    body: Block @2:29
+      If @3:5
+        condition: Binary <= : ignition @3:14
+          left: VarRef n : rpm [param 0] @3:12
+          right: IntLit 1 : rpm = 1 @3:17
+        then: Block @3:20
+          Return @4:9
+            value: IntLit 1 : rpm = 1 @4:17
+      Return @6:5
+        value: Binary * : rpm @6:15
+          left: VarRef n : rpm [param 0] @6:13
+          right: Call factorial : rpm [factorial$r] @6:17
+            arg: Binary - : rpm @6:29
+              left: VarRef n : rpm [param 0] @6:27
+              right: IntLit 1 : rpm = 1 @6:31
+  FuncDef average -> fuel [average$rr] @9:13
+    param: Param rpm a [param 0] @9:25
+    param: Param rpm b [param 1] @9:32
+    body: Block @9:35
+      Return @10:5
+        value: Binary / : fuel @10:21
+          left: Widen rpm -> fuel : fuel @10:16
+            Binary + : rpm @10:16
+              left: VarRef a : rpm [param 0] @10:14
+              right: VarRef b : rpm [param 1] @10:18
+          right: FloatLit 2.0 : fuel = 2.0 @10:23
+  FuncDef average -> fuel [average$ff] @13:13
+    param: Param fuel a [param 0] @13:26
+    param: Param fuel b [param 1] @13:34
+    body: Block @13:37
+      Return @14:5
+        value: Binary / : fuel @14:21
+          left: Binary + : fuel @14:16
+            left: VarRef a : fuel [param 0] @14:14
+            right: VarRef b : fuel [param 1] @14:18
+          right: FloatLit 2.0 : fuel = 2.0 @14:23
+  FuncDef ignite -> neutral [ignite$] @17:16
+    body: Block @17:25
+      VarDecl bolted rpm @18:5
+        Declarator SIZE [local 0] @18:16
+          init: IntLit 3 : rpm = 3 @18:23
+      VarDecl car @19:5
+        Declarator grade [local 1] @19:9
+          init: CharLit 'A' (65) : car = 'A' @19:17
+      VarDecl ignition @20:5
+        Declarator started [local 2] @20:14
+          init: BoolLit on : ignition = on @20:24
+      Honk @22:5
+        arg: Call factorial : rpm [factorial$r] @22:10
+          arg: IntLit 5 : rpm = 5 @22:20
+      Honk @23:5
+        arg: Call average : fuel [average$rr] @23:10
+          arg: IntLit 7 : rpm = 7 @23:18
+          arg: IntLit 8 : rpm = 8 @23:21
+      Honk @24:5
+        arg: Call average : fuel [average$ff] @24:10
+          arg: FloatLit 5.56 : fuel = 5.56 @24:18
+          arg: FloatLit 7.62 : fuel = 7.62 @24:24
+      Gearbox @26:5
+        subject: VarRef grade : car [local 1] @26:14
+        Gear 'A' (65) @27:9
+          Honk @27:19
+            arg: StringLit "Expert" : convoy @27:24
+        Gear 'B' (66) @28:9
+          Honk @28:19
+            arg: StringLit "Racer" : convoy @28:24
+        Idle @29:9
+          Honk @29:19
+            arg: StringLit "Rookie" : convoy @29:24
+      If @32:5
+        condition: Binary and : ignition @32:20
+          left: VarRef started : ignition [local 2] @32:12
+          right: Unary not : ignition @32:24
+            Binary > : ignition @32:34
+              left: VarRef SIZE : rpm [local 0] @32:29
+              right: IntLit 5 : rpm = 5 @32:36
+        then: Block @32:40
+          Honk @33:9
+            arg: StringLit "Ready" : convoy @33:14

@@ -1,0 +1,10 @@
+// dangling_else.bnf — what the steer/detour grammar would be WITHOUT mandatory
+// braces (C-style if/else). This grammar is ambiguous: in
+//     steer ( IDENT ) steer ( IDENT ) honk ; detour honk ;
+// the 'detour' can belong to either steer. Every LR table for it has a
+// shift/reduce conflict on 'detour'. Choosing "shift" (as yacc does) binds the
+// detour to the nearest steer. TORQUE avoids the problem altogether by requiring
+// braces (see steer_detour.bnf and docs/phase1_design.md §2.4).
+<stmt> ::= "steer" "(" IDENT ")" <stmt>
+         | "steer" "(" IDENT ")" <stmt> "detour" <stmt>
+         | "honk" ";"

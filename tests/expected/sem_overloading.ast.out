@@ -1,0 +1,81 @@
+Program @1:1
+  FuncDef scale -> fuel [scale$f] @3:13
+    param: Param fuel v [param 0] @3:24
+    body: Block @3:27
+      Return @4:5
+        value: Binary * : fuel @4:15
+          left: VarRef v : fuel [param 0] @4:13
+          right: FloatLit 2.0 : fuel = 2.0 @4:17
+  FuncDef scale -> rpm [scale$r] @7:12
+    param: Param rpm v [param 0] @7:22
+    body: Block @7:25
+      Return @8:5
+        value: Binary * : rpm @8:15
+          left: VarRef v : rpm [param 0] @8:13
+          right: IntLit 2 : rpm = 2 @8:17
+  FuncDef describe -> neutral [describe$r] @11:16
+    param: Param rpm v [param 0] @11:29
+    body: Block @11:32
+      Honk @12:5
+        arg: StringLit "rpm " : convoy @12:10
+        arg: VarRef v : rpm [param 0] @12:18
+  FuncDef describe -> neutral [describe$v] @15:16
+    param: Param convoy text [param 0] @15:32
+    body: Block @15:38
+      Honk @16:5
+        arg: StringLit "convoy " : convoy @16:10
+        arg: VarRef text : convoy [param 0] @16:21
+  FuncDef first -> rpm [first$R] @19:12
+    param: Param rpm values[] [param 0] @19:22
+    body: Block @19:32
+      Return @20:5
+        value: Index values : rpm [param 0] @20:13
+          index: IntLit 0 : rpm = 0 @20:20
+  FuncDef first -> fuel [first$F] @23:13
+    param: Param fuel values[] [param 0] @23:24
+    body: Block @23:34
+      Return @24:5
+        value: Index values : fuel [param 0] @24:13
+          index: IntLit 0 : rpm = 0 @24:20
+  FuncDef mix -> fuel [mix$ff] @27:13
+    param: Param fuel a [param 0] @27:22
+    param: Param fuel b [param 1] @27:30
+    body: Block @27:33
+      Return @28:5
+        value: Binary + : fuel @28:15
+          left: VarRef a : fuel [param 0] @28:13
+          right: VarRef b : fuel [param 1] @28:17
+  FuncDef ignite -> neutral [ignite$] @31:16
+    body: Block @31:25
+      VarDecl rpm @32:5
+        Declarator counts[2] [local 0] @32:9
+          element: IntLit 5 : rpm = 5 @32:22
+          element: IntLit 6 : rpm = 6 @32:25
+      VarDecl fuel @33:5
+        Declarator sizes[2] [local 1] @33:10
+          element: FloatLit 1.5 : fuel = 1.5 @33:22
+          element: FloatLit 2.5 : fuel = 2.5 @33:27
+      Honk @34:5
+        arg: Call scale : rpm [scale$r] @34:10
+          arg: IntLit 3 : rpm = 3 @34:16
+      Honk @35:5
+        arg: Call scale : fuel [scale$f] @35:10
+          arg: FloatLit 3.5 : fuel = 3.5 @35:16
+      CallStmt @36:5
+        Call describe : neutral [describe$r] @36:5
+          arg: IntLit 4 : rpm = 4 @36:14
+      CallStmt @37:5
+        Call describe : neutral [describe$v] @37:5
+          arg: StringLit "four" : convoy @37:14
+      Honk @38:5
+        arg: Call first : rpm [first$R] @38:10
+          arg: VarRef counts : rpm[] [local 0] @38:16
+      Honk @39:5
+        arg: Call first : fuel [first$F] @39:10
+          arg: VarRef sizes : fuel[] [local 1] @39:16
+      Honk @40:5
+        arg: Call mix : fuel [mix$ff] @40:10
+          arg: Widen rpm -> fuel : fuel = 1.0 @40:14
+            IntLit 1 : rpm = 1 @40:14
+          arg: Widen rpm -> fuel : fuel = 2.0 @40:17
+            IntLit 2 : rpm = 2 @40:17

@@ -1,0 +1,10 @@
+# Phase 2/3: only the 27 reserved words are keywords. Words such as fire, aim,
+# load and round are plain identifiers in TORQUE: lines 6-7 declare variables
+# named fire and aim, and line 8 ("round x = 1;") is IDENT IDENT, which is a
+# syntax error, not a declaration (error at 8:11, the 'x').
+engine neutral ignite() {
+    rpm fire = 1;
+    rpm aim = fire + 1;
+    round x = 1;
+    honk(aim);
+}

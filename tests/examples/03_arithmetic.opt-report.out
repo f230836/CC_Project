@@ -1,0 +1,186 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 70 -> 45 instructions
+  original TAC                                   | optimized TAC
+     1  a = 17                                   |    1  print "a + b = "
+     2  b = 5                                    |    2  print 22
+     3  x = 7.5                                  |    3  println
+     4  t1 = a + b                               |    4  print "a - b = "
+     5  print "a + b = "                         |    5  print 12
+     6  print t1                                 |    6  println
+     7  println                                  |    7  print "a * b = "
+     8  t2 = a - b                               |    8  print 85
+     9  print "a - b = "                         |    9  println
+    10  print t2                                 |   10  print "a / b = "
+    11  println                                  |   11  print 3
+    12  t3 = a * b                               |   12  println
+    13  print "a * b = "                         |   13  print "a % b = "
+    14  print t3                                 |   14  print 2
+    15  println                                  |   15  println
+    16  t4 = a / b                               |   16  print "-a / b = "
+    17  print "a / b = "                         |   17  print -3
+    18  print t4                                 |   18  println
+    19  println                                  |   19  print "-a % b = "
+    20  t5 = a % b                               |   20  print -2
+    21  print "a % b = "                         |   21  println
+    22  print t5                                 |   22  print "x / 2 = "
+    23  println                                  |   23  print 3.75
+    24  t6 = - a                                 |   24  println
+    25  t7 = t6 / b                              |   25  print "a + x = "
+    26  print "-a / b = "                        |   26  print 24.5
+    27  print t7                                 |   27  println
+    28  println                                  |   28  print "2 + 3 * 4 = "
+    29  t8 = - a                                 |   29  print 14
+    30  t9 = t8 % b                              |   30  println
+    31  print "-a % b = "                        |   31  print "(2 + 3) * 4 = "
+    32  print t9                                 |   32  print 20
+    33  println                                  |   33  println
+    34  t10 = i2f 2                              |   34  print "10 - 4 - 3 = "
+    35  t11 = x / t10                            |   35  print 3
+    36  print "x / 2 = "                         |   36  println
+    37  print t11                                |   37  print "rpm(x) = "
+    38  println                                  |   38  print 7
+    39  t12 = i2f a                              |   39  println
+    40  t13 = t12 + x                            |   40  print "fuel(a) = "
+    41  print "a + x = "                         |   41  print 17.0
+    42  print t13                                |   42  println
+    43  println                                  |   43  print "Full throttle"
+    44  t14 = 3 * 4                              |   44  println
+    45  t15 = 2 + t14                            |   45  return
+    46  print "2 + 3 * 4 = "
+    47  print t15
+    48  println
+    49  t16 = 2 + 3
+    50  t17 = t16 * 4
+    51  print "(2 + 3) * 4 = "
+    52  print t17
+    53  println
+    54  t18 = 10 - 4
+    55  t19 = t18 - 3
+    56  print "10 - 4 - 3 = "
+    57  print t19
+    58  println
+    59  t20 = f2i x
+    60  print "rpm(x) = "
+    61  print t20
+    62  println
+    63  t21 = i2f a
+    64  print "fuel(a) = "
+    65  print t21
+    66  println
+    67  gear_name = "Full " concat "throttle"
+    68  print gear_name
+    69  println
+    70  return
+  changes:
+    [fold] line 16: t10 = i2f 2  =>  t10 = 2.0
+    [fold] line 18: t14 = 3 * 4  =>  t14 = 12
+    [fold] line 19: t16 = 2 + 3  =>  t16 = 5
+    [fold] line 20: t18 = 10 - 4  =>  t18 = 6
+    [fold] line 23: gear_name = "Full " concat "throttle"  =>  gear_name = "Full throttle"
+    [constprop] line 9: a is always 17 here  =>  t1 = 17 + b
+    [constprop] line 9: b is always 5 here  =>  t1 = 17 + 5
+    [constprop] line 10: a is always 17 here  =>  t2 = 17 - b
+    [constprop] line 10: b is always 5 here  =>  t2 = 17 - 5
+    [constprop] line 11: a is always 17 here  =>  t3 = 17 * b
+    [constprop] line 11: b is always 5 here  =>  t3 = 17 * 5
+    [constprop] line 12: a is always 17 here  =>  t4 = 17 / b
+    [constprop] line 12: b is always 5 here  =>  t4 = 17 / 5
+    [constprop] line 13: a is always 17 here  =>  t5 = 17 % b
+    [constprop] line 13: b is always 5 here  =>  t5 = 17 % 5
+    [constprop] line 14: a is always 17 here  =>  t6 = - 17
+    [constprop] line 14: b is always 5 here  =>  t7 = t6 / 5
+    [constprop] line 15: a is always 17 here  =>  t8 = - 17
+    [constprop] line 15: b is always 5 here  =>  t9 = t8 % 5
+    [constprop] line 16: x is always 7.5 here  =>  t11 = 7.5 / t10
+    [constprop] line 16: t10 is always 2.0 here  =>  t11 = 7.5 / 2.0
+    [constprop] line 17: a is always 17 here  =>  t12 = i2f 17
+    [constprop] line 17: x is always 7.5 here  =>  t13 = t12 + 7.5
+    [constprop] line 18: t14 is always 12 here  =>  t15 = 2 + 12
+    [constprop] line 19: t16 is always 5 here  =>  t17 = 5 * 4
+    [constprop] line 20: t18 is always 6 here  =>  t19 = 6 - 3
+    [constprop] line 21: x is always 7.5 here  =>  t20 = f2i 7.5
+    [constprop] line 22: a is always 17 here  =>  t21 = i2f 17
+    [constprop] line 24: gear_name is always "Full throttle" here  =>  print "Full throttle"
+    [cse] line 15: t8 = - 17  =>  t8 = t6 (same DAG node: value already computed)
+    [cse] line 22: t21 = i2f 17  =>  t21 = t12 (same DAG node: value already computed)
+    [dce] line 23: gear_name = "Full throttle"  =>  removed (gear_name is never used afterwards)
+    [dce] line 20: t18 = 6  =>  removed (t18 is never used afterwards)
+    [dce] line 19: t16 = 5  =>  removed (t16 is never used afterwards)
+    [dce] line 18: t14 = 12  =>  removed (t14 is never used afterwards)
+    [dce] line 16: t10 = 2.0  =>  removed (t10 is never used afterwards)
+    [dce] line 7: x = 7.5  =>  removed (x is never used afterwards)
+    [dce] line 6: b = 5  =>  removed (b is never used afterwards)
+    [dce] line 5: a = 17  =>  removed (a is never used afterwards)
+    [fold] line 9: t1 = 17 + 5  =>  t1 = 22
+    [fold] line 10: t2 = 17 - 5  =>  t2 = 12
+    [fold] line 11: t3 = 17 * 5  =>  t3 = 85
+    [fold] line 12: t4 = 17 / 5  =>  t4 = 3
+    [fold] line 13: t5 = 17 % 5  =>  t5 = 2
+    [fold] line 14: t6 = - 17  =>  t6 = -17
+    [fold] line 16: t11 = 7.5 / 2.0  =>  t11 = 3.75
+    [fold] line 17: t12 = i2f 17  =>  t12 = 17.0
+    [fold] line 18: t15 = 2 + 12  =>  t15 = 14
+    [fold] line 19: t17 = 5 * 4  =>  t17 = 20
+    [fold] line 20: t19 = 6 - 3  =>  t19 = 3
+    [fold] line 21: t20 = f2i 7.5  =>  t20 = 7
+    [constprop] line 9: t1 is always 22 here  =>  print 22
+    [constprop] line 10: t2 is always 12 here  =>  print 12
+    [constprop] line 11: t3 is always 85 here  =>  print 85
+    [constprop] line 12: t4 is always 3 here  =>  print 3
+    [constprop] line 13: t5 is always 2 here  =>  print 2
+    [constprop] line 14: t6 is always -17 here  =>  t7 = -17 / 5
+    [constprop] line 15: t6 is always -17 here  =>  t8 = -17
+    [constprop] line 16: t11 is always 3.75 here  =>  print 3.75
+    [constprop] line 17: t12 is always 17.0 here  =>  t13 = 17.0 + 7.5
+    [constprop] line 18: t15 is always 14 here  =>  print 14
+    [constprop] line 19: t17 is always 20 here  =>  print 20
+    [constprop] line 20: t19 is always 3 here  =>  print 3
+    [constprop] line 21: t20 is always 7 here  =>  print 7
+    [constprop] line 22: t12 is always 17.0 here  =>  t21 = 17.0
+    [dce] line 21: t20 = 7  =>  removed (t20 is never used afterwards)
+    [dce] line 20: t19 = 3  =>  removed (t19 is never used afterwards)
+    [dce] line 19: t17 = 20  =>  removed (t17 is never used afterwards)
+    [dce] line 18: t15 = 14  =>  removed (t15 is never used afterwards)
+    [dce] line 17: t12 = 17.0  =>  removed (t12 is never used afterwards)
+    [dce] line 16: t11 = 3.75  =>  removed (t11 is never used afterwards)
+    [dce] line 14: t6 = -17  =>  removed (t6 is never used afterwards)
+    [dce] line 13: t5 = 2  =>  removed (t5 is never used afterwards)
+    [dce] line 12: t4 = 3  =>  removed (t4 is never used afterwards)
+    [dce] line 11: t3 = 85  =>  removed (t3 is never used afterwards)
+    [dce] line 10: t2 = 12  =>  removed (t2 is never used afterwards)
+    [dce] line 9: t1 = 22  =>  removed (t1 is never used afterwards)
+    [fold] line 14: t7 = -17 / 5  =>  t7 = -3
+    [fold] line 17: t13 = 17.0 + 7.5  =>  t13 = 24.5
+    [constprop] line 14: t7 is always -3 here  =>  print -3
+    [constprop] line 15: t8 is always -17 here  =>  t9 = -17 % 5
+    [constprop] line 17: t13 is always 24.5 here  =>  print 24.5
+    [constprop] line 22: t21 is always 17.0 here  =>  print 17.0
+    [dce] line 22: t21 = 17.0  =>  removed (t21 is never used afterwards)
+    [dce] line 17: t13 = 24.5  =>  removed (t13 is never used afterwards)
+    [dce] line 15: t8 = -17  =>  removed (t8 is never used afterwards)
+    [dce] line 14: t7 = -3  =>  removed (t7 is never used afterwards)
+    [fold] line 15: t9 = -17 % 5  =>  t9 = -2
+    [constprop] line 15: t9 is always -2 here  =>  print -2
+    [dce] line 15: t9 = -2  =>  removed (t9 is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                     20                      0
+  constant propagation                 43                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           2                      0
+  dead-code elimination                25                     25
+  loop-invariant code motion            0                      0
+  jump optimization                     0                      0
+  total                                90                     25
+instructions: 72 -> 47 (34% fewer)

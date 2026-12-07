@@ -1,0 +1,52 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @3:16
+    body: Block @3:25
+      VarDecl convoy @4:5
+        Declarator name [local 0] @4:12
+      VarDecl rpm @5:5
+        Declarator tank [local 1] @5:9
+      VarDecl fuel @6:5
+        Declarator size [local 2] @6:10
+      VarDecl car @7:5
+        Declarator grade [local 3] @7:9
+      VarDecl ignition @8:5
+        Declarator started [local 4] @8:14
+      VarDecl rpm @9:5
+        Declarator tanks[2] [local 5] @9:9
+      Honk @11:5
+        arg: StringLit "Name?" : convoy @11:10
+      Refuel @12:5
+        target: VarRef name : convoy [local 0] @12:12
+      Honk @13:5
+        arg: StringLit "Tank?" : convoy @13:10
+      Refuel @14:5
+        target: VarRef tank : rpm [local 1] @14:12
+      Honk @15:5
+        arg: StringLit "Engine size?" : convoy @15:10
+      Refuel @16:5
+        target: VarRef size : fuel [local 2] @16:12
+      Honk @17:5
+        arg: StringLit "Grade?" : convoy @17:10
+      Refuel @18:5
+        target: VarRef grade : car [local 3] @18:12
+      Honk @19:5
+        arg: StringLit "Started (on/off)?" : convoy @19:10
+      Refuel @20:5
+        target: VarRef started : ignition [local 4] @20:12
+      Refuel @21:5
+        target: Index tanks : rpm [local 5] @21:12
+          index: IntLit 1 : rpm = 1 @21:18
+      Honk @23:5
+        arg: VarRef name : convoy [local 0] @23:10
+        arg: StringLit " has " : convoy @23:16
+        arg: VarRef tank : rpm [local 1] @23:25
+        arg: StringLit " litres, engine " : convoy @23:31
+        arg: VarRef size : fuel [local 2] @23:51
+        arg: StringLit ", grade " : convoy @23:57
+        arg: VarRef grade : car [local 3] @23:69
+        arg: StringLit ", started: " : convoy @23:76
+        arg: VarRef started : ignition [local 4] @23:91
+      Honk @24:5
+        arg: StringLit "tanks[1] = " : convoy @24:10
+        arg: Index tanks : rpm [local 5] @24:25
+          index: IntLit 1 : rpm = 1 @24:31

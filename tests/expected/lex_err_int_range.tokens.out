@@ -1,0 +1,7 @@
+1:1       INT_LIT         2147483647  = 2147483647
+tests/invalid/lex_err_int_range.trq:1:12: error[LEX]: integer literal out of range (maximum is 2147483647)
+1:12      INT_LIT         2147483648  = 0
+tests/invalid/lex_err_int_range.trq:1:23: error[LEX]: integer literal out of range (maximum is 2147483647)
+1:23      INT_LIT         99999999999999999999  = 0
+2:1       EOF
+trqc: 2 errors; stopped after lexical analysis

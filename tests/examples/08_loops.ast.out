@@ -1,0 +1,85 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @4:16
+    body: Block @4:25
+      For @5:5
+        init: VarDecl rpm @5:11
+          Declarator i [local 0] @5:15
+            init: IntLit 1 : rpm = 1 @5:19
+        condition: Binary <= : ignition @5:24
+          left: VarRef i : rpm [local 0] @5:22
+          right: IntLit 3 : rpm = 3 @5:27
+        step: Assign += @5:32
+          target: VarRef i : rpm [local 0] @5:30
+          value: IntLit 1 : rpm = 1 @5:35
+        body: Block @5:38
+          Honk @6:9
+            arg: StringLit "lap " : convoy @6:14
+            arg: VarRef i : rpm [local 0] @6:22
+      VarDecl rpm @9:5
+        Declarator tank [local 1] @9:9
+          init: IntLit 3 : rpm = 3 @9:16
+      While @10:5
+        condition: Binary > : ignition @10:18
+          left: VarRef tank : rpm [local 1] @10:13
+          right: IntLit 0 : rpm = 0 @10:20
+        body: Block @10:23
+          Honk @11:9
+            arg: StringLit "cruise: tank " : convoy @11:14
+            arg: VarRef tank : rpm [local 1] @11:31
+          Assign -= @12:14
+            target: VarRef tank : rpm [local 1] @12:9
+            value: IntLit 1 : rpm = 1 @12:17
+      While @14:5
+        condition: Binary > : ignition @14:18
+          left: VarRef tank : rpm [local 1] @14:13
+          right: IntLit 0 : rpm = 0 @14:20
+        body: Block @14:23
+          Honk @15:9
+            arg: StringLit "never printed" : convoy @15:14
+      VarDecl rpm @18:5
+        Declarator lap_count [local 2] @18:9
+          init: IntLit 0 : rpm = 0 @18:21
+      DoWhile @19:5
+        body: Block @19:9
+          Assign += @20:19
+            target: VarRef lap_count : rpm [local 2] @20:9
+            value: IntLit 1 : rpm = 1 @20:22
+          Honk @21:9
+            arg: StringLit "rev: lap " : convoy @21:14
+            arg: VarRef lap_count : rpm [local 2] @21:27
+        condition: Binary < : ignition @22:25
+          left: VarRef lap_count : rpm [local 2] @22:15
+          right: IntLit 2 : rpm = 2 @22:27
+      DoWhile @23:5
+        body: Block @23:9
+          Honk @24:9
+            arg: StringLit "rev runs once even though the condition is off" : convoy @24:14
+        condition: BoolLit off : ignition = off @25:15
+      For @27:5
+        init: VarDecl rpm @27:11
+          Declarator n [local 3] @27:15
+            init: IntLit 1 : rpm = 1 @27:19
+        condition: Binary <= : ignition @27:24
+          left: VarRef n : rpm [local 3] @27:22
+          right: IntLit 10 : rpm = 10 @27:27
+        step: Assign += @27:33
+          target: VarRef n : rpm [local 3] @27:31
+          value: IntLit 1 : rpm = 1 @27:36
+        body: Block @27:39
+          If @28:9
+            condition: Binary == : ignition @28:22
+              left: Binary % : rpm @28:18
+                left: VarRef n : rpm [local 3] @28:16
+                right: IntLit 2 : rpm = 2 @28:20
+              right: IntLit 0 : rpm = 0 @28:25
+            then: Block @28:28
+              Continue @29:13
+          If @31:9
+            condition: Binary > : ignition @31:18
+              left: VarRef n : rpm [local 3] @31:16
+              right: IntLit 5 : rpm = 5 @31:20
+            then: Block @31:23
+              Break @32:13
+          Honk @34:9
+            arg: StringLit "odd " : convoy @34:14
+            arg: VarRef n : rpm [local 3] @34:22

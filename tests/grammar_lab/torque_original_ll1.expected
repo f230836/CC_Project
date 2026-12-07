@@ -1,0 +1,452 @@
+Grammar: docs/grammar.bnf section ORIGINAL — 52 non-terminals, 58 terminals (+ $), start symbol <program>
+
+Productions (125, plus the augmented production 0):
+    0  <S'> ::= <program>
+    1  <program> ::= <top_list>
+    2  <top_list> ::= <top_list> <top_item>
+    3  <top_list> ::= ε
+    4  <top_item> ::= <func_def>
+    5  <top_item> ::= <var_decl>
+    6  <func_def> ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>
+    7  <ret_type> ::= <type>
+    8  <ret_type> ::= "neutral"
+    9  <type> ::= "rpm"
+   10  <type> ::= "fuel"
+   11  <type> ::= "car"
+   12  <type> ::= "convoy"
+   13  <type> ::= "ignition"
+   14  <func_name> ::= IDENT
+   15  <func_name> ::= "ignite"
+   16  <params> ::= <param_list>
+   17  <params> ::= ε
+   18  <param_list> ::= <param_list> "," <param>
+   19  <param_list> ::= <param>
+   20  <param> ::= <type> IDENT
+   21  <param> ::= <type> IDENT "[" "]"
+   22  <var_decl> ::= <type> <declarator_list> ";"
+   23  <var_decl> ::= "bolted" <type> <declarator_list> ";"
+   24  <declarator_list> ::= <declarator_list> "," <declarator>
+   25  <declarator_list> ::= <declarator>
+   26  <declarator> ::= IDENT
+   27  <declarator> ::= IDENT "=" <expr>
+   28  <declarator> ::= IDENT "[" INT_LIT "]"
+   29  <declarator> ::= IDENT "[" INT_LIT "]" "=" "{" <expr_list> "}"
+   30  <block> ::= "{" <stmt_list> "}"
+   31  <stmt_list> ::= <stmt_list> <stmt>
+   32  <stmt_list> ::= ε
+   33  <stmt> ::= <var_decl>
+   34  <stmt> ::= <assign_stmt> ";"
+   35  <stmt> ::= <call_stmt>
+   36  <stmt> ::= <if_stmt>
+   37  <stmt> ::= <switch_stmt>
+   38  <stmt> ::= <for_stmt>
+   39  <stmt> ::= <while_stmt>
+   40  <stmt> ::= <do_while_stmt>
+   41  <stmt> ::= <break_stmt>
+   42  <stmt> ::= <continue_stmt>
+   43  <stmt> ::= <return_stmt>
+   44  <stmt> ::= <output_stmt>
+   45  <stmt> ::= <input_stmt>
+   46  <assign_stmt> ::= <lvalue> <assign_op> <expr>
+   47  <lvalue> ::= IDENT
+   48  <lvalue> ::= IDENT "[" <expr> "]"
+   49  <assign_op> ::= "="
+   50  <assign_op> ::= "+="
+   51  <assign_op> ::= "-="
+   52  <assign_op> ::= "*="
+   53  <assign_op> ::= "/="
+   54  <assign_op> ::= "%="
+   55  <call_stmt> ::= IDENT "(" <args> ")" ";"
+   56  <if_stmt> ::= "steer" "(" <expr> ")" <block>
+   57  <if_stmt> ::= "steer" "(" <expr> ")" <block> "detour" <block>
+   58  <if_stmt> ::= "steer" "(" <expr> ")" <block> "detour" <if_stmt>
+   59  <switch_stmt> ::= "gearbox" "(" <expr> ")" "{" <gear_list> <idle_opt> "}"
+   60  <gear_list> ::= <gear_list> <gear_clause>
+   61  <gear_list> ::= ε
+   62  <gear_clause> ::= "gear" <label> ":" <stmt> <stmt_list>
+   63  <label> ::= INT_LIT
+   64  <label> ::= "-" INT_LIT
+   65  <label> ::= CHAR_LIT
+   66  <idle_opt> ::= "idle" ":" <stmt> <stmt_list>
+   67  <idle_opt> ::= ε
+   68  <for_stmt> ::= "laps" "(" <for_init> ";" <expr> ";" <assign_stmt> ")" <block>
+   69  <for_init> ::= <type> IDENT
+   70  <for_init> ::= <type> IDENT "=" <expr>
+   71  <for_init> ::= <assign_stmt>
+   72  <while_stmt> ::= "cruise" "(" <expr> ")" <block>
+   73  <do_while_stmt> ::= "rev" <block> "cruise" "(" <expr> ")" ";"
+   74  <break_stmt> ::= "brake" ";"
+   75  <continue_stmt> ::= "bypass" ";"
+   76  <return_stmt> ::= "exhaust" <expr> ";"
+   77  <return_stmt> ::= "exhaust" ";"
+   78  <output_stmt> ::= "honk" "(" <expr_list> ")" ";"
+   79  <input_stmt> ::= "refuel" "(" <lvalue> ")" ";"
+   80  <args> ::= <expr_list>
+   81  <args> ::= ε
+   82  <expr_list> ::= <expr_list> "," <expr>
+   83  <expr_list> ::= <expr>
+   84  <expr> ::= <or_expr>
+   85  <or_expr> ::= <or_expr> "or" <and_expr>
+   86  <or_expr> ::= <and_expr>
+   87  <and_expr> ::= <and_expr> "and" <eq_expr>
+   88  <and_expr> ::= <eq_expr>
+   89  <eq_expr> ::= <rel_expr> <eq_op> <rel_expr>
+   90  <eq_expr> ::= <rel_expr>
+   91  <eq_op> ::= "=="
+   92  <eq_op> ::= "!="
+   93  <rel_expr> ::= <add_expr> <rel_op> <add_expr>
+   94  <rel_expr> ::= <add_expr>
+   95  <rel_op> ::= "<"
+   96  <rel_op> ::= "<="
+   97  <rel_op> ::= ">"
+   98  <rel_op> ::= ">="
+   99  <add_expr> ::= <add_expr> <add_op> <mul_expr>
+  100  <add_expr> ::= <mul_expr>
+  101  <add_op> ::= "+"
+  102  <add_op> ::= "-"
+  103  <mul_expr> ::= <mul_expr> <mul_op> <unary_expr>
+  104  <mul_expr> ::= <unary_expr>
+  105  <mul_op> ::= "*"
+  106  <mul_op> ::= "/"
+  107  <mul_op> ::= "%"
+  108  <unary_expr> ::= "-" <unary_expr>
+  109  <unary_expr> ::= "not" <unary_expr>
+  110  <unary_expr> ::= <primary>
+  111  <primary> ::= IDENT
+  112  <primary> ::= IDENT "[" <expr> "]"
+  113  <primary> ::= IDENT "(" <args> ")"
+  114  <primary> ::= <cast_type> "(" <expr> ")"
+  115  <primary> ::= "(" <expr> ")"
+  116  <primary> ::= <literal>
+  117  <cast_type> ::= "rpm"
+  118  <cast_type> ::= "fuel"
+  119  <cast_type> ::= "car"
+  120  <literal> ::= INT_LIT
+  121  <literal> ::= FLOAT_LIT
+  122  <literal> ::= CHAR_LIT
+  123  <literal> ::= STRING_LIT
+  124  <literal> ::= "on"
+  125  <literal> ::= "off"
+
+LL(1) parsing table M[A, t]  (cell = production number; a cell with two numbers is a conflict)
+  CONFLICT M[<top_list>, engine]: productions 2 and 3
+  CONFLICT M[<top_list>, rpm]: productions 2 and 3
+  CONFLICT M[<top_list>, fuel]: productions 2 and 3
+  CONFLICT M[<top_list>, car]: productions 2 and 3
+  CONFLICT M[<top_list>, convoy]: productions 2 and 3
+  CONFLICT M[<top_list>, ignition]: productions 2 and 3
+  CONFLICT M[<top_list>, bolted]: productions 2 and 3
+  CONFLICT M[<param_list>, rpm]: productions 18 and 19
+  CONFLICT M[<param_list>, fuel]: productions 18 and 19
+  CONFLICT M[<param_list>, car]: productions 18 and 19
+  CONFLICT M[<param_list>, convoy]: productions 18 and 19
+  CONFLICT M[<param_list>, ignition]: productions 18 and 19
+  CONFLICT M[<param>, rpm]: productions 20 and 21
+  CONFLICT M[<param>, fuel]: productions 20 and 21
+  CONFLICT M[<param>, car]: productions 20 and 21
+  CONFLICT M[<param>, convoy]: productions 20 and 21
+  CONFLICT M[<param>, ignition]: productions 20 and 21
+  CONFLICT M[<declarator_list>, IDENT]: productions 24 and 25
+  CONFLICT M[<declarator>, IDENT]: productions 26 and 27
+  CONFLICT M[<declarator>, IDENT]: productions 26 and 28
+  CONFLICT M[<declarator>, IDENT]: productions 26 and 29
+  CONFLICT M[<stmt_list>, rpm]: productions 31 and 32
+  CONFLICT M[<stmt_list>, fuel]: productions 31 and 32
+  CONFLICT M[<stmt_list>, car]: productions 31 and 32
+  CONFLICT M[<stmt_list>, convoy]: productions 31 and 32
+  CONFLICT M[<stmt_list>, ignition]: productions 31 and 32
+  CONFLICT M[<stmt_list>, IDENT]: productions 31 and 32
+  CONFLICT M[<stmt_list>, bolted]: productions 31 and 32
+  CONFLICT M[<stmt_list>, steer]: productions 31 and 32
+  CONFLICT M[<stmt_list>, gearbox]: productions 31 and 32
+  CONFLICT M[<stmt_list>, laps]: productions 31 and 32
+  CONFLICT M[<stmt_list>, cruise]: productions 31 and 32
+  CONFLICT M[<stmt_list>, rev]: productions 31 and 32
+  CONFLICT M[<stmt_list>, brake]: productions 31 and 32
+  CONFLICT M[<stmt_list>, bypass]: productions 31 and 32
+  CONFLICT M[<stmt_list>, exhaust]: productions 31 and 32
+  CONFLICT M[<stmt_list>, honk]: productions 31 and 32
+  CONFLICT M[<stmt_list>, refuel]: productions 31 and 32
+  CONFLICT M[<stmt>, IDENT]: productions 34 and 35
+  CONFLICT M[<lvalue>, IDENT]: productions 47 and 48
+  CONFLICT M[<if_stmt>, steer]: productions 56 and 57
+  CONFLICT M[<if_stmt>, steer]: productions 56 and 58
+  CONFLICT M[<gear_list>, gear]: productions 60 and 61
+  CONFLICT M[<for_init>, rpm]: productions 69 and 70
+  CONFLICT M[<for_init>, fuel]: productions 69 and 70
+  CONFLICT M[<for_init>, car]: productions 69 and 70
+  CONFLICT M[<for_init>, convoy]: productions 69 and 70
+  CONFLICT M[<for_init>, ignition]: productions 69 and 70
+  CONFLICT M[<return_stmt>, exhaust]: productions 76 and 77
+  CONFLICT M[<expr_list>, (]: productions 82 and 83
+  CONFLICT M[<expr_list>, rpm]: productions 82 and 83
+  CONFLICT M[<expr_list>, fuel]: productions 82 and 83
+  CONFLICT M[<expr_list>, car]: productions 82 and 83
+  CONFLICT M[<expr_list>, IDENT]: productions 82 and 83
+  CONFLICT M[<expr_list>, INT_LIT]: productions 82 and 83
+  CONFLICT M[<expr_list>, -]: productions 82 and 83
+  CONFLICT M[<expr_list>, CHAR_LIT]: productions 82 and 83
+  CONFLICT M[<expr_list>, not]: productions 82 and 83
+  CONFLICT M[<expr_list>, FLOAT_LIT]: productions 82 and 83
+  CONFLICT M[<expr_list>, STRING_LIT]: productions 82 and 83
+  CONFLICT M[<expr_list>, on]: productions 82 and 83
+  CONFLICT M[<expr_list>, off]: productions 82 and 83
+  CONFLICT M[<or_expr>, (]: productions 85 and 86
+  CONFLICT M[<or_expr>, rpm]: productions 85 and 86
+  CONFLICT M[<or_expr>, fuel]: productions 85 and 86
+  CONFLICT M[<or_expr>, car]: productions 85 and 86
+  CONFLICT M[<or_expr>, IDENT]: productions 85 and 86
+  CONFLICT M[<or_expr>, INT_LIT]: productions 85 and 86
+  CONFLICT M[<or_expr>, -]: productions 85 and 86
+  CONFLICT M[<or_expr>, CHAR_LIT]: productions 85 and 86
+  CONFLICT M[<or_expr>, not]: productions 85 and 86
+  CONFLICT M[<or_expr>, FLOAT_LIT]: productions 85 and 86
+  CONFLICT M[<or_expr>, STRING_LIT]: productions 85 and 86
+  CONFLICT M[<or_expr>, on]: productions 85 and 86
+  CONFLICT M[<or_expr>, off]: productions 85 and 86
+  CONFLICT M[<and_expr>, (]: productions 87 and 88
+  CONFLICT M[<and_expr>, rpm]: productions 87 and 88
+  CONFLICT M[<and_expr>, fuel]: productions 87 and 88
+  CONFLICT M[<and_expr>, car]: productions 87 and 88
+  CONFLICT M[<and_expr>, IDENT]: productions 87 and 88
+  CONFLICT M[<and_expr>, INT_LIT]: productions 87 and 88
+  CONFLICT M[<and_expr>, -]: productions 87 and 88
+  CONFLICT M[<and_expr>, CHAR_LIT]: productions 87 and 88
+  CONFLICT M[<and_expr>, not]: productions 87 and 88
+  CONFLICT M[<and_expr>, FLOAT_LIT]: productions 87 and 88
+  CONFLICT M[<and_expr>, STRING_LIT]: productions 87 and 88
+  CONFLICT M[<and_expr>, on]: productions 87 and 88
+  CONFLICT M[<and_expr>, off]: productions 87 and 88
+  CONFLICT M[<eq_expr>, (]: productions 89 and 90
+  CONFLICT M[<eq_expr>, rpm]: productions 89 and 90
+  CONFLICT M[<eq_expr>, fuel]: productions 89 and 90
+  CONFLICT M[<eq_expr>, car]: productions 89 and 90
+  CONFLICT M[<eq_expr>, IDENT]: productions 89 and 90
+  CONFLICT M[<eq_expr>, INT_LIT]: productions 89 and 90
+  CONFLICT M[<eq_expr>, -]: productions 89 and 90
+  CONFLICT M[<eq_expr>, CHAR_LIT]: productions 89 and 90
+  CONFLICT M[<eq_expr>, not]: productions 89 and 90
+  CONFLICT M[<eq_expr>, FLOAT_LIT]: productions 89 and 90
+  CONFLICT M[<eq_expr>, STRING_LIT]: productions 89 and 90
+  CONFLICT M[<eq_expr>, on]: productions 89 and 90
+  CONFLICT M[<eq_expr>, off]: productions 89 and 90
+  CONFLICT M[<rel_expr>, (]: productions 93 and 94
+  CONFLICT M[<rel_expr>, rpm]: productions 93 and 94
+  CONFLICT M[<rel_expr>, fuel]: productions 93 and 94
+  CONFLICT M[<rel_expr>, car]: productions 93 and 94
+  CONFLICT M[<rel_expr>, IDENT]: productions 93 and 94
+  CONFLICT M[<rel_expr>, INT_LIT]: productions 93 and 94
+  CONFLICT M[<rel_expr>, -]: productions 93 and 94
+  CONFLICT M[<rel_expr>, CHAR_LIT]: productions 93 and 94
+  CONFLICT M[<rel_expr>, not]: productions 93 and 94
+  CONFLICT M[<rel_expr>, FLOAT_LIT]: productions 93 and 94
+  CONFLICT M[<rel_expr>, STRING_LIT]: productions 93 and 94
+  CONFLICT M[<rel_expr>, on]: productions 93 and 94
+  CONFLICT M[<rel_expr>, off]: productions 93 and 94
+  CONFLICT M[<add_expr>, (]: productions 99 and 100
+  CONFLICT M[<add_expr>, rpm]: productions 99 and 100
+  CONFLICT M[<add_expr>, fuel]: productions 99 and 100
+  CONFLICT M[<add_expr>, car]: productions 99 and 100
+  CONFLICT M[<add_expr>, IDENT]: productions 99 and 100
+  CONFLICT M[<add_expr>, INT_LIT]: productions 99 and 100
+  CONFLICT M[<add_expr>, -]: productions 99 and 100
+  CONFLICT M[<add_expr>, CHAR_LIT]: productions 99 and 100
+  CONFLICT M[<add_expr>, not]: productions 99 and 100
+  CONFLICT M[<add_expr>, FLOAT_LIT]: productions 99 and 100
+  CONFLICT M[<add_expr>, STRING_LIT]: productions 99 and 100
+  CONFLICT M[<add_expr>, on]: productions 99 and 100
+  CONFLICT M[<add_expr>, off]: productions 99 and 100
+  CONFLICT M[<mul_expr>, (]: productions 103 and 104
+  CONFLICT M[<mul_expr>, rpm]: productions 103 and 104
+  CONFLICT M[<mul_expr>, fuel]: productions 103 and 104
+  CONFLICT M[<mul_expr>, car]: productions 103 and 104
+  CONFLICT M[<mul_expr>, IDENT]: productions 103 and 104
+  CONFLICT M[<mul_expr>, INT_LIT]: productions 103 and 104
+  CONFLICT M[<mul_expr>, -]: productions 103 and 104
+  CONFLICT M[<mul_expr>, CHAR_LIT]: productions 103 and 104
+  CONFLICT M[<mul_expr>, not]: productions 103 and 104
+  CONFLICT M[<mul_expr>, FLOAT_LIT]: productions 103 and 104
+  CONFLICT M[<mul_expr>, STRING_LIT]: productions 103 and 104
+  CONFLICT M[<mul_expr>, on]: productions 103 and 104
+  CONFLICT M[<mul_expr>, off]: productions 103 and 104
+  CONFLICT M[<primary>, IDENT]: productions 111 and 112
+  CONFLICT M[<primary>, IDENT]: productions 111 and 113
+  <program>
+        1 on engine rpm fuel car convoy ignition bolted $    (<program> ::= <top_list>)
+  <top_list>
+        2 on engine rpm fuel car convoy ignition bolted    (<top_list> ::= <top_list> <top_item>)
+        3 on engine rpm fuel car convoy ignition bolted $    (<top_list> ::= ε)
+  <top_item>
+        4 on engine    (<top_item> ::= <func_def>)
+        5 on rpm fuel car convoy ignition bolted    (<top_item> ::= <var_decl>)
+  <func_def>
+        6 on engine    (<func_def> ::= "engine" <ret_type> <func_name> "(" <params> ")" <block>)
+  <var_decl>
+       22 on rpm fuel car convoy ignition    (<var_decl> ::= <type> <declarator_list> ";")
+       23 on bolted    (<var_decl> ::= "bolted" <type> <declarator_list> ";")
+  <ret_type>
+        7 on rpm fuel car convoy ignition    (<ret_type> ::= <type>)
+        8 on neutral    (<ret_type> ::= "neutral")
+  <func_name>
+       14 on IDENT    (<func_name> ::= IDENT)
+       15 on ignite    (<func_name> ::= "ignite")
+  <params>
+       16 on rpm fuel car convoy ignition    (<params> ::= <param_list>)
+       17 on )    (<params> ::= ε)
+  <block>
+       30 on {    (<block> ::= "{" <stmt_list> "}")
+  <type>
+        9 on rpm    (<type> ::= "rpm")
+       10 on fuel    (<type> ::= "fuel")
+       11 on car    (<type> ::= "car")
+       12 on convoy    (<type> ::= "convoy")
+       13 on ignition    (<type> ::= "ignition")
+  <param_list>
+       18 on rpm fuel car convoy ignition    (<param_list> ::= <param_list> "," <param>)
+       19 on rpm fuel car convoy ignition    (<param_list> ::= <param>)
+  <param>
+       20 on rpm fuel car convoy ignition    (<param> ::= <type> IDENT)
+       21 on rpm fuel car convoy ignition    (<param> ::= <type> IDENT "[" "]")
+  <declarator_list>
+       24 on IDENT    (<declarator_list> ::= <declarator_list> "," <declarator>)
+       25 on IDENT    (<declarator_list> ::= <declarator>)
+  <declarator>
+       26 on IDENT    (<declarator> ::= IDENT)
+       27 on IDENT    (<declarator> ::= IDENT "=" <expr>)
+       28 on (never)    (<declarator> ::= IDENT "[" INT_LIT "]")
+       29 on (never)    (<declarator> ::= IDENT "[" INT_LIT "]" "=" "{" <expr_list> "}")
+  <expr>
+       84 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<expr> ::= <or_expr>)
+  <expr_list>
+       82 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<expr_list> ::= <expr_list> "," <expr>)
+       83 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<expr_list> ::= <expr>)
+  <stmt_list>
+       31 on rpm fuel car convoy ignition IDENT bolted steer gearbox laps cruise rev brake bypass exhaust honk refuel    (<stmt_list> ::= <stmt_list> <stmt>)
+       32 on rpm fuel car convoy ignition IDENT bolted } steer gearbox gear idle laps cruise rev brake bypass exhaust honk refuel    (<stmt_list> ::= ε)
+  <stmt>
+       33 on rpm fuel car convoy ignition bolted    (<stmt> ::= <var_decl>)
+       34 on IDENT    (<stmt> ::= <assign_stmt> ";")
+       35 on IDENT    (<stmt> ::= <call_stmt>)
+       36 on steer    (<stmt> ::= <if_stmt>)
+       37 on gearbox    (<stmt> ::= <switch_stmt>)
+       38 on laps    (<stmt> ::= <for_stmt>)
+       39 on cruise    (<stmt> ::= <while_stmt>)
+       40 on rev    (<stmt> ::= <do_while_stmt>)
+       41 on brake    (<stmt> ::= <break_stmt>)
+       42 on bypass    (<stmt> ::= <continue_stmt>)
+       43 on exhaust    (<stmt> ::= <return_stmt>)
+       44 on honk    (<stmt> ::= <output_stmt>)
+       45 on refuel    (<stmt> ::= <input_stmt>)
+  <assign_stmt>
+       46 on IDENT    (<assign_stmt> ::= <lvalue> <assign_op> <expr>)
+  <call_stmt>
+       55 on IDENT    (<call_stmt> ::= IDENT "(" <args> ")" ";")
+  <if_stmt>
+       56 on steer    (<if_stmt> ::= "steer" "(" <expr> ")" <block>)
+       57 on steer    (<if_stmt> ::= "steer" "(" <expr> ")" <block> "detour" <block>)
+       58 on (never)    (<if_stmt> ::= "steer" "(" <expr> ")" <block> "detour" <if_stmt>)
+  <switch_stmt>
+       59 on gearbox    (<switch_stmt> ::= "gearbox" "(" <expr> ")" "{" <gear_list> <idle_opt> "}")
+  <for_stmt>
+       68 on laps    (<for_stmt> ::= "laps" "(" <for_init> ";" <expr> ";" <assign_stmt> ")" <block>)
+  <while_stmt>
+       72 on cruise    (<while_stmt> ::= "cruise" "(" <expr> ")" <block>)
+  <do_while_stmt>
+       73 on rev    (<do_while_stmt> ::= "rev" <block> "cruise" "(" <expr> ")" ";")
+  <break_stmt>
+       74 on brake    (<break_stmt> ::= "brake" ";")
+  <continue_stmt>
+       75 on bypass    (<continue_stmt> ::= "bypass" ";")
+  <return_stmt>
+       76 on exhaust    (<return_stmt> ::= "exhaust" <expr> ";")
+       77 on exhaust    (<return_stmt> ::= "exhaust" ";")
+  <output_stmt>
+       78 on honk    (<output_stmt> ::= "honk" "(" <expr_list> ")" ";")
+  <input_stmt>
+       79 on refuel    (<input_stmt> ::= "refuel" "(" <lvalue> ")" ";")
+  <lvalue>
+       47 on IDENT    (<lvalue> ::= IDENT)
+       48 on IDENT    (<lvalue> ::= IDENT "[" <expr> "]")
+  <assign_op>
+       49 on =    (<assign_op> ::= "=")
+       50 on +=    (<assign_op> ::= "+=")
+       51 on -=    (<assign_op> ::= "-=")
+       52 on *=    (<assign_op> ::= "*=")
+       53 on /=    (<assign_op> ::= "/=")
+       54 on %=    (<assign_op> ::= "%=")
+  <args>
+       80 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<args> ::= <expr_list>)
+       81 on )    (<args> ::= ε)
+  <gear_list>
+       60 on gear    (<gear_list> ::= <gear_list> <gear_clause>)
+       61 on } gear idle    (<gear_list> ::= ε)
+  <idle_opt>
+       66 on idle    (<idle_opt> ::= "idle" ":" <stmt> <stmt_list>)
+       67 on }    (<idle_opt> ::= ε)
+  <gear_clause>
+       62 on gear    (<gear_clause> ::= "gear" <label> ":" <stmt> <stmt_list>)
+  <label>
+       63 on INT_LIT    (<label> ::= INT_LIT)
+       64 on -    (<label> ::= "-" INT_LIT)
+       65 on CHAR_LIT    (<label> ::= CHAR_LIT)
+  <for_init>
+       69 on rpm fuel car convoy ignition    (<for_init> ::= <type> IDENT)
+       70 on rpm fuel car convoy ignition    (<for_init> ::= <type> IDENT "=" <expr>)
+       71 on IDENT    (<for_init> ::= <assign_stmt>)
+  <or_expr>
+       85 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<or_expr> ::= <or_expr> "or" <and_expr>)
+       86 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<or_expr> ::= <and_expr>)
+  <and_expr>
+       87 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<and_expr> ::= <and_expr> "and" <eq_expr>)
+       88 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<and_expr> ::= <eq_expr>)
+  <eq_expr>
+       89 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<eq_expr> ::= <rel_expr> <eq_op> <rel_expr>)
+       90 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<eq_expr> ::= <rel_expr>)
+  <rel_expr>
+       93 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<rel_expr> ::= <add_expr> <rel_op> <add_expr>)
+       94 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<rel_expr> ::= <add_expr>)
+  <eq_op>
+       91 on ==    (<eq_op> ::= "==")
+       92 on !=    (<eq_op> ::= "!=")
+  <add_expr>
+       99 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<add_expr> ::= <add_expr> <add_op> <mul_expr>)
+      100 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<add_expr> ::= <mul_expr>)
+  <rel_op>
+       95 on <    (<rel_op> ::= "<")
+       96 on <=    (<rel_op> ::= "<=")
+       97 on >    (<rel_op> ::= ">")
+       98 on >=    (<rel_op> ::= ">=")
+  <add_op>
+      101 on +    (<add_op> ::= "+")
+      102 on -    (<add_op> ::= "-")
+  <mul_expr>
+      103 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<mul_expr> ::= <mul_expr> <mul_op> <unary_expr>)
+      104 on ( rpm fuel car IDENT INT_LIT - CHAR_LIT not FLOAT_LIT STRING_LIT on off    (<mul_expr> ::= <unary_expr>)
+  <mul_op>
+      105 on *    (<mul_op> ::= "*")
+      106 on /    (<mul_op> ::= "/")
+      107 on %    (<mul_op> ::= "%")
+  <unary_expr>
+      108 on -    (<unary_expr> ::= "-" <unary_expr>)
+      109 on not    (<unary_expr> ::= "not" <unary_expr>)
+      110 on ( rpm fuel car IDENT INT_LIT CHAR_LIT FLOAT_LIT STRING_LIT on off    (<unary_expr> ::= <primary>)
+  <primary>
+      111 on IDENT    (<primary> ::= IDENT)
+      112 on IDENT    (<primary> ::= IDENT "[" <expr> "]")
+      113 on (never)    (<primary> ::= IDENT "(" <args> ")")
+      114 on rpm fuel car    (<primary> ::= <cast_type> "(" <expr> ")")
+      115 on (    (<primary> ::= "(" <expr> ")")
+      116 on INT_LIT CHAR_LIT FLOAT_LIT STRING_LIT on off    (<primary> ::= <literal>)
+  <cast_type>
+      117 on rpm    (<cast_type> ::= "rpm")
+      118 on fuel    (<cast_type> ::= "fuel")
+      119 on car    (<cast_type> ::= "car")
+  <literal>
+      120 on INT_LIT    (<literal> ::= INT_LIT)
+      121 on FLOAT_LIT    (<literal> ::= FLOAT_LIT)
+      122 on CHAR_LIT    (<literal> ::= CHAR_LIT)
+      123 on STRING_LIT    (<literal> ::= STRING_LIT)
+      124 on on    (<literal> ::= "on")
+      125 on off    (<literal> ::= "off")
+  142 conflicts: the grammar is NOT LL(1)
+

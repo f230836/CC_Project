@@ -1,0 +1,5 @@
+tools/grammar_lab/expr.bnf
+--parse
+( IDENT - IDENT ) / IDENT
+--with
+clr

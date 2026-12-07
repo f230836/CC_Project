@@ -1,0 +1,13 @@
+# Phase 5 adversarial: convoy and car constants with escapes are printed
+# back in source form in the TAC listing; an empty convoy; ignition values as
+# conditions and as stored values.
+engine neutral ignite() {
+    convoy tab = "a\tb";
+    convoy quote = "say \"hi\"\n";
+    convoy empty = "";
+    car slash = '\\';
+    car apostrophe = '\'';
+    ignition flag = tab == quote;
+    steer (flag) { honk("same"); }
+    honk(tab, quote, empty, slash, apostrophe);
+}

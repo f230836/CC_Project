@@ -1,0 +1,13 @@
+# Phase 7 adversarial: exactly the call-depth limit. ignite is call 1, so
+# down(999) reaches 1000 active TORQUE calls, which is allowed (one more is
+# a stack overflow, see tests/invalid/run_stack_overflow.trq).
+engine rpm down(rpm n) {
+    steer (n == 1) {
+        exhaust 1;
+    }
+    exhaust down(n - 1) + 1;
+}
+
+engine neutral ignite() {
+    honk(down(999));                  # 999
+}

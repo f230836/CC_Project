@@ -1,0 +1,51 @@
+Program @1:1
+  VarDecl bolted rpm @3:1
+    Declarator TANK_SIZE [global 0] @3:12
+      init: IntLit 30 : rpm = 30 @3:24
+  VarDecl fuel @4:1
+    Declarator spread [global 1] @4:6
+      init: Unary - : fuel = -0.5 @4:15
+        FloatLit 0.5 : fuel = 0.5 @4:16
+    Declarator drift [global 2] @4:21
+  VarDecl convoy @5:1
+    Declarator names[3] [global 3] @5:8
+      element: StringLit "Ace" : convoy @5:20
+      element: StringLit "Viper" : convoy @5:27
+  VarDecl ignition @6:1
+    Declarator started [global 4] @6:10
+  FuncDef count -> rpm [count$Rr] @8:12
+    param: Param rpm tyres[] [param 0] @8:22
+    param: Param rpm size [param 1] @8:35
+    body: Block @8:41
+      Return @9:5
+        value: VarRef size : rpm [param 1] @9:13
+  FuncDef scale -> fuel [scale$f] @12:13
+    param: Param fuel value [param 0] @12:24
+    body: Block @12:31
+      Return @13:5
+        value: Binary * : fuel @13:19
+          left: VarRef value : fuel [param 0] @13:13
+          right: FloatLit 2.0 : fuel = 2.0 @13:21
+  FuncDef nothing -> neutral [nothing$] @16:16
+    body: Block (empty) @16:26
+  FuncDef first -> car [first$vci] @19:12
+    param: Param convoy word [param 0] @19:25
+    param: Param car fallback [param 1] @19:35
+    param: Param ignition use [param 2] @19:54
+    body: Block @19:59
+      Return @20:5
+        value: VarRef fallback : car [param 1] @20:13
+  FuncDef ignite -> neutral [ignite$] @23:16
+    body: Block @23:25
+      VarDecl rpm @24:5
+        Declarator tyres[3] [local 0] @24:9
+          element: IntLit 1 : rpm = 1 @24:21
+          element: IntLit 2 : rpm = 2 @24:24
+          element: IntLit 3 : rpm = 3 @24:27
+      Honk @25:5
+        arg: Call count : rpm [count$Rr] @25:10
+          arg: VarRef tyres : rpm[] [local 0] @25:16
+          arg: IntLit 3 : rpm = 3 @25:23
+  VarDecl rpm @28:1
+    Declarator late_global [global 5] @28:5
+      init: IntLit 7 : rpm = 7 @28:19

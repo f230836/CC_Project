@@ -1,0 +1,37 @@
+# Mandatory construct: SWITCH-CASE with DEFAULT
+#   gearbox = switch   gear = case   idle = default
+# There is no fall-through: each gear runs its own statements, then leaves.
+engine convoy rank(car grade) {
+    gearbox (grade) {
+        gear 'A': exhaust "Expert";
+        gear 'B': exhaust "Racer";
+        idle:     exhaust "Rookie";
+    }
+}
+
+engine neutral ignite() {
+    honk(rank('A'));
+    honk(rank('B'));
+    honk(rank('Z'));
+
+    rpm tanks[4] = {-1, 0, 15, 30};
+    laps (rpm i = 0; i < 4; i += 1) {
+        gearbox (tanks[i]) {
+            gear -1: honk(tanks[i], ": stalled");
+            gear 0:  honk(tanks[i], ": empty");
+            gear 30: honk(tanks[i], ": full");
+                     honk("   (no fall-through after this clause)");
+            idle:    honk(tanks[i], ": partial");
+        }
+    }
+}
+
+# Expected output:
+# Expert
+# Racer
+# Rookie
+# -1: stalled
+# 0: empty
+# 15: partial
+# 30: full
+#    (no fall-through after this clause)

@@ -1,0 +1,48 @@
+Symbol table (14 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  classify         function      (fuel) -> neutral                classify$f     3:16  (frame size 1)
+  ignite           function      () -> neutral                    ignite$        13:16  (frame size 2)
+
+scope 1: function classify(fuel)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  size             param         fuel                             frame 0        3:30
+
+scope 2: steer block @4:26  (level 2, inside scope 1)
+  (no symbols)
+
+scope 3: steer block @6:35  (level 2, inside scope 1)
+  (no symbols)
+
+scope 4: detour block @8:14  (level 2, inside scope 1)
+  (no symbols)
+
+scope 5: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  tank             local var     rpm                              frame 0        14:9
+  started          local var     ignition                         frame 1        30:14
+
+scope 6: steer block @16:22  (level 2, inside scope 5)
+  (no symbols)
+
+scope 7: steer block @20:23  (level 2, inside scope 5)
+  (no symbols)
+
+scope 8: detour block @22:14  (level 2, inside scope 5)
+  (no symbols)
+
+scope 9: steer block @31:21  (level 2, inside scope 5)
+  (no symbols)
+
+scope 10: steer block @32:26  (level 3, inside scope 9)
+  (no symbols)
+
+scope 11: steer block @33:30  (level 4, inside scope 10)
+  (no symbols)
+
+scope 12: detour block @35:22  (level 4, inside scope 10)
+  (no symbols)
+
+scope 13: detour block @39:14  (level 2, inside scope 5)
+  (no symbols)

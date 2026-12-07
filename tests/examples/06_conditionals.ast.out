@@ -1,0 +1,79 @@
+Program @1:1
+  FuncDef classify -> neutral [classify$f] @3:16
+    param: Param fuel size [param 0] @3:30
+    body: Block @3:36
+      If @4:5
+        condition: Binary >= : ignition @4:17
+          left: VarRef size : fuel [param 0] @4:12
+          right: FloatLit 7.62 : fuel = 7.62 @4:20
+        then: Block @4:26
+          Honk @5:9
+            arg: VarRef size : fuel [param 0] @5:14
+            arg: StringLit ": truck" : convoy @5:20
+        else: If @6:14
+          condition: Binary >= : ignition @6:26
+            left: VarRef size : fuel [param 0] @6:21
+            right: FloatLit 5.56 : fuel = 5.56 @6:29
+          then: Block @6:35
+            Honk @7:9
+              arg: VarRef size : fuel [param 0] @7:14
+              arg: StringLit ": sedan" : convoy @7:20
+          else: Block @8:14
+            Honk @9:9
+              arg: VarRef size : fuel [param 0] @9:14
+              arg: StringLit ": scooter" : convoy @9:20
+  FuncDef ignite -> neutral [ignite$] @13:16
+    body: Block @13:25
+      VarDecl rpm @14:5
+        Declarator tank [local 0] @14:9
+          init: IntLit 4 : rpm = 4 @14:16
+      If @16:5
+        condition: Binary > : ignition @16:17
+          left: VarRef tank : rpm [local 0] @16:12
+          right: IntLit 0 : rpm = 0 @16:19
+        then: Block @16:22
+          Honk @17:9
+            arg: StringLit "Ready to drive" : convoy @17:14
+      If @20:5
+        condition: Binary > : ignition @20:17
+          left: VarRef tank : rpm [local 0] @20:12
+          right: IntLit 10 : rpm = 10 @20:19
+        then: Block @20:23
+          Honk @21:9
+            arg: StringLit "Plenty of fuel" : convoy @21:14
+        else: Block @22:14
+          Honk @23:9
+            arg: StringLit "Low fuel" : convoy @23:14
+      CallStmt @26:5
+        Call classify : neutral [classify$f] @26:5
+          arg: FloatLit 7.62 : fuel = 7.62 @26:14
+      CallStmt @27:5
+        Call classify : neutral [classify$f] @27:5
+          arg: FloatLit 5.56 : fuel = 5.56 @27:14
+      CallStmt @28:5
+        Call classify : neutral [classify$f] @28:5
+          arg: FloatLit 4.6 : fuel = 4.6 @28:14
+      VarDecl ignition @30:5
+        Declarator started [local 1] @30:14
+          init: BoolLit on : ignition = on @30:24
+      If @31:5
+        condition: VarRef started : ignition [local 1] @31:12
+        then: Block @31:21
+          If @32:9
+            condition: Binary > : ignition @32:21
+              left: VarRef tank : rpm [local 0] @32:16
+              right: IntLit 0 : rpm = 0 @32:23
+            then: Block @32:26
+              If @33:13
+                condition: Binary < : ignition @33:25
+                  left: VarRef tank : rpm [local 0] @33:20
+                  right: IntLit 5 : rpm = 5 @33:27
+                then: Block @33:30
+                  Honk @34:17
+                    arg: StringLit "Started, fuelled, refuel soon" : convoy @34:22
+                else: Block @35:22
+                  Honk @36:17
+                    arg: StringLit "Started and fuelled" : convoy @36:22
+        else: Block @39:14
+          Honk @40:9
+            arg: StringLit "Ignition off" : convoy @40:14

@@ -1,0 +1,3 @@
+tests/invalid/tac_on_error.trq:4:13: error[SEM]: cannot initialize rpm 'a' with a value of type convoy
+tests/invalid/tac_on_error.trq:5:10: error[SEM]: 'missing' is not declared
+trqc: 2 errors; stopped after semantic analysis

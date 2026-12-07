@@ -1,0 +1,5 @@
+tests/invalid/syn_gearbox_errors.trq:6:17: error[SYN]: expected a statement (every clause needs at least one), found 'gear'
+tests/invalid/syn_gearbox_errors.trq:7:14: error[SYN]: expected a gear label (an integer or character literal), found 'code'
+tests/invalid/syn_gearbox_errors.trq:10:9: error[SYN]: 'idle:' must be the last clause of a gearbox
+tests/invalid/syn_gearbox_errors.trq:11:9: error[SYN]: a gearbox can have only one 'idle:' clause
+trqc: 4 errors; stopped after syntax analysis

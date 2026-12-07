@@ -1,0 +1,14 @@
+# Phase 4 demo: DAGs of expressions (trqc --dag). Repeated subexpressions
+# become one shared DAG node; calls are never shared (side effects).
+engine rpm twice(rpm v) {
+    exhaust v * 2;
+}
+
+engine neutral ignite() {
+    rpm a = 3, b = 4;
+    rpm x = (a + b) * (a + b);           # (a + b) is built once and used twice
+    rpm arr[3] = {1, 2, 3};
+    arr[a - b + 4] = arr[a - b + 4] + a * b - a * b;   # the index and a * b are shared
+    fuel c = a + 0.5;                   # the rpm side is widened first
+    honk(twice(a) + twice(a), x, c);       # two separate call nodes
+}

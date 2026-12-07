@@ -1,0 +1,8 @@
+tests/invalid/sem_no_cascade.trq:9:14: error[SEM]: 'missing' is not declared
+tests/invalid/sem_no_cascade.trq:9:39: error[SEM]: 'missing' is not declared
+tests/invalid/sem_no_cascade.trq:10:13: error[SEM]: 'ghost' is not declared
+tests/invalid/sem_no_cascade.trq:10:33: error[SEM]: 'ghost' is not declared
+tests/invalid/sem_no_cascade.trq:11:20: error[SEM]: 'ghost' is not declared
+tests/invalid/sem_no_cascade.trq:13:14: error[SEM]: cannot convert convoy to rpm
+tests/invalid/sem_no_cascade.trq:14:9: error[SEM]: no matching function for call twice(fuel)
+trqc: 7 errors; stopped after semantic analysis

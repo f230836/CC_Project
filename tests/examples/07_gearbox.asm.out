@@ -1,0 +1,151 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function rank$c  (1 param, 1 frame slot: 1 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LD      R0, [fp+0]             2  1: if grade == 'A' goto L3
+     1  LDC     R1, 'A'                2  
+     2  BEQ     R0, R1, 7              2  
+     3  LD      R0, [fp+0]             2  2: if grade == 'B' goto L4
+     4  LDC     R1, 'B'                2  
+     5  BEQ     R0, R1, 9              2  
+     6  JMP     11                     2  3: goto L2
+  L3:
+     7  LDC     R0, "Expert"           2  5: return "Expert"
+     8  RET     R0                     1  
+  L4:
+     9  LDC     R0, "Racer"            2  7: return "Racer"
+    10  RET     R0                     1  
+  L2:
+    11  LDC     R0, "Rookie"           2  9: return "Rookie"
+    12  RET     R0                     1  
+  register allocation (value -> registers it was given):
+    grade -> R0
+  loads 7, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 23 before peephole, 23 after (13 -> 13 instructions)
+
+function ignite$  (0 params, 11 frame slots: 2 for variables + 9 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 'A'                2  1: param 'A'
+     1  ARG     R0                     1  
+     2  CALL    R0, rank$c, 1          2  2: t1 = call rank$c, 1
+     3  PRINT   R0                     1  3: print t1
+     4  PRINTLN                        1  4: println
+     5  LDC     R1, 'B'                2  5: param 'B'
+     6  ARG     R1                     1  
+     7  CALL    R0, rank$c, 1          2  6: t2 = call rank$c, 1
+     8  PRINT   R0                     1  7: print t2
+     9  PRINTLN                        1  8: println
+    10  LDC     R1, 'Z'                2  9: param 'Z'
+    11  ARG     R1                     1  
+    12  CALL    R0, rank$c, 1          2  10: t3 = call rank$c, 1
+    13  PRINT   R0                     1  11: print t3
+    14  PRINTLN                        1  12: println
+    15  ANEW    [fp+0], 4 x rpm        3  13: array tanks[4]
+    16  LD      R1, [fp+0]             2  14: tanks[0] = -1
+    17  LDC     R2, 0                  2  
+    18  LDC     R3, -1                 2  
+    19  AST     R1[R2], R3             2  
+    20  LDC     R4, 1                  2  15: tanks[1] = 0
+    21  AST     R1[R4], R2             2  
+    22  LDC     R5, 2                  2  16: tanks[2] = 15
+    23  LDC     R6, 15                 2  
+    24  AST     R1[R5], R6             2  
+    25  LDC     R7, 3                  2  17: tanks[3] = 30
+    26  LDC     R0, 30                 2  
+    27  AST     R1[R7], R0             2  
+    28  ST      [fp+1], R2             2  18: i = 0
+  L5:
+    29  LD      R0, [fp+1]             2  20: if i >= 4 goto L7
+    30  LDC     R1, 4                  2  
+    31  BGE     R0, R1, 83             2  
+    32  LD      R0, [fp+0]             2  21: t5 = tanks[i]
+    33  LD      R1, [fp+1]             2  
+    34  ALD     R2, R0[R1]             2  
+    35  LDC     R3, -1                 2  22: if t5 == -1 goto L10
+    36  ST      [fp+6], R2             2  
+    37  BEQ     R2, R3, 45             2  
+    38  LD      R0, [fp+6]             2  23: if t5 == 0 goto L11
+    39  LDC     R1, 0                  2  
+    40  BEQ     R0, R1, 53             2  
+    41  LD      R0, [fp+6]             2  24: if t5 == 30 goto L12
+    42  LDC     R1, 30                 2  
+    43  BEQ     R0, R1, 61             2  
+    44  JMP     72                     2  25: goto L9
+  L10:
+    45  LD      R0, [fp+0]             2  27: t6 = tanks[i]
+    46  LD      R1, [fp+1]             2  
+    47  ALD     R2, R0[R1]             2  
+    48  PRINT   R2                     1  28: print t6
+    49  LDC     R3, ": stalled"        2  29: print ": stalled"
+    50  PRINT   R3                     1  
+    51  PRINTLN                        1  30: println
+    52  JMP     79                     2  31: goto L8
+  L11:
+    53  LD      R0, [fp+0]             2  33: t7 = tanks[i]
+    54  LD      R1, [fp+1]             2  
+    55  ALD     R2, R0[R1]             2  
+    56  PRINT   R2                     1  34: print t7
+    57  LDC     R3, ": empty"          2  35: print ": empty"
+    58  PRINT   R3                     1  
+    59  PRINTLN                        1  36: println
+    60  JMP     79                     2  37: goto L8
+  L12:
+    61  LD      R0, [fp+0]             2  39: t8 = tanks[i]
+    62  LD      R1, [fp+1]             2  
+    63  ALD     R2, R0[R1]             2  
+    64  PRINT   R2                     1  40: print t8
+    65  LDC     R3, ": full"           2  41: print ": full"
+    66  PRINT   R3                     1  
+    67  PRINTLN                        1  42: println
+    68  LDC     R4, "   (no fall-through afte..."   2  43: print "   (no fall-through afte..."
+    69  PRINT   R4                     1  
+    70  PRINTLN                        1  44: println
+    71  JMP     79                     2  45: goto L8
+  L9:
+    72  LD      R0, [fp+0]             2  47: t9 = tanks[i]
+    73  LD      R1, [fp+1]             2  
+    74  ALD     R2, R0[R1]             2  
+    75  PRINT   R2                     1  48: print t9
+    76  LDC     R3, ": partial"        2  49: print ": partial"
+    77  PRINT   R3                     1  
+    78  PRINTLN                        1  50: println
+  L8:
+    79  LD      R0, [fp+1]             2  52: i = i + 1
+    80  ADDI    R1, R0, #1             2  
+    81  ST      [fp+1], R1             2  53: goto L5
+    82  JMP     29                     2  
+  L7:
+    83  RET                            1  55: return
+  register allocation (value -> registers it was given):
+    tanks -> R0, R1
+    i -> R0, R1, R2
+    t1 -> R0
+    t2 -> R0
+    t3 -> R0
+    t5 -> R0, R2
+    t6 -> R2
+    t7 -> R2
+    t8 -> R2
+    t9 -> R2
+  loads 34, stores 3, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 145 before peephole, 145 after (84 -> 84 instructions)
+
+program cost: 171 before peephole, 171 after

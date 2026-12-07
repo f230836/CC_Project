@@ -1,0 +1,4 @@
+tests/invalid/syn_chained_comparison.trq:6:16: error[SYN]: comparisons cannot be chained: '<' after '<' (use 'and' to combine them)
+tests/invalid/syn_chained_comparison.trq:7:17: error[SYN]: comparisons cannot be chained: '!=' after '==' (use 'and' to combine them)
+tests/invalid/syn_chained_comparison.trq:9:21: error[SYN]: comparisons cannot be chained: '>=' after '<=' (use 'and' to combine them)
+trqc: 3 errors; stopped after syntax analysis

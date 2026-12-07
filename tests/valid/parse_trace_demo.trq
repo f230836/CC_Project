@@ -1,0 +1,9 @@
+# Small program for the --parse-trace demo (docs/phase3_parser.md).
+engine neutral ignite() {
+    rpm x = 2 + 3 * 4;
+    steer (x > 1) {
+        honk(x);
+    } detour {
+        x -= 1;
+    }
+}

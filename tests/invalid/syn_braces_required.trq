@@ -1,0 +1,11 @@
+# Blocks need braces (that is how TORQUE removes the dangling-else
+# problem): an steer, detour or loop body without '{' is a syntax error, and a
+# 'detour' cannot appear on its own.
+engine neutral ignite() {
+    ignition a = on, b = off;
+    steer (a) steer (b) { honk(1); } detour { honk(2); }
+    steer (a) honk(3);
+    detour { honk(4); }
+    cruise (a) honk(5);
+    honk("after the errors");
+}

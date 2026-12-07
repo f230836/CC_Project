@@ -1,0 +1,51 @@
+# Phase 4: function argument and return type validation, overloading errors.
+engine rpm sum(rpm a, rpm b) {
+    exhaust a + b;
+}
+
+engine fuel sum(rpm a, rpm b) {    # error: differs only in return type (line 6)
+    exhaust 1.0;
+}
+
+engine neutral pair(rpm a, fuel b) {
+    honk(a, b);
+}
+
+engine neutral pair(fuel a, rpm b) {
+    honk(a, b);
+}
+
+engine neutral total(rpm values[]) {
+    honk(values[0]);
+}
+
+engine rpm noreturn(rpm v) {          # error: no 'exhaust' on every path (line 22)
+    steer (v > 0) {
+        exhaust 1;
+    }
+}
+
+engine neutral says() {
+    exhaust 5;                              # error: a neutral function returns a value (line 29)
+}
+
+engine rpm needs() {
+    exhaust;                                # error: 'exhaust' needs a value (line 33)
+}
+
+engine rpm wrongtype() {
+    exhaust "text";                         # error: convoy returned from a rpm function (line 37)
+}
+
+engine neutral ignite() {
+    fuel prices[2];
+    rpm counts[2];
+    honk(sum(1));                          # error: wrong argument count (line 43)
+    honk(sum(1, "two"));                   # error: no matching function (line 44)
+    pair(1, 1);                            # error: ambiguous (two widenings tie) (line 45)
+    pair(1, 2.5);                          # ok: exact match
+    honk(says());                          # error: neutral has no value (line 47)
+    total(prices);                         # error: fuel[] is not rpm[] (line 48)
+    total(5);                              # error: scalar given for an array parameter (line 49)
+    total(counts);                         # ok
+}

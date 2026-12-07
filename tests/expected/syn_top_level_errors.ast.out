@@ -1,0 +1,6 @@
+tests/invalid/syn_top_level_errors.trq:4:1: error[SYN]: expected a function definition ('engine') or a global declaration, found 'honk'
+tests/invalid/syn_top_level_errors.trq:5:26: error[SYN]: expected a type ('rpm', 'fuel', 'car', 'convoy' or 'ignition'), found ')'
+tests/invalid/syn_top_level_errors.trq:9:8: error[SYN]: expected a return type (a type or 'neutral'), found 'f'
+tests/invalid/syn_top_level_errors.trq:13:5: error[SYN]: expected a statement, found 'ignite'
+tests/invalid/syn_top_level_errors.trq:15:1: error[SYN]: expected a function definition ('engine') or a global declaration, found '}'
+trqc: 5 errors; stopped after syntax analysis

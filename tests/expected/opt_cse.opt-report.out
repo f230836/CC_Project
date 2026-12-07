@@ -1,0 +1,52 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 18 -> 14 instructions
+  original TAC                                   | optimized TAC
+     1  x = 0                                    |    1  x = read rpm
+     2  y = 0                                    |    2  y = read rpm
+     3  x = read rpm                             |    3  t1 = x + y
+     4  y = read rpm                             |    4  first = t1 * t1
+     5  t1 = x + y                               |    5  second = t1 - 1
+     6  t2 = x + y                               |    6  x = x + 1
+     7  first = t1 * t2                          |    7  third = x + y
+     8  t3 = x + y                               |    8  print first
+     9  second = t3 - 1                          |    9  print " "
+    10  x = x + 1                                |   10  print second
+    11  third = x + y                            |   11  print " "
+    12  print first                              |   12  print third
+    13  print " "                                |   13  println
+    14  print second                             |   14  return
+    15  print " "
+    16  print third
+    17  println
+    18  return
+  changes:
+    [cse] line 9: t2 = x + y  =>  t2 = t1 (same DAG node: value already computed)
+    [cse] line 10: t3 = x + y  =>  t3 = t1 (same DAG node: value already computed)
+    [dce] line 6: y = 0  =>  removed (y is never used afterwards)
+    [dce] line 5: x = 0  =>  removed (x is never used afterwards)
+    [copyprop] line 9: t2 holds a copy of t1  =>  first = t1 * t1
+    [copyprop] line 10: t3 holds a copy of t1  =>  second = t1 - 1
+    [dce] line 10: t3 = t1  =>  removed (t3 is never used afterwards)
+    [dce] line 9: t2 = t1  =>  removed (t2 is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      2                      0
+  common subexpressions (DAG)           2                      0
+  dead-code elimination                 4                      4
+  loop-invariant code motion            0                      0
+  jump optimization                     0                      0
+  total                                 8                      4
+instructions: 20 -> 16 (20% fewer)

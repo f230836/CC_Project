@@ -1,0 +1,21 @@
+Program @1:1
+  FuncDef ignite -> neutral [ignite$] @2:16
+    body: Block @2:25
+      VarDecl rpm @3:5
+        Declarator x [local 0] @3:9
+          init: Binary + : rpm = 14 @3:15
+            left: IntLit 2 : rpm = 2 @3:13
+            right: Binary * : rpm = 12 @3:19
+              left: IntLit 3 : rpm = 3 @3:17
+              right: IntLit 4 : rpm = 4 @3:21
+      If @4:5
+        condition: Binary > : ignition @4:14
+          left: VarRef x : rpm [local 0] @4:12
+          right: IntLit 1 : rpm = 1 @4:16
+        then: Block @4:19
+          Honk @5:9
+            arg: VarRef x : rpm [local 0] @5:14
+        else: Block @6:14
+          Assign -= @7:11
+            target: VarRef x : rpm [local 0] @7:9
+            value: IntLit 1 : rpm = 1 @7:14

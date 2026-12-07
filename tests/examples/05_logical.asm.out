@@ -1,0 +1,88 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function inspect$v  (1 param, 1 frame slot: 1 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "  inspect("       2  1: print "  inspect("
+     1  PRINT   R0                     1  
+     2  LD      R1, [fp+0]             2  2: print who
+     3  PRINT   R1                     1  
+     4  LDC     R2, ") called"         2  3: print ") called"
+     5  PRINT   R2                     1  
+     6  PRINTLN                        1  4: println
+     7  LDC     R3, on                 2  5: return on
+     8  RET     R3                     1  
+  register allocation (value -> registers it was given):
+    who -> R1
+  loads 4, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 13 before peephole, 13 after (9 -> 9 instructions)
+
+function ignite$  (0 params, 13 frame slots: 2 for variables + 11 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "started and stalled = "   2  1: print "started and stalled = "
+     1  PRINT   R0                     1  
+     2  LDC     R1, off                2  2: print off
+     3  PRINT   R1                     1  
+     4  PRINTLN                        1  3: println
+     5  LDC     R2, "started or stalled = "   2  4: print "started or stalled = "
+     6  PRINT   R2                     1  
+     7  LDC     R3, on                 2  5: print on
+     8  PRINT   R3                     1  
+     9  PRINTLN                        1  6: println
+    10  LDC     R4, "not stalled = "   2  7: print "not stalled = "
+    11  PRINT   R4                     1  
+    12  PRINT   R3                     1  8: print on
+    13  PRINTLN                        1  9: println
+    14  LDC     R5, "not (started and stalled..."   2  10: print "not (started and stalled..."
+    15  PRINT   R5                     1  
+    16  PRINT   R3                     1  11: print on
+    17  PRINTLN                        1  12: println
+    18  LDC     R6, "off and inspect = "   2  13: print "off and inspect = "
+    19  PRINT   R6                     1  
+    20  PRINT   R1                     1  14: print off
+    21  PRINTLN                        1  15: println
+    22  LDC     R7, "on or inspect = "   2  16: print "on or inspect = "
+    23  PRINT   R7                     1  
+    24  PRINT   R3                     1  17: print on
+    25  PRINTLN                        1  18: println
+    26  LDC     R0, "C"                2  19: param "C"
+    27  ARG     R0                     1  
+    28  CALL    R0, inspect$v, 1       2  20: t11 = call inspect$v, 1
+    29  BF      R0, 33                 2  21: ifFalse t11 goto L13
+    30  LDC     R0, on                 2  22: t10 = on
+    31  ST      [fp+11], R0            2  23: goto L14
+    32  JMP     35                     2  
+  L13:
+    33  LDC     R0, off                2  25: t10 = off
+    34  ST      [fp+11], R0            2  
+  L14:
+    35  LDC     R0, "on and inspect = "   2  27: print "on and inspect = "
+    36  PRINT   R0                     1  
+    37  LD      R1, [fp+11]            2  28: print t10
+    38  PRINT   R1                     1  
+    39  PRINTLN                        1  29: println
+    40  RET                            1  30: return
+  register allocation (value -> registers it was given):
+    t10 -> R0, R1
+    t11 -> R0
+  loads 13, stores 2, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 59 before peephole, 59 after (41 -> 41 instructions)
+
+program cost: 75 before peephole, 75 after

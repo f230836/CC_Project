@@ -1,0 +1,2 @@
+5
+tests/invalid/run_index_bounds.trq:4:13: error[RUN]: array index 5 is out of bounds (size 5)

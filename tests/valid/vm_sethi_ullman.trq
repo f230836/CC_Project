@@ -1,0 +1,18 @@
+# Phase 7: DAG-based code generation (Sethi-Ullman ordering). In
+# (a + b) - ((c + d) * (e - f)) the right subtree needs 3 registers and the
+# left one 2, so the right subtree is evaluated first: 3 registers instead of 4.
+engine neutral ignite() {
+    rpm a;
+    rpm b;
+    rpm c;
+    rpm d;
+    rpm e;
+    rpm f;
+    refuel(a);
+    refuel(b);
+    refuel(c);
+    refuel(d);
+    refuel(e);
+    refuel(f);
+    honk((a + b) - ((c + d) * (e - f)));
+}

@@ -1,0 +1,18 @@
+tests/invalid/sem_types.trq:9:14: error[SEM]: operator '+' cannot be applied to convoy and rpm
+tests/invalid/sem_types.trq:10:14: error[SEM]: operator '+' cannot be applied to car and rpm
+tests/invalid/sem_types.trq:11:13: error[SEM]: operator '+' cannot be applied to ignition and ignition
+tests/invalid/sem_types.trq:12:14: error[SEM]: operator '<' cannot be applied to car and rpm
+tests/invalid/sem_types.trq:13:12: error[SEM]: operator '%' cannot be applied to rpm and fuel
+tests/invalid/sem_types.trq:14:10: error[SEM]: array 'nums' used where a single value is needed
+tests/invalid/sem_types.trq:14:18: error[SEM]: array 'nums' used where a single value is needed
+tests/invalid/sem_types.trq:15:10: error[SEM]: unary '-' needs a rpm or fuel operand, not convoy
+tests/invalid/sem_types.trq:16:10: error[SEM]: 'not' needs a ignition operand, not rpm
+tests/invalid/sem_types.trq:17:15: error[SEM]: cannot initialize rpm 'bad' with a value of type fuel
+tests/invalid/sem_types.trq:18:7: error[SEM]: the result of '+=' is fuel, which cannot be stored in rpm 'r'
+tests/invalid/sem_types.trq:19:7: error[SEM]: cannot assign a value of type convoy to rpm 'r'
+tests/invalid/sem_types.trq:20:7: error[SEM]: cannot assign a value of type rpm to ignition 't'
+tests/invalid/sem_types.trq:21:10: error[SEM]: cannot convert car to fuel
+tests/invalid/sem_types.trq:22:10: error[SEM]: cannot convert fuel to car
+tests/invalid/sem_types.trq:23:10: error[SEM]: cannot convert convoy to rpm
+tests/invalid/sem_types.trq:24:10: error[SEM]: cannot convert ignition to rpm
+trqc: 17 errors; stopped after semantic analysis

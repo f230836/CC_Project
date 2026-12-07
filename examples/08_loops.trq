@@ -1,0 +1,50 @@
+# Mandatory construct: LOOPS — FOR, WHILE, DO-WHILE
+#   laps = for   cruise = while   rev { } cruise ( ); = do-while
+#   brake = break   bypass = continue
+engine neutral ignite() {
+    laps (rpm i = 1; i <= 3; i += 1) {           # FOR
+        honk("lap ", i);
+    }
+
+    rpm tank = 3;
+    cruise (tank > 0) {                               # WHILE
+        honk("cruise: tank ", tank);
+        tank -= 1;
+    }
+    cruise (tank > 0) {                               # WHILE that runs 0 times
+        honk("never printed");
+    }
+
+    rpm lap_count = 0;
+    rev {                                         # DO-WHILE
+        lap_count += 1;
+        honk("rev: lap ", lap_count);
+    } cruise (lap_count < 2);
+    rev {
+        honk("rev runs once even though the condition is off");
+    } cruise (off);
+
+    laps (rpm n = 1; n <= 10; n += 1) {          # brake and bypass
+        steer (n % 2 == 0) {
+            bypass;                                  # skip even numbers
+        }
+        steer (n > 5) {
+            brake;                                    # stop at 7
+        }
+        honk("odd ", n);
+    }
+}
+
+# Expected output:
+# lap 1
+# lap 2
+# lap 3
+# cruise: tank 3
+# cruise: tank 2
+# cruise: tank 1
+# rev: lap 1
+# rev: lap 2
+# rev runs once even though the condition is off
+# odd 1
+# odd 3
+# odd 5

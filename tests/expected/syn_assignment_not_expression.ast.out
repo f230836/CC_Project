@@ -1,0 +1,6 @@
+tests/invalid/syn_assignment_not_expression.trq:6:11: error[SYN]: expected ';', found '='
+tests/invalid/syn_assignment_not_expression.trq:7:14: error[SYN]: expected ')', found '='
+tests/invalid/syn_assignment_not_expression.trq:8:6: error[SYN]: expected '(' or an assignment operator, found ';'
+tests/invalid/syn_assignment_not_expression.trq:9:7: error[SYN]: expected '(' or an assignment operator, found '+'
+tests/invalid/syn_assignment_not_expression.trq:10:5: error[SYN]: expected a statement, found ';'
+trqc: 5 errors; stopped after syntax analysis

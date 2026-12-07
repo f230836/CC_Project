@@ -1,0 +1,94 @@
+function $start: 1 basic block
+  B1  (instructions 1-2)  entry
+       1  call ignite$, 0
+       2  return
+    predecessors: -
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> exit
+
+function ignite$: 10 basic blocks
+  B1  (instructions 1-8)  entry
+       1  array tyres[5]
+       2  tyres[0] = 30
+       3  tyres[1] = 15
+       4  tyres[2] = 8
+       5  tyres[3] = 20
+       6  tyres[4] = 10
+       7  total = 0
+       8  i = 0
+    predecessors: -
+    successors:   B2
+  B2  (instructions 9-10)
+       9  L1:
+      10  if i >= 5 goto L3
+    predecessors: B1, B6
+    successors:   B7, B3
+  B3  (instructions 11-12)
+      11  t1 = tyres[i]
+      12  if t1 != 8 goto L4
+    predecessors: B2
+    successors:   B5, B4
+  B4  (instructions 13-13)
+      13  goto L2
+    predecessors: B3
+    successors:   B6
+  B5  (instructions 14-16)
+      14  L4:
+      15  t2 = tyres[i]
+      16  total = total + t2
+    predecessors: B3
+    successors:   B6
+  B6  (instructions 17-19)
+      17  L2:
+      18  i = i + 1
+      19  goto L1
+    predecessors: B4, B5
+    successors:   B2
+  B7  (instructions 20-24)
+      20  L3:
+      21  print "Total pressure: "
+      22  print total
+      23  println
+      24  left = 3
+    predecessors: B2
+    successors:   B8
+  B8  (instructions 25-26)
+      25  L5:
+      26  if left <= 0 goto L6
+    predecessors: B7, B9
+    successors:   B10, B9
+  B9  (instructions 27-31)
+      27  print "Laps left: "
+      28  print left
+      29  println
+      30  left = left - 1
+      31  goto L5
+    predecessors: B8
+    successors:   B8
+  B10  (instructions 32-38)
+      32  L6:
+      33  L7:
+      34  print "Revved at least once"
+      35  println
+      36  L8:
+      37  L9:
+      38  return
+    predecessors: B8
+    successors:   - exit
+  Mermaid:
+    flowchart TD
+    B1 --> B2
+    B2 -->|jump| B7
+    B2 -->|fall| B3
+    B3 -->|jump| B5
+    B3 -->|fall| B4
+    B4 --> B6
+    B5 --> B6
+    B6 --> B2
+    B7 --> B8
+    B8 -->|jump| B10
+    B8 -->|fall| B9
+    B9 --> B8
+    B10 --> exit

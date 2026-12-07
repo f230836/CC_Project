@@ -1,0 +1,32 @@
+# Phase 6 adversarial: three nested loops with invariants at different
+# levels, bypass and brake at every level, and a zero-trip inner loop. LICM
+# must hoist only to the right preheader; results must not change.
+engine neutral ignite() {
+    rpm total = 0;
+    rpm k = 3;
+    laps (rpm i = 0; i < 4; i += 1) {
+        rpm outer = k * k;                  # invariant in all loops: 9
+        laps (rpm j = 0; j < 3; j += 1) {
+            rpm middle = i * 10;            # invariant only in the j loop
+            steer (j == 1) {
+                bypass;
+            }
+            rpm m = 0;
+            cruise (m < 2) {
+                total += middle + outer;      # middle + outer: invariant in the m loop
+                m += 1;
+                steer (i == 3) {
+                    brake;
+                }
+            }
+            laps (rpm z = 0; z < 0; z += 1) {
+                total += 100 / z;             # never runs: must not trap
+            }
+        }
+    }
+    # i=0: j=0,2 -> 2 * 2 * 9 = 36
+    # i=1: j=0,2 -> 2 * 2 * 19 = 76
+    # i=2: j=0,2 -> 2 * 2 * 29 = 116
+    # i=3: j=0,2 -> 1 * 2 * 39 = 78     (brake after the first m)
+    honk(total);                              # 306
+}

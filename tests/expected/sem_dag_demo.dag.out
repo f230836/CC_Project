@@ -1,0 +1,117 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function twice @3:12
+  exhaust @4:5
+    n1   v
+    n2   2
+    n3   *            n1, n2
+    root: exhaust n3
+    3 tree nodes -> 3 DAG nodes
+
+function ignite @7:16
+  declaration @8:5
+    n1   3
+    n2   4
+    root: a = n1; b = n2
+    2 tree nodes -> 2 DAG nodes
+  declaration @9:5
+    n1   a
+    n2   b
+    n3   +            n1, n2   (shared: used 2 times)
+    n4   *            n3, n3
+    root: x = n4
+    7 tree nodes -> 4 DAG nodes
+  declaration @10:5
+    n1   1
+    n2   2
+    n3   3
+    root: arr[0] = n1; arr[1] = n2; arr[2] = n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @11:20
+    n1   a   (shared: used 2 times)
+    n2   b   (shared: used 2 times)
+    n3   -            n1, n2
+    n4   4
+    n5   +            n3, n4   (shared: used 2 times)
+    n6   arr
+    n7   []           n6, n5
+    n8   *            n1, n2   (shared: used 2 times)
+    n9   +            n7, n8
+    n10  -            n9, n8
+    root: arr[n5] = n10
+    19 tree nodes -> 10 DAG nodes
+  declaration @12:5
+    n1   a
+    n2   widen        n1
+    n3   0.5
+    n4   +            n2, n3
+    root: c = n4
+    4 tree nodes -> 4 DAG nodes
+  honk @13:5
+    n1   a   (shared: used 2 times)
+    n2   call twice   n1
+    n3   call twice   n1
+    n4   +            n2, n3
+    n5   x
+    n6   c
+    root: honk n4, n5, n6
+    7 tree nodes -> 6 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function twice$r
+  B1 (TAC 1-2)
+    n1   v0
+    n2   2
+    n3   * n1 n2                  <- t1
+    effects, in order:
+      return n3
+    2 instructions -> 1 operator node (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-31)
+    n1   3                        <- a
+    n2   4                        <- b
+    n3   + n1 n2                  <- t1, t2
+    n4   * n3 n3                  <- x
+    n5   1
+    n6   0
+    n7   arr0
+    n8   2
+    n9   - n1 n2                  <- t3, t5
+    n10  + n9 n2                  <- t4, t6
+    n11  =[] n7 n10               <- t7
+    n12  * n1 n2                  <- t8, t10
+    n13  + n11 n12                <- t9
+    n14  - n13 n12                <- t11
+    n15  i2f n1                   <- t12
+    n16  0.5
+    n17  + n15 n16                <- c
+    n18  call twice$r             <- t13
+    n19  call twice$r             <- t14
+    n20  + n18 n19                <- t15
+    effects, in order:
+      array arr[3]
+      n7[n6] = n5
+      n7[n5] = n8
+      n7[n8] = n1
+      n7[n10] = n14
+      param n1
+      n18 = call twice$r
+      param n1
+      n19 = call twice$r
+      print n20
+      print n4
+      print n17
+      println
+      return
+    31 instructions -> 11 operator nodes (4 common subexpressions reused)

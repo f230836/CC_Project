@@ -1,0 +1,10 @@
+// expr.bnf — the TORQUE arithmetic-expression sub-grammar (LANGUAGE_SPEC.md
+// §4.1, additive and multiplicative levels plus parentheses), in its natural
+// left-recursive form (as in grammar.bnf PART A).
+// Used for: the LR family (LR(0) has conflicts here, SLR(1)/CLR(1)/LALR(1)
+// do not), shift-reduce traces, and operator-precedence parsing (it is an
+// operator grammar: no ε and no two adjacent non-terminals).
+// Its LL(1) table shows the conflicts that left recursion causes.
+<expr>   ::= <expr> "+" <term> | <expr> "-" <term> | <term>
+<term>   ::= <term> "*" <factor> | <term> "/" <factor> | <factor>
+<factor> ::= "(" <expr> ")" | IDENT

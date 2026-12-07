@@ -1,0 +1,37 @@
+# Phase 7 adversarial: an array passed down three calls by reference and
+# changed at the bottom; an array declared inside a loop (re-created with
+# default values on every iteration); a global array; index expressions.
+rpm shared[4] = {1, 2, 3, 4};
+
+engine neutral level3(rpm v[], rpm at) {
+    v[at] = v[at] * 100;
+}
+
+engine neutral level2(rpm v[], rpm at) {
+    level3(v, at);
+    v[0] += 1;
+}
+
+engine neutral level1(rpm v[]) {
+    level2(v, 3);
+    level2(v, v[0] - 1);
+}
+
+engine neutral ignite() {
+    level1(shared);
+    # level2(v, 3): v[3] = 400, v[0] = 2; level2(v, 1): v[1] = 200, v[0] = 3
+    honk(shared[0], " ", shared[1], " ", shared[2], " ", shared[3]);   # 3 200 3 400
+    rpm local[3] = {7, 8, 9};
+    level3(local, 2);
+    honk(local[2]);                                                   # 900
+    rpm sum = 0;
+    laps (rpm i = 0; i < 3; i += 1) {
+        rpm fresh[2];
+        sum += fresh[0] + fresh[1];      # always 0 + 0: a fresh array each time
+        fresh[0] = 50;
+        fresh[1] = i;
+    }
+    honk(sum);                                                        # 0
+    fuel scale[2] = {0.5, 1.5};
+    honk(scale[0] + scale[1], " ", scale[rpm(scale[1])]);           # 2.0 1.5
+}

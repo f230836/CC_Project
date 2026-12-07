@@ -1,0 +1,288 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function sum @3:12
+  declaration @4:5
+    n1   0
+    root: total = n1
+    1 tree node -> 1 DAG node
+  declaration @5:11
+    n1   0
+    root: i = n1
+    1 tree node -> 1 DAG node
+  laps condition @5:5
+    n1   i
+    n2   count
+    n3   <            n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @6:15
+    n1   values
+    n2   i
+    n3   []           n1, n2
+    root: total += n3
+    2 tree nodes -> 3 DAG nodes
+  assignment @5:35
+    n1   1
+    root: i += n1
+    1 tree node -> 1 DAG node
+  exhaust @8:5
+    n1   total
+    root: exhaust n1
+    1 tree node -> 1 DAG node
+
+function refill @11:16
+  declaration @12:11
+    n1   0
+    root: i = n1
+    1 tree node -> 1 DAG node
+  laps condition @12:5
+    n1   i
+    n2   count
+    n3   <            n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @13:19
+    n1   i
+    n2   30
+    root: values[n1] = n2
+    2 tree nodes -> 2 DAG nodes
+  assignment @12:35
+    n1   1
+    root: i += n1
+    1 tree node -> 1 DAG node
+
+function ignite @17:16
+  declaration @18:5
+    n1   30
+    n2   15
+    n3   8
+    root: tyres[0] = n1; tyres[1] = n2; tyres[2] = n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @20:14
+    n1   0
+    n2   "Ace"
+    root: names[n1] = n2
+    2 tree nodes -> 2 DAG nodes
+  assignment @21:14
+    n1   1
+    n2   "Viper"
+    root: names[n1] = n2
+    2 tree nodes -> 2 DAG nodes
+  assignment @23:14
+    n1   3
+    n2   tyres   (shared: used 2 times)
+    n3   0
+    n4   []           n2, n3
+    n5   2
+    n6   []           n2, n5
+    n7   -            n4, n6
+    root: tyres[n1] = n7
+    6 tree nodes -> 7 DAG nodes
+  assignment @24:14
+    n1   4
+    n2   5
+    root: tyres[n1] += n2
+    2 tree nodes -> 2 DAG nodes
+  declaration @25:11
+    n1   0
+    root: i = n1
+    1 tree node -> 1 DAG node
+  laps condition @25:5
+    n1   i
+    n2   5
+    n3   <            n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @26:9
+    n1   "tyres["
+    n2   i   (shared: used 2 times)
+    n3   "] = "
+    n4   tyres
+    n5   []           n4, n2
+    root: honk n1, n2, n3, n5
+    5 tree nodes -> 5 DAG nodes
+  assignment @25:31
+    n1   1
+    root: i += n1
+    1 tree node -> 1 DAG node
+  honk @28:5
+    n1   "sum = "
+    n2   tyres
+    n3   5
+    n4   call sum     n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  call statement @29:5
+    n1   tyres
+    n2   5
+    n3   call refill  n1, n2
+    root: n3 (result discarded)
+    3 tree nodes -> 3 DAG nodes
+  honk @30:5
+    n1   "after refill, sum = "
+    n2   tyres
+    n3   5
+    n4   call sum     n2, n3
+    root: honk n1, n4
+    4 tree nodes -> 4 DAG nodes
+  honk @31:5
+    n1   names   (shared: used 2 times)
+    n2   0
+    n3   []           n1, n2
+    n4   " and "
+    n5   1
+    n6   []           n1, n5
+    root: honk n3, n4, n6
+    5 tree nodes -> 6 DAG nodes
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function sum$Rr
+  B1 (TAC 1-2)
+    n1   0                        <- total, i
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 3-4)
+    n1   i0
+    n2   count0
+    effects, in order:
+      if>= n1, n2 goto L3
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 5-9)
+    n1   values0
+    n2   i0
+    n3   =[] n1 n2                <- t1
+    n4   total0
+    n5   + n4 n3                  <- total
+    n6   1
+    n7   + n2 n6                  <- i
+    effects, in order:
+      goto L1
+    5 instructions -> 3 operator nodes (0 common subexpressions reused)
+  B4 (TAC 10-11)
+    n1   total0
+    effects, in order:
+      return n1
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function refill$Rr
+  B1 (TAC 1-1)
+    n1   0                        <- i
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 2-3)
+    n1   i0
+    n2   count0
+    effects, in order:
+      if>= n1, n2 goto L6
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 4-7)
+    n1   30
+    n2   i0
+    n3   values0
+    n4   1
+    n5   + n2 n4                  <- i
+    effects, in order:
+      n3[n2] = n1
+      goto L4
+    4 instructions -> 1 operator node (0 common subexpressions reused)
+  B4 (TAC 8-9)
+    effects, in order:
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-15)
+    n1   30
+    n2   0                        <- i
+    n3   tyres0
+    n4   15
+    n5   1
+    n6   8
+    n7   2
+    n8   "Ace"
+    n9   names0
+    n10  "Viper"
+    n11  =[] n3 n2                <- t1
+    n12  =[] n3 n7                <- t2
+    n13  - n11 n12                <- t3
+    n14  3
+    n15  4
+    n16  =[] n3 n15               <- t4
+    n17  5
+    n18  + n16 n17                <- t5
+    effects, in order:
+      array tyres[5]
+      n3[n2] = n1
+      n3[n5] = n4
+      n3[n7] = n6
+      array names[2]
+      n9[n2] = n8
+      n9[n5] = n10
+      n3[n14] = n13
+      n3[n15] = n18
+    15 instructions -> 5 operator nodes (0 common subexpressions reused)
+  B2 (TAC 16-17)
+    n1   i0
+    n2   5
+    effects, in order:
+      if>= n1, n2 goto L9
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 18-26)
+    n1   tyres0
+    n2   i0
+    n3   =[] n1 n2                <- t6
+    n4   "tyres["
+    n5   "] = "
+    n6   1
+    n7   + n2 n6                  <- i
+    effects, in order:
+      print n4
+      print n2
+      print n5
+      print n3
+      println
+      goto L7
+    9 instructions -> 2 operator nodes (0 common subexpressions reused)
+  B4 (TAC 27-49)
+    n1   tyres0
+    n2   5
+    n3   call sum$Rr              <- t7
+    n4   "sum = "
+    n5   call sum$Rr              <- t8
+    n6   "after refill, sum = "
+    n7   names0
+    n8   0
+    n9   =[] n7 n8                <- t9
+    n10  1
+    n11  =[] n7 n10               <- t10
+    n12  " and "
+    effects, in order:
+      param n1
+      param n2
+      n3 = call sum$Rr
+      print n4
+      print n3
+      println
+      param n1
+      param n2
+      call refill$Rr
+      param n1
+      param n2
+      n5 = call sum$Rr
+      print n6
+      print n5
+      println
+      print n9
+      print n12
+      print n11
+      println
+      return
+    23 instructions -> 2 operator nodes (0 common subexpressions reused)

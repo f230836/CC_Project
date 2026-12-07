@@ -1,0 +1,17 @@
+Grammar: tools/grammar_lab/steer_detour.bnf — 6 non-terminals, 9 terminals (+ $), start symbol <stmt_list>
+
+Productions (10, plus the augmented production 0):
+    0  <S'> ::= <stmt_list>
+    1  <stmt_list> ::= <stmt_list> <stmt>
+    2  <stmt_list> ::= ε
+    3  <stmt> ::= <if_stmt>
+    4  <stmt> ::= "honk" ";"
+    5  <if_stmt> ::= "steer" "(" IDENT ")" <block> <else_part>
+    6  <else_part> ::= "detour" <else_tail>
+    7  <else_part> ::= ε
+    8  <else_tail> ::= <block>
+    9  <else_tail> ::= <if_stmt>
+   10  <block> ::= "{" <stmt_list> "}"
+
+  not an operator grammar: production 1 has two adjacent non-terminals
+grammar_lab: error: --opp-parse needs an operator grammar

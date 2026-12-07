@@ -1,0 +1,95 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 4 -> 4 instructions
+  original TAC                                   | optimized TAC
+     1  TANK_SIZE = 30                           |    1  TANK_SIZE = 30
+     2  km_driven = 0                            |    2  km_driven = 0
+     3  call ignite$, 0                          |    3  call ignite$, 0
+     4  return                                   |    4  return
+  changes:
+    (none)
+
+function ignite$: 39 -> 27 instructions
+  original TAC                                   | optimized TAC
+     1  tank#1 = 0                               |    1  print "defaults: "
+     2  burned = 12                              |    2  print 0
+     3  a = 1                                    |    3  print " "
+     4  b = 2                                    |    4  print 0
+     5  c = 0                                    |    5  print " ["
+     6  spread = i2f 2                           |    6  print ""
+     7  tag = ""                                 |    7  print "]"
+     8  print "defaults: "                       |    8  println
+     9  print tank#1                             |    9  tank = TANK_SIZE - 12
+    10  print " "                                |   10  km_driven = km_driven + 12
+    11  print c                                  |   11  print "tank = "
+    12  print " ["                               |   12  print tank
+    13  print tag                                |   13  print ", driven = "
+    14  print "]"                                |   14  print km_driven
+    15  println                                  |   15  println
+    16  tank#1 = TANK_SIZE                       |   16  print "a+b+c = "
+    17  tank#1 = tank#1 - burned                 |   17  print 3
+    18  km_driven = km_driven + burned           |   18  print ", spread = "
+    19  print "tank = "                          |   19  print 2.0
+    20  print tank#1                             |   20  println
+    21  print ", driven = "                      |   21  print "inner tank = "
+    22  print km_driven                          |   22  print 5
+    23  println                                  |   23  println
+    24  t1 = a + b                               |   24  print "outer tank = "
+    25  t2 = t1 + c                              |   25  print tank
+    26  print "a+b+c = "                         |   26  println
+    27  print t2                                 |   27  return
+    28  print ", spread = "
+    29  print spread
+    30  println
+    31  tank#2 = 5
+    32  print "inner tank = "
+    33  print tank#2
+    34  println
+    35  L1:
+    36  print "outer tank = "
+    37  print tank#1
+    38  println
+    39  return
+  changes:
+    [fold] line 11: spread = i2f 2  =>  spread = 2.0
+    [constprop] line 14: tank#1 is always 0 here  =>  print 0
+    [constprop] line 14: c is always 0 here  =>  print 0
+    [constprop] line 14: tag is always "" here  =>  print ""
+    [constprop] line 16: burned is always 12 here  =>  tank#1 = tank#1 - 12
+    [constprop] line 17: burned is always 12 here  =>  km_driven = km_driven + 12
+    [constprop] line 19: a is always 1 here  =>  t1 = 1 + b
+    [constprop] line 19: b is always 2 here  =>  t1 = 1 + 2
+    [constprop] line 19: c is always 0 here  =>  t2 = t1 + 0
+    [constprop] line 19: spread is always 2.0 here  =>  print 2.0
+    [constprop] line 23: tank#2 is always 5 here  =>  print 5
+    [copyprop] line 16: tank#1 holds a copy of TANK_SIZE  =>  tank#1 = TANK_SIZE - 12
+    [dce] line 22: tank#2 = 5  =>  removed (tank#2 is never used afterwards)
+    [dce] line 15: tank#1 = TANK_SIZE  =>  removed (tank#1 is never used afterwards)
+    [dce] line 12: tag = ""  =>  removed (tag is never used afterwards)
+    [dce] line 11: spread = 2.0  =>  removed (spread is never used afterwards)
+    [dce] line 10: c = 0  =>  removed (c is never used afterwards)
+    [dce] line 10: b = 2  =>  removed (b is never used afterwards)
+    [dce] line 10: a = 1  =>  removed (a is never used afterwards)
+    [dce] line 9: burned = 12  =>  removed (burned is never used afterwards)
+    [dce] line 8: tank#1 = 0  =>  removed (tank#1 is never used afterwards)
+    [jumps] line 21: L1:  =>  removed (no jump uses this label)
+    [fold] line 19: t1 = 1 + 2  =>  t1 = 3
+    [fold] line 19: t2 = t1 + 0  =>  t2 = t1 (algebraic identity)
+    [constprop] line 19: t1 is always 3 here  =>  t2 = 3
+    [dce] line 19: t1 = 3  =>  removed (t1 is never used afterwards)
+    [constprop] line 19: t2 is always 3 here  =>  print 3
+    [dce] line 19: t2 = 3  =>  removed (t2 is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      3                      0
+  constant propagation                 12                      0
+  copy propagation                      1                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                11                     11
+  loop-invariant code motion            0                      0
+  jump optimization                     1                      1
+  total                                28                     12
+instructions: 43 -> 31 (27% fewer)

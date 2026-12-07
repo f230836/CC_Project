@@ -1,0 +1,18 @@
+# Phase 7: register pressure. Ten values are live at the same time, more
+# than the VM's 8 registers, so the allocator must spill and reload them;
+# a wide expression and a deep one exercise the Sethi-Ullman ordering.
+engine rpm mix(rpm a, rpm b, rpm c, rpm d, rpm e, rpm f, rpm g, rpm h, rpm i, rpm j) {
+    rpm p = a + b, q = c + d, r = e + f, s = g + h, t = i + j;
+    rpm u = a * b, v = c * d, w = e * f, x = g * h, y = i * j;
+    exhaust (p - q) * (r - s) + t + (u + v) * (w - x) - y;
+}
+
+engine neutral ignite() {
+    rpm a = 1, b = 2, c = 3, d = 4, e = 5, f = 6, g = 7, h = 8, i = 9, j = 10;
+    honk(mix(a, b, c, d, e, f, g, h, i, j));
+    honk((a + b) * (c + d) - (e + f) * (g - h) + (i * j - (a - (b - (c - (d - e))))));
+    rpm deep = a - (b - (c - (d - (e - (f - (g - (h - (i - j))))))));
+    honk(deep);
+    fuel m = 1.5, n = 2.5;
+    honk((m + n) * (m - n) / (m * n + (m + 1.0) * (n + 1.0)));
+}

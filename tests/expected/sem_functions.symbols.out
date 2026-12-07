@@ -1,0 +1,12 @@
+tests/invalid/sem_functions.trq:6:13: error[SEM]: function 'sum' is already defined with the same parameter types (at 2:12)
+tests/invalid/sem_functions.trq:22:12: error[SEM]: function 'noreturn' must return a rpm value on every path ('exhaust' missing)
+tests/invalid/sem_functions.trq:29:5: error[SEM]: 'says' returns neutral, so 'exhaust' cannot have a value
+tests/invalid/sem_functions.trq:33:5: error[SEM]: 'exhaust' needs a value: 'needs' returns rpm
+tests/invalid/sem_functions.trq:37:13: error[SEM]: cannot return a value of type convoy from 'wrongtype', which returns rpm
+tests/invalid/sem_functions.trq:43:10: error[SEM]: 'sum' expects 2 arguments, but 1 was given
+tests/invalid/sem_functions.trq:44:10: error[SEM]: no matching function for call sum(rpm, convoy)
+tests/invalid/sem_functions.trq:45:5: error[SEM]: ambiguous call pair(rpm, rpm): 2 functions match equally well
+tests/invalid/sem_functions.trq:47:10: error[SEM]: 'says' returns neutral, so it has no value to use here
+tests/invalid/sem_functions.trq:48:5: error[SEM]: no matching function for call total(fuel[])
+tests/invalid/sem_functions.trq:49:5: error[SEM]: no matching function for call total(rpm)
+trqc: 11 errors; stopped after semantic analysis

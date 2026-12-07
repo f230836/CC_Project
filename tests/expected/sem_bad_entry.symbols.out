@@ -1,0 +1,4 @@
+tests/invalid/sem_bad_entry.trq:2:12: error[SEM]: the entry point must be declared as 'engine neutral ignite()'
+tests/invalid/sem_bad_entry.trq:6:16: error[SEM]: the entry point must be declared as 'engine neutral ignite()'
+tests/invalid/sem_bad_entry.trq:14:16: error[SEM]: function 'ignite' is already defined with the same parameter types (at 10:16)
+trqc: 3 errors; stopped after semantic analysis

@@ -1,0 +1,248 @@
+Expression DAGs, one per statement (common subexpressions are shared nodes)
+
+function ignite @4:16
+  declaration @5:11
+    n1   1
+    root: i = n1
+    1 tree node -> 1 DAG node
+  laps condition @5:5
+    n1   i
+    n2   3
+    n3   <=           n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @6:9
+    n1   "lap "
+    n2   i
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  assignment @5:32
+    n1   1
+    root: i += n1
+    1 tree node -> 1 DAG node
+  declaration @9:5
+    n1   3
+    root: tank = n1
+    1 tree node -> 1 DAG node
+  cruise condition @10:5
+    n1   tank
+    n2   0
+    n3   >            n1, n2
+    root: cruise condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @11:9
+    n1   "cruise: tank "
+    n2   tank
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  assignment @12:14
+    n1   1
+    root: tank -= n1
+    1 tree node -> 1 DAG node
+  cruise condition @14:5
+    n1   tank
+    n2   0
+    n3   >            n1, n2
+    root: cruise condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @15:9
+    n1   "never printed"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  declaration @18:5
+    n1   0
+    root: lap_count = n1
+    1 tree node -> 1 DAG node
+  rev ... cruise condition @19:5
+    n1   lap_count
+    n2   2
+    n3   <            n1, n2
+    root: cruise condition n3
+    3 tree nodes -> 3 DAG nodes
+  assignment @20:19
+    n1   1
+    root: lap_count += n1
+    1 tree node -> 1 DAG node
+  honk @21:9
+    n1   "rev: lap "
+    n2   lap_count
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  rev ... cruise condition @23:5
+    n1   off
+    root: cruise condition n1
+    1 tree node -> 1 DAG node
+  honk @24:9
+    n1   "rev runs once even though the condition is off"
+    root: honk n1
+    1 tree node -> 1 DAG node
+  declaration @27:11
+    n1   1
+    root: n = n1
+    1 tree node -> 1 DAG node
+  laps condition @27:5
+    n1   n
+    n2   10
+    n3   <=           n1, n2
+    root: laps condition n3
+    3 tree nodes -> 3 DAG nodes
+  steer @28:9
+    n1   n
+    n2   2
+    n3   %            n1, n2
+    n4   0
+    n5   ==           n3, n4
+    root: steer condition n5
+    5 tree nodes -> 5 DAG nodes
+  steer @31:9
+    n1   n
+    n2   5
+    n3   >            n1, n2
+    root: steer condition n3
+    3 tree nodes -> 3 DAG nodes
+  honk @34:9
+    n1   "odd "
+    n2   n
+    root: honk n1, n2
+    2 tree nodes -> 2 DAG nodes
+  assignment @27:33
+    n1   1
+    root: n += n1
+    1 tree node -> 1 DAG node
+
+Basic-block DAGs (Phase 6: one DAG per basic block of the unoptimized TAC;
+a0 = value of a at block entry, a1 = a global's value after a call;
+"<-" = names holding the node's value at block exit)
+
+function $start
+  B1 (TAC 1-2)
+    effects, in order:
+      call ignite$
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+
+function ignite$
+  B1 (TAC 1-1)
+    n1   1                        <- i
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B2 (TAC 2-3)
+    n1   i0
+    n2   3
+    effects, in order:
+      if> n1, n2 goto L3
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B3 (TAC 4-9)
+    n1   "lap "
+    n2   i0
+    n3   1
+    n4   + n2 n3                  <- i
+    effects, in order:
+      print n1
+      print n2
+      println
+      goto L1
+    6 instructions -> 1 operator node (0 common subexpressions reused)
+  B4 (TAC 10-11)
+    n1   3                        <- tank
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B5 (TAC 12-13)
+    n1   tank0
+    n2   0
+    effects, in order:
+      if<= n1, n2 goto L5
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B6 (TAC 14-18)
+    n1   "cruise: tank "
+    n2   tank0
+    n3   1
+    n4   - n2 n3                  <- tank
+    effects, in order:
+      print n1
+      print n2
+      println
+      goto L4
+    5 instructions -> 1 operator node (0 common subexpressions reused)
+  B7 (TAC 19-19)
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B8 (TAC 20-21)
+    n1   tank0
+    n2   0
+    effects, in order:
+      if<= n1, n2 goto L7
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B9 (TAC 22-24)
+    n1   "never printed"
+    effects, in order:
+      print n1
+      println
+      goto L6
+    3 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B10 (TAC 25-26)
+    n1   0                        <- lap_count
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B11 (TAC 27-33)
+    n1   lap_count0
+    n2   1
+    n3   + n1 n2                  <- lap_count
+    n4   "rev: lap "
+    n5   2
+    effects, in order:
+      print n4
+      print n3
+      println
+      if< n3, n5 goto L8
+    7 instructions -> 1 operator node (0 common subexpressions reused)
+  B12 (TAC 34-40)
+    n1   "rev runs once even thoug..."
+    n2   1                        <- n
+    effects, in order:
+      print n1
+      println
+    7 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B13 (TAC 41-42)
+    n1   n0
+    n2   10
+    effects, in order:
+      if> n1, n2 goto L16
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B14 (TAC 43-44)
+    n1   n0
+    n2   2
+    n3   % n1 n2                  <- t1
+    n4   0
+    effects, in order:
+      if!= n3, n4 goto L17
+    2 instructions -> 1 operator node (0 common subexpressions reused)
+  B15 (TAC 45-45)
+    effects, in order:
+      goto L15
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B16 (TAC 46-47)
+    n1   n0
+    n2   5
+    effects, in order:
+      if<= n1, n2 goto L18
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B17 (TAC 48-48)
+    effects, in order:
+      goto L16
+    1 instruction -> 0 operator nodes (0 common subexpressions reused)
+  B18 (TAC 49-52)
+    n1   "odd "
+    n2   n0
+    effects, in order:
+      print n1
+      print n2
+      println
+    4 instructions -> 0 operator nodes (0 common subexpressions reused)
+  B19 (TAC 53-55)
+    n1   n0
+    n2   1
+    n3   + n1 n2                  <- n
+    effects, in order:
+      goto L14
+    3 instructions -> 1 operator node (0 common subexpressions reused)
+  B20 (TAC 56-57)
+    effects, in order:
+      return
+    2 instructions -> 0 operator nodes (0 common subexpressions reused)

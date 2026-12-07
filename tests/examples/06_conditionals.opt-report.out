@@ -1,0 +1,115 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function classify$f: 22 -> 22 instructions
+  original TAC                                   | optimized TAC
+     1  if size >= 7.62 goto L3                  |    1  if size >= 7.62 goto L3
+     2  goto L2                                  |    2  goto L2
+     3  L3:                                      |    3  L3:
+     4  print size                               |    4  print size
+     5  print ": truck"                          |    5  print ": truck"
+     6  println                                  |    6  println
+     7  goto L1                                  |    7  goto L1
+     8  L2:                                      |    8  L2:
+     9  if size >= 5.56 goto L6                  |    9  if size >= 5.56 goto L6
+    10  goto L5                                  |   10  goto L5
+    11  L6:                                      |   11  L6:
+    12  print size                               |   12  print size
+    13  print ": sedan"                          |   13  print ": sedan"
+    14  println                                  |   14  println
+    15  goto L4                                  |   15  goto L4
+    16  L5:                                      |   16  L5:
+    17  print size                               |   17  print size
+    18  print ": scooter"                        |   18  print ": scooter"
+    19  println                                  |   19  println
+    20  L4:                                      |   20  L4:
+    21  L1:                                      |   21  L1:
+    22  return                                   |   22  return
+  changes:
+    (none)
+
+function ignite$: 37 -> 13 instructions
+  original TAC                                   | optimized TAC
+     1  tank = 4                                 |    1  print "Ready to drive"
+     2  if tank <= 0 goto L7                     |    2  println
+     3  print "Ready to drive"                   |    3  print "Low fuel"
+     4  println                                  |    4  println
+     5  L7:                                      |    5  param 7.62
+     6  if tank <= 10 goto L9                    |    6  call classify$f, 1
+     7  print "Plenty of fuel"                   |    7  param 5.56
+     8  println                                  |    8  call classify$f, 1
+     9  goto L8                                  |    9  param 4.6
+    10  L9:                                      |   10  call classify$f, 1
+    11  print "Low fuel"                         |   11  print "Started, fuelled, refuel..."
+    12  println                                  |   12  println
+    13  L8:                                      |   13  return
+    14  param 7.62
+    15  call classify$f, 1
+    16  param 5.56
+    17  call classify$f, 1
+    18  param 4.6
+    19  call classify$f, 1
+    20  started = on
+    21  ifFalse started goto L11
+    22  if tank <= 0 goto L12
+    23  if tank >= 5 goto L14
+    24  print "Started, fuelled, refuel..."
+    25  println
+    26  goto L13
+    27  L14:
+    28  print "Started and fuelled"
+    29  println
+    30  L13:
+    31  L12:
+    32  goto L10
+    33  L11:
+    34  print "Ignition off"
+    35  println
+    36  L10:
+    37  return
+  changes:
+    [constprop] line 16: tank is always 4 here  =>  if 4 <= 0 goto L7
+    [constprop] line 20: tank is always 4 here  =>  if 4 <= 10 goto L9
+    [constprop] line 31: started is always on here  =>  ifFalse on goto L11
+    [constprop] line 32: tank is always 4 here  =>  if 4 <= 0 goto L12
+    [constprop] line 33: tank is always 4 here  =>  if 4 >= 5 goto L14
+    [dce] line 14: tank = 4  =>  removed (tank is never used afterwards)
+    [dce] line 30: started = on  =>  removed (started is never used afterwards)
+    [jumps] line 32: if 4 <= 0 goto L12  =>  if 4 <= 0 goto L10 (its target only jumps on)
+    [jumps] line 33: goto L13  =>  goto L10 (its target only jumps on)
+    [jumps] line 33: L13:  =>  removed (no jump uses this label)
+    [jumps] line 32: L12:  =>  removed (no jump uses this label)
+    [fold] line 16: if 4 <= 0 goto L7  =>  removed (condition always off)
+    [fold] line 20: if 4 <= 10 goto L9  =>  goto L9 (condition always on)
+    [fold] line 31: ifFalse on goto L11  =>  removed (never jumps)
+    [fold] line 32: if 4 <= 0 goto L10  =>  removed (condition always off)
+    [fold] line 33: if 4 >= 5 goto L14  =>  removed (condition always off)
+    [dce] line 21: unreachable block (instructions 5-7) removed: 3 instructions
+    [dce] line 33: unreachable block (instructions 21-24) removed: 4 instructions
+    [dce] line 31: unreachable block (instructions 25-27) removed: 3 instructions
+    [jumps] line 20: goto L9  =>  removed (jumps to the next instruction)
+    [jumps] line 33: goto L10  =>  removed (jumps to the next instruction)
+    [jumps] line 16: L7:  =>  removed (no jump uses this label)
+    [jumps] line 20: L9:  =>  removed (no jump uses this label)
+    [jumps] line 20: L8:  =>  removed (no jump uses this label)
+    [jumps] line 31: L10:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      5                      4
+  constant propagation                  5                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 5                     12
+  loop-invariant code motion            0                      0
+  jump optimization                    10                      8
+  total                                25                     24
+instructions: 61 -> 37 (39% fewer)

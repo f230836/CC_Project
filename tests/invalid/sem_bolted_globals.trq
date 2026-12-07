@@ -1,0 +1,15 @@
+# Phase 4: bolted constants and global initializers.
+bolted rpm LIMIT = 10;
+rpm start = -5;                  # ok: a literal with a leading '-'
+rpm computed = 2 + 3;            # error: a global initializer must be a literal (line 4)
+rpm copy = start;                # error: a global initializer must be a literal (line 5)
+bolted fuel NONE;               # error: bolted without initializer (line 6)
+bolted rpm TABLE[2] = {1, 2};    # error: bolted arrays are not allowed (line 7)
+
+engine neutral ignite() {
+    LIMIT = 5;                     # error: assignment to bolted (line 10)
+    LIMIT += 1;                    # error: compound assignment to bolted (line 11)
+    refuel(LIMIT);                   # error: refuel into bolted (line 12)
+    bolted rpm local_limit = LIMIT + 1;   # ok: a local constant may use any expression
+    honk(local_limit, start);
+}

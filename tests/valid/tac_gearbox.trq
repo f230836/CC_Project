@@ -1,0 +1,19 @@
+# Phase 5: TAC for SWITCH-CASE. The gearbox value is computed once, then
+# compared with each label in source order (a compare chain); no match goes
+# to idle, or past the gearbox. There is no fall-through: every clause
+# ends with a jump to the end. brake inside a clause leaves the enclosing loop.
+engine neutral ignite() {
+    car grade = 'B';
+    gearbox (grade) {
+        gear 'A': honk("expert");
+        gear 'B': honk("marksman");
+                  honk("keep training");
+        idle:     honk("trainee");
+    }
+    laps (rpm i = 0; i < 5; i += 1) {
+        gearbox (i % 3 - 1) {
+            gear -1: honk("minus one");
+            gear 1:  brake;
+        }
+    }
+}

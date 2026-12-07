@@ -1,0 +1,16 @@
+# Phase 4 adversarial: one mistake must give one error. An expression that
+# contains an error has the type <error>, which every enclosing check
+# accepts silently.
+engine rpm twice(rpm v) {
+    exhaust v * 2;
+}
+
+engine neutral ignite() {
+    rpm r = (missing + 1) * 2 - twice(missing);   # 2 errors: one per use of 'missing' (line 9)
+    steer ((ghost > 1) and not (ghost < 5)) {          # 2 errors: one per use of 'ghost' (line 10)
+        honk(twice(ghost + 1.5));                    # 1 error: the argument has an error, so no overload error (line 11)
+    }
+    fuel c = rpm("x") + 1;                      # 1 error: the cast; the + and the initialization stay silent (line 13)
+    r = twice(c) + r;                                # 1 error: no twice(fuel) (line 14)
+    honk(r, c);
+}

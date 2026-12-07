@@ -1,0 +1,69 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function ignite$: 38 -> 33 instructions
+  original TAC                                   | optimized TAC
+     1  array tyres[5]                           |    1  array tyres[5]
+     2  tyres[0] = 30                            |    2  tyres[0] = 30
+     3  tyres[1] = 15                            |    3  tyres[1] = 15
+     4  tyres[2] = 8                             |    4  tyres[2] = 8
+     5  tyres[3] = 20                            |    5  tyres[3] = 20
+     6  tyres[4] = 10                            |    6  tyres[4] = 10
+     7  total = 0                                |    7  total = 0
+     8  i = 0                                    |    8  i = 0
+     9  L1:                                      |    9  L1:
+    10  if i >= 5 goto L3                        |   10  if i >= 5 goto L3
+    11  t1 = tyres[i]                            |   11  t1 = tyres[i]
+    12  if t1 != 8 goto L4                       |   12  if t1 == 8 goto L2
+    13  goto L2                                  |   13  t2 = tyres[i]
+    14  L4:                                      |   14  total = total + t2
+    15  t2 = tyres[i]                            |   15  L2:
+    16  total = total + t2                       |   16  i = i + 1
+    17  L2:                                      |   17  goto L1
+    18  i = i + 1                                |   18  L3:
+    19  goto L1                                  |   19  print "Total pressure: "
+    20  L3:                                      |   20  print total
+    21  print "Total pressure: "                 |   21  println
+    22  print total                              |   22  left = 3
+    23  println                                  |   23  L5:
+    24  left = 3                                 |   24  if left <= 0 goto L6
+    25  L5:                                      |   25  print "Laps left: "
+    26  if left <= 0 goto L6                     |   26  print left
+    27  print "Laps left: "                      |   27  println
+    28  print left                               |   28  left = left - 1
+    29  println                                  |   29  goto L5
+    30  left = left - 1                          |   30  L6:
+    31  goto L5                                  |   31  print "Revved at least once"
+    32  L6:                                      |   32  println
+    33  L7:                                      |   33  return
+    34  print "Revved at least once"
+    35  println
+    36  L8:
+    37  L9:
+    38  return
+  changes:
+    [jumps] line 7: if t1 != 8 goto L4; goto L2  =>  if t1 == 8 goto L2 (condition reversed)
+    [jumps] line 7: L4:  =>  removed (no jump uses this label)
+    [jumps] line 20: L7:  =>  removed (no jump uses this label)
+    [jumps] line 20: L8:  =>  removed (no jump uses this label)
+    [jumps] line 20: L9:  =>  removed (no jump uses this label)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 0                      0
+  loop-invariant code motion            0                      0
+  jump optimization                     5                      5
+  total                                 5                      5
+instructions: 40 -> 35 (12% fewer)

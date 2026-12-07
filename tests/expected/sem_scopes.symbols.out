@@ -1,0 +1,40 @@
+Symbol table (9 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  show             function      () -> neutral                    show$          6:16  (frame size 0)
+  ignite           function      () -> neutral                    ignite$        10:16  (frame size 6)
+  helper           function      (rpm) -> rpm                     helper$r       32:12  (frame size 1)
+  x                global var    rpm                              global 0       29:5
+  late             global var    rpm                              global 1       30:5
+
+scope 1: function show()  (level 1, inside scope 0)
+  (no symbols)
+
+scope 2: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 0        12:9
+
+scope 3: steer block @14:19  (level 2, inside scope 2)
+  name             kind          type                             storage        declared
+  x                local var     fuel                             frame 1        15:14
+
+scope 4: gear clause @19:9  (level 2, inside scope 2)
+  name             kind          type                             storage        declared
+  tmp              local var     rpm                              frame 2        19:21
+
+scope 5: idle clause @20:9  (level 2, inside scope 2)
+  name             kind          type                             storage        declared
+  tmp              local var     convoy                           frame 3        20:24
+
+scope 6: laps header @22:5  (level 2, inside scope 2)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 4        22:15
+
+scope 7: laps body @22:37  (level 3, inside scope 6)
+  name             kind          type                             storage        declared
+  x                local var     rpm                              frame 5        23:13
+
+scope 8: function helper(rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  v                param         rpm                              frame 0        32:23

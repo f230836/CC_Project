@@ -1,0 +1,44 @@
+Symbol table (10 scopes)
+
+scope 0: global  (level 0)
+  name             kind          type                             storage        declared
+  sum              function      (rpm[], rpm) -> rpm              sum$Rr         3:12  (frame size 4)
+  refill           function      (rpm[], rpm) -> neutral          refill$Rr      11:16  (frame size 3)
+  ignite           function      () -> neutral                    ignite$        17:16  (frame size 3)
+
+scope 1: function sum(rpm[], rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  values           param         rpm[]                            frame 0        3:20
+  count            param         rpm                              frame 1        3:34
+  total            local var     rpm                              frame 2        4:9
+
+scope 2: laps header @5:5  (level 2, inside scope 1)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 3        5:15
+
+scope 3: laps body @5:41  (level 3, inside scope 2)
+  (no symbols)
+
+scope 4: function refill(rpm[], rpm)  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  values           param         rpm[]                            frame 0        11:27
+  count            param         rpm                              frame 1        11:41
+
+scope 5: laps header @12:5  (level 2, inside scope 4)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 2        12:15
+
+scope 6: laps body @12:41  (level 3, inside scope 5)
+  (no symbols)
+
+scope 7: function ignite()  (level 1, inside scope 0)
+  name             kind          type                             storage        declared
+  tyres            local var     rpm[5]                           frame 0        18:9
+  names            local var     convoy[2]                        frame 1        19:12
+
+scope 8: laps header @25:5  (level 2, inside scope 7)
+  name             kind          type                             storage        declared
+  i                local var     rpm                              frame 2        25:15
+
+scope 9: laps body @25:37  (level 3, inside scope 8)
+  (no symbols)

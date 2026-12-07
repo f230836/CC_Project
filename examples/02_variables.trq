@@ -1,0 +1,33 @@
+# Mandatory construct: VARIABLES — declaration, initialization, assignment
+# Also shows: constants (bolted), declaration lists, globals, default values,
+# compound assignment, implicit rpm -> fuel widening, and shadowing.
+bolted rpm TANK_SIZE = 30;     # global constant (literal initializer)
+rpm km_driven;              # global, default value 0
+
+engine neutral ignite() {
+    rpm tank;                 # declaration only: default 0
+    rpm burned = 12;          # declaration + initialization
+    rpm a = 1, b = 2, c;      # declaration list (c defaults to 0)
+    fuel spread = 2;         # rpm value widened to fuel
+    convoy tag;                   # default ""
+
+    honk("defaults: ", tank, " ", c, " [", tag, "]");
+    tank = TANK_SIZE;            # assignment
+    tank -= burned;             # compound assignment
+    km_driven += burned;
+    honk("tank = ", tank, ", driven = ", km_driven);
+    honk("a+b+c = ", a + b + c, ", spread = ", spread);
+
+    steer (on) {
+        rpm tank = 5;         # shadows the outer tank inside this block
+        honk("inner tank = ", tank);
+    }
+    honk("outer tank = ", tank);
+}
+
+# Expected output:
+# defaults: 0 0 []
+# tank = 18, driven = 12
+# a+b+c = 3, spread = 2.0
+# inner tank = 5
+# outer tank = 18

@@ -1,0 +1,69 @@
+Program @1:1
+  FuncDef rank -> convoy [rank$c] @4:15
+    param: Param car grade [param 0] @4:24
+    body: Block @4:31
+      Gearbox @5:5
+        subject: VarRef grade : car [param 0] @5:14
+        Gear 'A' (65) @6:9
+          Return @6:19
+            value: StringLit "Expert" : convoy @6:27
+        Gear 'B' (66) @7:9
+          Return @7:19
+            value: StringLit "Racer" : convoy @7:27
+        Idle @8:9
+          Return @8:19
+            value: StringLit "Rookie" : convoy @8:27
+  FuncDef ignite -> neutral [ignite$] @12:16
+    body: Block @12:25
+      Honk @13:5
+        arg: Call rank : convoy [rank$c] @13:10
+          arg: CharLit 'A' (65) : car = 'A' @13:15
+      Honk @14:5
+        arg: Call rank : convoy [rank$c] @14:10
+          arg: CharLit 'B' (66) : car = 'B' @14:15
+      Honk @15:5
+        arg: Call rank : convoy [rank$c] @15:10
+          arg: CharLit 'Z' (90) : car = 'Z' @15:15
+      VarDecl rpm @17:5
+        Declarator tanks[4] [local 0] @17:9
+          element: Unary - : rpm = -1 @17:21
+            IntLit 1 : rpm = 1 @17:22
+          element: IntLit 0 : rpm = 0 @17:25
+          element: IntLit 15 : rpm = 15 @17:28
+          element: IntLit 30 : rpm = 30 @17:32
+      For @18:5
+        init: VarDecl rpm @18:11
+          Declarator i [local 1] @18:15
+            init: IntLit 0 : rpm = 0 @18:19
+        condition: Binary < : ignition @18:24
+          left: VarRef i : rpm [local 1] @18:22
+          right: IntLit 4 : rpm = 4 @18:26
+        step: Assign += @18:31
+          target: VarRef i : rpm [local 1] @18:29
+          value: IntLit 1 : rpm = 1 @18:34
+        body: Block @18:37
+          Gearbox @19:9
+            subject: Index tanks : rpm [local 0] @19:18
+              index: VarRef i : rpm [local 1] @19:24
+            Gear -1 @20:13
+              Honk @20:22
+                arg: Index tanks : rpm [local 0] @20:27
+                  index: VarRef i : rpm [local 1] @20:33
+                arg: StringLit ": stalled" : convoy @20:37
+            Gear 0 @21:13
+              Honk @21:22
+                arg: Index tanks : rpm [local 0] @21:27
+                  index: VarRef i : rpm [local 1] @21:33
+                arg: StringLit ": empty" : convoy @21:37
+            Gear 30 @22:13
+              Honk @22:22
+                arg: Index tanks : rpm [local 0] @22:27
+                  index: VarRef i : rpm [local 1] @22:33
+                arg: StringLit ": full" : convoy @22:37
+              Honk @23:22
+                arg: StringLit "   (no fall-through after this clause)" : convoy @23:27
+            Idle @24:13
+              Honk @24:22
+                arg: Index tanks : rpm [local 0] @24:27
+                  index: VarRef i : rpm [local 1] @24:33
+                arg: StringLit ": partial" : convoy @24:37

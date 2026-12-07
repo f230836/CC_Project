@@ -1,0 +1,9 @@
+# line comment
+a # comment after a token
+#
+# [ a line comment that starts with a bracket after a space
+#[ block comment
+   on several lines ] # ]] still inside
+]# b
+#[]# c #[ ]]# d
+e # comment at end of file without newline

@@ -1,0 +1,5 @@
+1:1       IDENT           a
+1:3       IDENT           b
+tests/invalid/lex_err_comment_unterminated.trq:2:1: error[LEX]: unterminated block comment
+4:4       EOF
+trqc: 1 error; stopped after lexical analysis

@@ -1,0 +1,19 @@
+# Phase 7 adversarial: convoys built in a loop by concatenation, empty convoys,
+# a convoy read with spaces, and convoys passed to and returned from functions.
+engine convoy wrap(convoy inner) {
+    exhaust "[" + inner + "]";
+}
+
+engine neutral ignite() {
+    convoy line = "";
+    laps (rpm i = 0; i < 5; i += 1) {
+        line = line + "ab";
+    }
+    honk(line);                                   # ababababab
+    convoy empty;
+    honk("<", empty, ">", "" + "", "|");          # <>|
+    honk(wrap(wrap("")));                         # [[]]
+    convoy name;
+    refuel(name);
+    honk(wrap(name) + "!");                       # [Viper Six]!
+}

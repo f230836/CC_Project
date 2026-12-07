@@ -1,0 +1,16 @@
+# Phase 6: constant propagation over the whole function (reaching
+# definitions across basic blocks). rate is the same constant on every path
+# into the join, so its uses become constants; level is not (it differs
+# between the two branches), so its use stays.
+engine neutral ignite() {
+    rpm rate = 3;
+    rpm level = 0;
+    rpm choice;
+    refuel(choice);
+    steer (choice > 0) {
+        level = 10;
+    } detour {
+        level = 20;
+    }
+    honk(rate * 2, " ", level + rate);
+}

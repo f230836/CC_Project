@@ -1,0 +1,10 @@
+# laps header errors: 'bolted' and declaration lists are not allowed in
+# the init part, the step must be an assignment, and all three parts are
+# required. Each broken header is skipped as a whole.
+engine neutral ignite() {
+    laps (bolted rpm i = 0; i < 3; i += 1) { honk(i); }
+    laps (rpm i = 0, j = 1; i < 3; i += 1) { }
+    laps (rpm i = 0; i < 3; 5) { }
+    laps (rpm i = 0; i < 3) { }
+    honk("after the loops");
+}

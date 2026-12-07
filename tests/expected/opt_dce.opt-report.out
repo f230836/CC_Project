@@ -1,0 +1,53 @@
+Optimization report
+passes: fold constprop copyprop cse dce licm jumps
+("line N" in a change is the source line of the instruction)
+
+function $start: 2 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  call ignite$, 0                          |    1  call ignite$, 0
+     2  return                                   |    2  return
+  changes:
+    (none)
+
+function pick$r: 9 -> 2 instructions
+  original TAC                                   | optimized TAC
+     1  unused = value * 7                       |    1  t1 = value + 1
+     2  goto L1                                  |    2  return t1
+     3  print "never"
+     4  println
+     5  L1:
+     6  t1 = value + 1
+     7  return t1
+     8  print "after exhaust"
+     9  println
+  changes:
+    [dce] line 7: unreachable block (instructions 3-4) removed: 2 instructions
+    [dce] line 10: unreachable block (instructions 8-9) removed: 2 instructions
+    [dce] line 5: unused = value * 7  =>  removed (unused is never used afterwards)
+    [jumps] line 6: goto L1  =>  removed (jumps to the next instruction)
+    [jumps] line 6: L1:  =>  removed (no jump uses this label)
+
+function ignite$: 7 -> 5 instructions
+  original TAC                                   | optimized TAC
+     1  wasted = 41                              |    1  param 1
+     2  wasted = 42                              |    2  t1 = call pick$r, 1
+     3  param 1                                  |    3  print t1
+     4  t1 = call pick$r, 1                      |    4  println
+     5  print t1                                 |    5  return
+     6  println
+     7  return
+  changes:
+    [dce] line 15: wasted = 42  =>  removed (wasted is never used afterwards)
+    [dce] line 14: wasted = 41  =>  removed (wasted is never used afterwards)
+
+Summary per technique
+  technique                       changes   instructions removed
+  constant folding                      0                      0
+  constant propagation                  0                      0
+  copy propagation                      0                      0
+  common subexpressions (DAG)           0                      0
+  dead-code elimination                 5                      7
+  loop-invariant code motion            0                      0
+  jump optimization                     2                      2
+  total                                 7                      9
+instructions: 18 -> 9 (50% fewer)

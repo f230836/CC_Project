@@ -1,0 +1,37 @@
+Grammar: tools/grammar_lab/expr.bnf — 3 non-terminals, 7 terminals (+ $), start symbol <expr>
+
+Productions (8, plus the augmented production 0):
+    0  <S'> ::= <expr>
+    1  <expr> ::= <expr> "+" <term>
+    2  <expr> ::= <expr> "-" <term>
+    3  <expr> ::= <term>
+    4  <term> ::= <term> "*" <factor>
+    5  <term> ::= <term> "/" <factor>
+    6  <term> ::= <factor>
+    7  <factor> ::= "(" <expr> ")"
+    8  <factor> ::= IDENT
+
+FIRST and FOLLOW sets
+  FIRST(<expr>) = { (, IDENT }
+  FIRST(<term>) = { (, IDENT }
+  FIRST(<factor>) = { (, IDENT }
+
+  FOLLOW(<expr>) = { +, -, ), $ }
+  FOLLOW(<term>) = { +, -, *, /, ), $ }
+  FOLLOW(<factor>) = { +, -, *, /, ), $ }
+
+LL(1) parsing table M[A, t]  (cell = production number; a cell with two numbers is a conflict)
+  CONFLICT M[<expr>, (]: productions 1 and 2
+  CONFLICT M[<expr>, IDENT]: productions 1 and 2
+  CONFLICT M[<expr>, (]: productions 1 and 3
+  CONFLICT M[<expr>, IDENT]: productions 1 and 3
+  CONFLICT M[<term>, (]: productions 4 and 5
+  CONFLICT M[<term>, IDENT]: productions 4 and 5
+  CONFLICT M[<term>, (]: productions 4 and 6
+  CONFLICT M[<term>, IDENT]: productions 4 and 6
+                +       -       *       /       (       )       IDENT   $       
+  <expr>                                        1/2             1/2             
+  <term>                                        4/5             4/5             
+  <factor>                                      7               8               
+  8 conflicts: the grammar is NOT LL(1)
+

@@ -1,0 +1,2 @@
+999
+tests/invalid/run_stack_overflow.trq:11:13: error[RUN]: stack overflow: more than 1000 active function calls

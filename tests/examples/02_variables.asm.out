@@ -1,0 +1,78 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 30                 2  1: TANK_SIZE = 30
+     1  LDC     R1, 0                  2  2: km_driven = 0
+     2  STG     [g+0], R0              2  3: call ignite$, 0
+     3  STG     [g+1], R1              2  
+     4  CALL    ignite$, 0             2  
+     5  RET                            1  4: return
+  register allocation (value -> registers it was given):
+    TANK_SIZE -> R0
+    km_driven -> R1
+  loads 2, stores 2, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 11 before peephole, 11 after (6 -> 6 instructions)
+
+function ignite$  (0 params, 10 frame slots: 8 for variables + 2 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, "defaults: "       2  1: print "defaults: "
+     1  PRINT   R0                     1  
+     2  LDC     R1, 0                  2  2: print 0
+     3  PRINT   R1                     1  
+     4  LDC     R2, " "                2  3: print " "
+     5  PRINT   R2                     1  
+     6  PRINT   R1                     1  4: print 0
+     7  LDC     R3, " ["               2  5: print " ["
+     8  PRINT   R3                     1  
+     9  LDC     R4, ""                 2  6: print ""
+    10  PRINT   R4                     1  
+    11  LDC     R5, "]"                2  7: print "]"
+    12  PRINT   R5                     1  
+    13  PRINTLN                        1  8: println
+    14  LDG     R6, [g+0]              2  9: tank = TANK_SIZE - 12
+    15  SUBI    R7, R6, #12            2  
+    16  LDG     R0, [g+1]              2  10: km_driven = km_driven + 12
+    17  ADDI    R0, R0, #12            2  
+    18  LDC     R1, "tank = "          2  11: print "tank = "
+    19  PRINT   R1                     1  
+    20  PRINT   R7                     1  12: print tank
+    21  LDC     R1, ", driven = "      2  13: print ", driven = "
+    22  PRINT   R1                     1  
+    23  PRINT   R0                     1  14: print km_driven
+    24  PRINTLN                        1  15: println
+    25  LDC     R1, "a+b+c = "         2  16: print "a+b+c = "
+    26  PRINT   R1                     1  
+    27  LDC     R1, 3                  2  17: print 3
+    28  PRINT   R1                     1  
+    29  LDC     R1, ", spread = "      2  18: print ", spread = "
+    30  PRINT   R1                     1  
+    31  LDC     R1, 2.0                2  19: print 2.0
+    32  PRINT   R1                     1  
+    33  PRINTLN                        1  20: println
+    34  LDC     R1, "inner tank = "    2  21: print "inner tank = "
+    35  PRINT   R1                     1  
+    36  LDC     R1, 5                  2  22: print 5
+    37  PRINT   R1                     1  
+    38  PRINTLN                        1  23: println
+    39  LDC     R1, "outer tank = "    2  24: print "outer tank = "
+    40  PRINT   R1                     1  
+    41  PRINT   R7                     1  25: print tank
+    42  PRINTLN                        1  26: println
+    43  STG     [g+1], R0              2  27: return
+    44  RET                            1  
+  register allocation (value -> registers it was given):
+    tank -> R7
+    TANK_SIZE -> R6
+    km_driven -> R0
+  loads 17, stores 1, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 65 before peephole, 65 after (45 -> 45 instructions)
+
+program cost: 76 before peephole, 76 after

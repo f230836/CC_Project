@@ -1,0 +1,35 @@
+# Every simple statement: declarations, the six assignment operators on
+# variables and array elements, call statements, honk, refuel, brake, bypass,
+# exhaust with and without a value.
+engine neutral greet(convoy name) {
+    honk("Hi ", name);
+    exhaust;
+}
+
+engine rpm twice(rpm n) {
+    exhaust n * 2;
+}
+
+engine neutral ignite() {
+    rpm a = 1, b, c = a + 2;
+    rpm tyres[4];
+    convoy who = "Viper";
+    a = 5;
+    a += 1;
+    a -= 2;
+    a *= 3;
+    a /= 4;
+    a %= 5;
+    tyres[0] = 7;
+    tyres[a - 1] += twice(a);
+    greet(who);
+    twice(3);
+    refuel(b);
+    refuel(tyres[2]);
+    honk(a, " ", b, " ", tyres[2]);
+    cruise (on) {
+        steer (a > 100) { brake; }
+        a += 1;
+        bypass;
+    }
+}

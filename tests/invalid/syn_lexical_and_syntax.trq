@@ -1,0 +1,8 @@
+# The lexer runs inside the parser, so lexical and syntax errors are
+# reported together, in source order: an illegal character is skipped by
+# the lexer, a bad literal still reaches the parser as a token.
+engine neutral ignite() {
+    rpm x = 9mm;
+    rpm y = 2 @ 3;
+    honk(x y);
+}

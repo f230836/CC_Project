@@ -1,0 +1,181 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function sum$Rr  (2 params, 5 frame slots: 4 for variables + 1 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 0                  2  1: total = 0
+     1  ST      [fp+2], R0             2  2: i = 0
+     2  ST      [fp+3], R0             2  
+  L1:
+     3  LD      R0, [fp+3]             2  4: if i >= count goto L3
+     4  LD      R1, [fp+1]             2  
+     5  BGE     R0, R1, 15             2  
+     6  LD      R0, [fp+0]             2  5: t1 = values[i]
+     7  LD      R1, [fp+3]             2  
+     8  ALD     R2, R0[R1]             2  
+     9  LD      R3, [fp+2]             2  6: total = total + t1
+    10  ADD     R4, R3, R2             1  
+    11  ADDI    R3, R1, #1             2  7: i = i + 1
+    12  ST      [fp+3], R3             2  8: goto L1
+    13  ST      [fp+2], R4             2  
+    14  JMP     3                      2  
+  L3:
+    15  LD      R0, [fp+2]             2  10: return total
+    16  RET     R0                     1  
+  register allocation (value -> registers it was given):
+    total -> R0, R3, R4
+    i -> R0, R1, R3
+    count -> R1
+    values -> R0
+    t1 -> R2
+  loads 7, stores 4, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 32 before peephole, 32 after (17 -> 17 instructions)
+
+function refill$Rr  (2 params, 3 frame slots: 3 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 0                  2  1: i = 0
+     1  ST      [fp+2], R0             2  
+  L4:
+     2  LD      R0, [fp+2]             2  3: if i >= count goto L6
+     3  LD      R1, [fp+1]             2  
+     4  BGE     R0, R1, 12             2  
+     5  LD      R0, [fp+0]             2  4: values[i] = 30
+     6  LD      R1, [fp+2]             2  
+     7  LDC     R2, 30                 2  
+     8  AST     R0[R1], R2             2  
+     9  ADDI    R3, R1, #1             2  5: i = i + 1
+    10  ST      [fp+2], R3             2  6: goto L4
+    11  JMP     2                      2  
+  L6:
+    12  RET                            1  8: return
+  register allocation (value -> registers it was given):
+    i -> R0, R1, R3
+    count -> R1
+    values -> R0
+  loads 6, stores 2, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 25 before peephole, 25 after (13 -> 13 instructions)
+
+function ignite$  (0 params, 13 frame slots: 3 for variables + 10 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  ANEW    [fp+0], 5 x rpm        3  1: array tyres[5]
+     1  LD      R0, [fp+0]             2  2: tyres[0] = 30
+     2  LDC     R1, 0                  2  
+     3  LDC     R2, 30                 2  
+     4  AST     R0[R1], R2             2  
+     5  LDC     R3, 1                  2  3: tyres[1] = 15
+     6  LDC     R4, 15                 2  
+     7  AST     R0[R3], R4             2  
+     8  LDC     R5, 2                  2  4: tyres[2] = 8
+     9  LDC     R6, 8                  2  
+    10  AST     R0[R5], R6             2  
+    11  ANEW    [fp+1], 2 x convoy     3  5: array names[2]
+    12  LD      R7, [fp+1]             2  6: names[0] = "Ace"
+    13  LDC     R0, "Ace"              2  
+    14  AST     R7[R1], R0             2  
+    15  LDC     R0, "Viper"            2  7: names[1] = "Viper"
+    16  AST     R7[R3], R0             2  
+    17  LD      R0, [fp+0]             2  8: t1 = tyres[0]
+    18  ALD     R0, R0[R1]             2  
+    19  LD      R1, [fp+0]             2  9: t2 = tyres[2]
+    20  ALD     R1, R1[R5]             2  
+    21  SUB     R0, R0, R1             1  10: t3 = t1 - t2
+    22  LD      R1, [fp+0]             2  11: tyres[3] = t3
+    23  LDC     R2, 3                  2  
+    24  AST     R1[R2], R0             2  
+    25  LDC     R0, 4                  2  12: t4 = tyres[4]
+    26  ALD     R0, R1[R0]             2  
+    27  ADDI    R0, R0, #5             2  13: t5 = t4 + 5
+    28  LDC     R2, 4                  2  14: tyres[4] = t5
+    29  AST     R1[R2], R0             2  
+    30  LDC     R0, 0                  2  15: i = 0
+    31  ST      [fp+2], R0             2  
+  L7:
+    32  LD      R0, [fp+2]             2  17: if i >= 5 goto L9
+    33  LDC     R1, 5                  2  
+    34  BGE     R0, R1, 48             2  
+    35  LD      R0, [fp+0]             2  18: t6 = tyres[i]
+    36  LD      R1, [fp+2]             2  
+    37  ALD     R2, R0[R1]             2  
+    38  LDC     R3, "tyres["           2  19: print "tyres["
+    39  PRINT   R3                     1  
+    40  PRINT   R1                     1  20: print i
+    41  LDC     R4, "] = "             2  21: print "] = "
+    42  PRINT   R4                     1  
+    43  PRINT   R2                     1  22: print t6
+    44  PRINTLN                        1  23: println
+    45  ADDI    R5, R1, #1             2  24: i = i + 1
+    46  ST      [fp+2], R5             2  25: goto L7
+    47  JMP     32                     2  
+  L9:
+    48  LD      R0, [fp+0]             2  27: param tyres
+    49  ARG     R0                     1  
+    50  LDC     R1, 5                  2  28: param 5
+    51  ARG     R1                     1  
+    52  CALL    R0, sum$Rr, 2          2  29: t7 = call sum$Rr, 2
+    53  LDC     R1, "sum = "           2  30: print "sum = "
+    54  PRINT   R1                     1  
+    55  PRINT   R0                     1  31: print t7
+    56  PRINTLN                        1  32: println
+    57  LD      R2, [fp+0]             2  33: param tyres
+    58  ARG     R2                     1  
+    59  LDC     R3, 5                  2  34: param 5
+    60  ARG     R3                     1  
+    61  CALL    refill$Rr, 2           2  35: call refill$Rr, 2
+    62  LD      R0, [fp+0]             2  36: param tyres
+    63  ARG     R0                     1  
+    64  LDC     R1, 5                  2  37: param 5
+    65  ARG     R1                     1  
+    66  CALL    R0, sum$Rr, 2          2  38: t8 = call sum$Rr, 2
+    67  LDC     R1, "after refill, sum = "   2  39: print "after refill, sum = "
+    68  PRINT   R1                     1  
+    69  PRINT   R0                     1  40: print t8
+    70  PRINTLN                        1  41: println
+    71  LD      R2, [fp+1]             2  42: t9 = names[0]
+    72  LDC     R3, 0                  2  
+    73  ALD     R4, R2[R3]             2  
+    74  LDC     R5, 1                  2  43: t10 = names[1]
+    75  ALD     R6, R2[R5]             2  
+    76  PRINT   R4                     1  44: print t9
+    77  LDC     R7, " and "            2  45: print " and "
+    78  PRINT   R7                     1  
+    79  PRINT   R6                     1  46: print t10
+    80  PRINTLN                        1  47: println
+    81  RET                            1  48: return
+  register allocation (value -> registers it was given):
+    tyres -> R0, R1, R2
+    names -> R2, R7
+    i -> R0, R1, R5
+    t1 -> R0
+    t2 -> R1
+    t3 -> R0
+    t4 -> R0
+    t5 -> R0
+    t6 -> R2
+    t7 -> R0
+    t8 -> R0
+    t9 -> R4
+    t10 -> R6
+  loads 35, stores 2, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 143 before peephole, 143 after (82 -> 82 instructions)
+
+program cost: 203 before peephole, 203 after

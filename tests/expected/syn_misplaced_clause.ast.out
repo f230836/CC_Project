@@ -1,0 +1,6 @@
+tests/invalid/syn_misplaced_clause.trq:8:13: error[SYN]: 'idle' clause outside a gearbox
+tests/invalid/syn_misplaced_clause.trq:12:9: error[SYN]: 'gear' clause outside a gearbox
+tests/invalid/syn_misplaced_clause.trq:15:9: error[SYN]: expected 'gear', 'idle' or '}', found 'honk'
+tests/invalid/syn_misplaced_clause.trq:22:18: error[SYN]: 'idle' clause outside a gearbox
+tests/invalid/syn_misplaced_clause.trq:23:5: error[SYN]: 'gear' clause outside a gearbox
+trqc: 5 errors; stopped after syntax analysis

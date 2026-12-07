@@ -1,0 +1,6 @@
+# Phase 7 run-time error: rpm(fuel) out of the 32-bit range (§5.3).
+engine neutral ignite() {
+    fuel value = 2147483647.0;
+    honk(rpm(value + 0.5));
+    honk(rpm(value + 1.0));
+}

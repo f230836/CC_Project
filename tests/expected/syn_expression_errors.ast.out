@@ -1,0 +1,8 @@
+tests/invalid/syn_expression_errors.trq:11:10: error[SYN]: expected an expression, found ')'
+tests/invalid/syn_expression_errors.trq:12:13: error[SYN]: expected an expression, found ';'
+tests/invalid/syn_expression_errors.trq:13:15: error[SYN]: expected ')', found ';'
+tests/invalid/syn_expression_errors.trq:14:13: error[SYN]: expected ';', found '['
+tests/invalid/syn_expression_errors.trq:15:17: error[SYN]: expected ';', found '['
+tests/invalid/syn_expression_errors.trq:16:10: error[SYN]: expected an expression, found 'convoy'
+tests/invalid/syn_expression_errors.trq:17:17: error[SYN]: expected an expression, found '}'
+trqc: 7 errors; stopped after syntax analysis

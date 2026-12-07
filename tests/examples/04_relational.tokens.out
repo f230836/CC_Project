@@ -1,0 +1,104 @@
+3:1       KW_ENGINE       engine
+3:8       KW_NEUTRAL      neutral
+3:16      KW_IGNITE       ignite
+3:22      LPAREN          (
+3:23      RPAREN          )
+3:25      LBRACE          {
+4:5       KW_RPM          rpm
+4:9       IDENT           a
+4:11      ASSIGN          =
+4:13      INT_LIT         7  = 7
+4:14      SEMICOLON       ;
+5:5       KW_RPM          rpm
+5:9       IDENT           b
+5:11      ASSIGN          =
+5:13      INT_LIT         9  = 9
+5:14      SEMICOLON       ;
+6:5       KW_FUEL         fuel
+6:10      IDENT           c
+6:12      ASSIGN          =
+6:14      FLOAT_LIT       7.0  = 7
+6:17      SEMICOLON       ;
+8:5       KW_HONK         honk
+8:9       LPAREN          (
+8:10      STRING_LIT      "a > b:  "  (length 8)
+8:20      COMMA           ,
+8:22      IDENT           a
+8:24      GT              >
+8:26      IDENT           b
+8:27      RPAREN          )
+8:28      SEMICOLON       ;
+9:5       KW_HONK         honk
+9:9       LPAREN          (
+9:10      STRING_LIT      "a < b:  "  (length 8)
+9:20      COMMA           ,
+9:22      IDENT           a
+9:24      LT              <
+9:26      IDENT           b
+9:27      RPAREN          )
+9:28      SEMICOLON       ;
+10:5      KW_HONK         honk
+10:9      LPAREN          (
+10:10     STRING_LIT      "a >= 7: "  (length 8)
+10:20     COMMA           ,
+10:22     IDENT           a
+10:24     GE              >=
+10:27     INT_LIT         7  = 7
+10:28     RPAREN          )
+10:29     SEMICOLON       ;
+11:5      KW_HONK         honk
+11:9      LPAREN          (
+11:10     STRING_LIT      "a <= 6: "  (length 8)
+11:20     COMMA           ,
+11:22     IDENT           a
+11:24     LE              <=
+11:27     INT_LIT         6  = 6
+11:28     RPAREN          )
+11:29     SEMICOLON       ;
+12:5      KW_HONK         honk
+12:9      LPAREN          (
+12:10     STRING_LIT      "a == c: "  (length 8)
+12:20     COMMA           ,
+12:22     IDENT           a
+12:24     EQ              ==
+12:27     IDENT           c
+12:28     RPAREN          )
+12:29     SEMICOLON       ;
+13:5      KW_HONK         honk
+13:9      LPAREN          (
+13:10     STRING_LIT      "a != b: "  (length 8)
+13:20     COMMA           ,
+13:22     IDENT           a
+13:24     NE              !=
+13:27     IDENT           b
+13:28     RPAREN          )
+13:29     SEMICOLON       ;
+14:5      KW_HONK         honk
+14:9      LPAREN          (
+14:10     STRING_LIT      "'A' < 'B': "  (length 11)
+14:23     COMMA           ,
+14:25     CHAR_LIT        'A'  = 65
+14:29     LT              <
+14:31     CHAR_LIT        'B'  = 66
+14:34     RPAREN          )
+14:35     SEMICOLON       ;
+15:5      KW_HONK         honk
+15:9      LPAREN          (
+15:10     STRING_LIT      "convoys equal: "  (length 15)
+15:27     COMMA           ,
+15:29     STRING_LIT      "gt"  (length 2)
+15:34     EQ              ==
+15:37     STRING_LIT      "gt"  (length 2)
+15:41     RPAREN          )
+15:42     SEMICOLON       ;
+16:5      KW_HONK         honk
+16:9      LPAREN          (
+16:10     STRING_LIT      "on != off: "  (length 11)
+16:23     COMMA           ,
+16:25     KW_ON           on
+16:28     NE              !=
+16:31     KW_OFF          off
+16:34     RPAREN          )
+16:35     SEMICOLON       ;
+17:1      RBRACE          }
+29:1      EOF

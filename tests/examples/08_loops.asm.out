@@ -1,0 +1,109 @@
+TORQUE VM code (registers R0-R7; [fp+n] = frame slot, [g+n] = global slot;
+cost model and instruction set: docs/phase7_target.md)
+
+function $start  (0 params, 0 frame slots: 0 for variables + 0 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  CALL    ignite$, 0             2  1: call ignite$, 0
+     1  RET                            1  2: return
+  register allocation (value -> registers it was given): none
+  loads 0, stores 0, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 3 before peephole, 3 after (2 -> 2 instructions)
+
+function ignite$  (0 params, 5 frame slots: 4 for variables + 1 temporary homes)
+  addr  instruction                 cost  from TAC
+     0  LDC     R0, 1                  2  1: i = 1
+     1  ST      [fp+0], R0             2  
+  L1:
+     2  LD      R0, [fp+0]             2  3: if i > 3 goto L3
+     3  LDC     R1, 3                  2  
+     4  BGT     R0, R1, 13             2  
+     5  LDC     R0, "lap "             2  4: print "lap "
+     6  PRINT   R0                     1  
+     7  LD      R1, [fp+0]             2  5: print i
+     8  PRINT   R1                     1  
+     9  PRINTLN                        1  6: println
+    10  ADDI    R2, R1, #1             2  7: i = i + 1
+    11  ST      [fp+0], R2             2  8: goto L1
+    12  JMP     2                      2  
+  L3:
+    13  LDC     R0, 3                  2  10: tank = 3
+    14  ST      [fp+1], R0             2  
+  L4:
+    15  LD      R0, [fp+1]             2  12: if tank <= 0 goto L5
+    16  LDC     R1, 0                  2  
+    17  BLE     R0, R1, 26             2  
+    18  LDC     R0, "cruise: tank "    2  13: print "cruise: tank "
+    19  PRINT   R0                     1  
+    20  LD      R1, [fp+1]             2  14: print tank
+    21  PRINT   R1                     1  
+    22  PRINTLN                        1  15: println
+    23  SUBI    R2, R1, #1             2  16: tank = tank - 1
+    24  ST      [fp+1], R2             2  17: goto L4
+    25  JMP     15                     2  
+  L5:
+  L6:
+    26  LD      R0, [fp+1]             2  20: if tank <= 0 goto L7
+    27  LDC     R1, 0                  2  
+    28  BLE     R0, R1, 33             2  
+    29  LDC     R0, "never printed"    2  21: print "never printed"
+    30  PRINT   R0                     1  
+    31  PRINTLN                        1  22: println
+    32  JMP     26                     2  23: goto L6
+  L7:
+    33  LDC     R0, 0                  2  25: lap_count = 0
+    34  ST      [fp+2], R0             2  
+  L8:
+    35  LD      R0, [fp+2]             2  27: lap_count = lap_count + 1
+    36  ADDI    R1, R0, #1             2  
+    37  LDC     R0, "rev: lap "        2  28: print "rev: lap "
+    38  PRINT   R0                     1  
+    39  PRINT   R1                     1  29: print lap_count
+    40  PRINTLN                        1  30: println
+    41  LDC     R2, 2                  2  31: if lap_count < 2 goto L8
+    42  ST      [fp+2], R1             2  
+    43  BLT     R1, R2, 35             2  
+    44  LDC     R0, "rev runs once even thoug..."   2  32: print "rev runs once even thoug..."
+    45  PRINT   R0                     1  
+    46  PRINTLN                        1  33: println
+    47  LDC     R1, 1                  2  34: n = 1
+    48  ST      [fp+3], R1             2  
+  L14:
+    49  LD      R0, [fp+3]             2  36: if n > 10 goto L16
+    50  LDC     R1, 10                 2  
+    51  BGT     R0, R1, 69             2  
+    52  LD      R0, [fp+3]             2  37: t1 = n % 2
+    53  LDC     R1, 2                  2  
+    54  MOD     R2, R0, R1             4  
+    55  LDC     R3, 0                  2  38: if t1 == 0 goto L15
+    56  BEQ     R2, R3, 65             2  
+    57  LD      R0, [fp+3]             2  39: if n > 5 goto L16
+    58  LDC     R1, 5                  2  
+    59  BGT     R0, R1, 69             2  
+    60  LDC     R0, "odd "             2  40: print "odd "
+    61  PRINT   R0                     1  
+    62  LD      R1, [fp+3]             2  41: print n
+    63  PRINT   R1                     1  
+    64  PRINTLN                        1  42: println
+  L15:
+    65  LD      R0, [fp+3]             2  44: n = n + 1
+    66  ADDI    R1, R0, #1             2  
+    67  ST      [fp+3], R1             2  45: goto L14
+    68  JMP     49                     2  
+  L16:
+    69  RET                            1  47: return
+  register allocation (value -> registers it was given):
+    i -> R0, R1, R2
+    tank -> R0, R1, R2
+    lap_count -> R0, R1
+    n -> R0, R1
+    t1 -> R2
+  loads 29, stores 8, spills 0
+  spills: none
+  DAG-based ordering (Sethi-Ullman): 0 expression trees, 0 reordered
+  peephole (machine-dependent optimization): none
+  cost: 125 before peephole, 125 after (70 -> 70 instructions)
+
+program cost: 128 before peephole, 128 after
